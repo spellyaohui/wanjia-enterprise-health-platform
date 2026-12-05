@@ -1,0 +1,64 @@
+<view class="page-wrap">
+  <!-- 数据源状态条 -->
+  <view class="card mode-bar">
+    <text class="muted">{{dataSource === 'live' ? '已连接共享 Node.js 后端（实时同步）' : '离线模拟数据模式（本地演示）'}}</text>
+    <text class="mode-switch" bindtap="onToggleMockMode">{{useMockOnly ? '切至共享后端' : '切至模拟数据'}}</text>
+  </view>
+
+  <!-- 家庭成员横向切换 -->
+  <scroll-view scroll-x class="member-scroll">
+    <view class="member-row">
+      <view
+        wx:for="{{members}}"
+        wx:key="id"
+        class="member-chip {{item.id === activeMember.id ? 'member-chip-active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSelectMember"
+      >
+        {{item.name}} · {{item.relationShort}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 危急值预警横幅 -->
+  <view wx:if="{{criticalAlert}}" class="alert-box">
+    <view class="alert-title">危急预警：{{criticalAlert.indicatorName}} {{criticalAlert.valueText}}</view>
+    <view class="muted" style="margin: 10rpx 0 18rpx;">{{criticalAlert.recommendedAction}}</view>
+    <view class="btn-danger" bindtap="onNotifyFamily">
+      {{criticalAlert.status === 'notified' ? '已推送紧急亲友（点击重发）' : '一键通知紧急亲友'}}
+    </view>
+  </view>
+
+  <!-- 档案总览卡片 -->
+  <view class="card">
+    <view class="card-title">{{activeMember.name}} · 健康一页通</view>
+    <view class="muted">档案号 {{activeMember.archiveNo}} · {{activeMember.sex === 'M' ? '男' : '女'}} {{activeMember.age}}岁 · 最近体检 {{activeMember.examDate}}</view>
+    <view class="quick-form">
+      <input
+        class="quick-input"
+        type="digit"
+        placeholder="快录今日收缩压 (mmHg)"
+        value="{{quickSbp}}"
+        bindinput="onInputSbp"
+      />
+      <view class="btn-primary quick-btn" bindtap="onSubmitSbp">快录同步</view>
+    </view>
+  </view>
+
+  <!-- 核心体检指标列表 -->
+  <view class="card">
+    <view class="card-title">核心体检与监测指标</view>
+    <view wx:for="{{activeMember.indicators}}" wx:key="code" class="ind-row">
+      <view>
+        <view class="ind-name">{{item.name}}</view>
+        <view class="muted">参考 {{item.ref.low}}–{{item.ref.high}} {{item.unit}}</view>
+      </view>
+      <view class="ind-right">
+        <text class="ind-val">{{item.value}} {{item.unit}}</text>
+        <text class="{{item.status === 'critical' ? 'tag-critical' : item.status === 'normal' ? 'tag-normal' : 'tag-abnormal'}}">
+          {{item.status === 'critical' ? '危急' : item.status === 'normal' ? '正常' : '需关注'}}
+        </text>
+      </view>
+    </view>
+  </view>
+</view>

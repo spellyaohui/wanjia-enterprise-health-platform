@@ -1,0 +1,2344 @@
+{
+  "enterprises": [
+    {
+      "id": "ent-huazhi",
+      "code": "WJ-ENT-202601",
+      "name": "华智科技集团有限公司",
+      "shortName": "华智科技",
+      "industry": "人工智能与企业软件",
+      "city": "上海 · 张江科学城",
+      "contractYear": 2026,
+      "checkupPackage": "2026 科创骨干深度慢病+肿瘤早筛套餐",
+      "examQuota": 320,
+      "status": "active",
+      "createdAt": "2024-02-15",
+      "departments": [
+        {
+          "id": "hz-rd",
+          "name": "研发中心",
+          "headName": "陈惠尔",
+          "targetCount": 8
+        },
+        {
+          "id": "hz-prod",
+          "name": "产品设计部",
+          "headName": "苏婉",
+          "targetCount": 4
+        },
+        {
+          "id": "hz-sales",
+          "name": "市场销售部",
+          "headName": "顾明泽",
+          "targetCount": 5
+        },
+        {
+          "id": "hz-ops",
+          "name": "运营支持部",
+          "headName": "许静怡",
+          "targetCount": 3
+        },
+        {
+          "id": "hz-hr",
+          "name": "职能管理部",
+          "headName": "周明远",
+          "targetCount": 2
+        }
+      ]
+    },
+    {
+      "id": "ent-shenjiang",
+      "code": "WJ-ENT-202602",
+      "name": "申江智能制造有限公司",
+      "shortName": "申江智造",
+      "industry": "精密装备与工业自动化",
+      "city": "苏州 · 工业园区",
+      "contractYear": 2026,
+      "checkupPackage": "2026 制造企业心血管+职业健康专项套餐",
+      "examQuota": 260,
+      "status": "active",
+      "createdAt": "2024-04-10",
+      "departments": [
+        {
+          "id": "sj-mfg",
+          "name": "精密制造部",
+          "headName": "王海涛",
+          "targetCount": 5
+        },
+        {
+          "id": "sj-qa",
+          "name": "质量检测部",
+          "headName": "钱丽华",
+          "targetCount": 3
+        },
+        {
+          "id": "sj-sc",
+          "name": "供应链物流部",
+          "headName": "赵志强",
+          "targetCount": 3
+        },
+        {
+          "id": "sj-eng",
+          "name": "工程研发部",
+          "headName": "吴承宇",
+          "targetCount": 3
+        }
+      ]
+    },
+    {
+      "id": "ent-mingyuan",
+      "code": "WJ-ENT-202603",
+      "name": "明远生物医药股份有限公司",
+      "shortName": "明远医药",
+      "industry": "创新药临床研发",
+      "city": "杭州 · 未来科技城",
+      "contractYear": 2026,
+      "checkupPackage": "2026 科研人员甲状腺+代谢+免疫体检套餐",
+      "examQuota": 180,
+      "status": "active",
+      "createdAt": "2025-01-20",
+      "departments": [
+        {
+          "id": "my-clin",
+          "name": "临床研究部",
+          "headName": "唐致远",
+          "targetCount": 4
+        },
+        {
+          "id": "my-chem",
+          "name": "药物化学部",
+          "headName": "陆清欢",
+          "targetCount": 3
+        },
+        {
+          "id": "my-qa",
+          "name": "质量法规部",
+          "headName": "沈嘉诚",
+          "targetCount": 3
+        }
+      ]
+    }
+  ],
+  "employees": [
+    {
+      "id": "emp-chen-huier",
+      "employeeNo": "HZ-1001",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-rd",
+      "departmentName": "研发中心",
+      "name": "陈惠尔",
+      "sex": "M",
+      "age": 41,
+      "jobTitle": "首席系统架构师",
+      "workType": "研发技术",
+      "phone": "138-0192-4510",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-12",
+      "riskLevel": "high",
+      "linkedMemberId": "mem-chen-huier",
+      "householdId": "hh-chen-huier",
+      "familyMemberCount": 3,
+      "findings": [
+        {
+          "id": "f-hz-01",
+          "code": "IFG_DIABETES",
+          "name": "空腹血糖升高/糖耐量异常",
+          "category": "代谢内分泌",
+          "severity": "high",
+          "detail": "空腹血糖 6.8 mmol/L（糖尿病前期升高）",
+          "metricText": "FPG 6.8 mmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-12",
+          "recheckDept": "内分泌科",
+          "recheckTimeframe": "1月",
+          "followUpStatus": "scheduled"
+        },
+        {
+          "id": "f-hz-02",
+          "code": "HYPERTENSION",
+          "name": "血压偏高/高血压",
+          "category": "心血管",
+          "severity": "high",
+          "detail": "诊室血压 146/92 mmHg（1级高血压倾向）",
+          "metricText": "BP 146/92 mmHg",
+          "examYear": 2026,
+          "examDate": "2026-04-12",
+          "recheckDept": "心血管内科",
+          "recheckTimeframe": "1月",
+          "followUpStatus": "reminded"
+        },
+        {
+          "id": "f-hz-03",
+          "code": "FATTY_LIVER",
+          "name": "脂肪肝",
+          "category": "肝胆消化",
+          "severity": "moderate",
+          "detail": "中度脂肪肝（超声肝实质回声密集增强）",
+          "metricText": "BMI 27.4 / 肝超声中度",
+          "examYear": 2026,
+          "examDate": "2026-04-12",
+          "recheckDept": "消化内科 / 营养门诊",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-hz-04",
+          "code": "DYSLIPIDEMIA",
+          "name": "血脂异常",
+          "category": "代谢内分泌",
+          "severity": "moderate",
+          "detail": "高甘油三酯血症（TG 2.03 mmol/L）",
+          "metricText": "TG 2.03 mmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-12",
+          "recheckDept": "心血管内科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 3,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 3,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-02",
+      "employeeNo": "HZ-1002",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-rd",
+      "departmentName": "研发中心",
+      "name": "林致远",
+      "sex": "M",
+      "age": 34,
+      "jobTitle": "后端技术专家",
+      "workType": "研发技术",
+      "phone": "138-2031-1102",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-12",
+      "riskLevel": "high",
+      "householdId": "hh-hz-02",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-hz-05",
+          "code": "FATTY_LIVER",
+          "name": "脂肪肝",
+          "category": "肝胆消化",
+          "severity": "moderate",
+          "detail": "中度脂肪肝伴肝内回声增粗",
+          "metricText": "BMI 28.1",
+          "examYear": 2026,
+          "examDate": "2026-04-12",
+          "recheckDept": "消化内科 / 营养门诊",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-hz-06",
+          "code": "HYPERURICEMIA",
+          "name": "高尿酸血症",
+          "category": "代谢内分泌",
+          "severity": "high",
+          "detail": "血尿酸 526 μmol/L（无症状高尿酸血症）",
+          "metricText": "UA 526 μmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-12",
+          "recheckDept": "内分泌风湿科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "reminded"
+        },
+        {
+          "id": "f-hz-07",
+          "code": "CERVICAL_SPINE",
+          "name": "颈椎/腰椎退行性变",
+          "category": "脊柱骨骼",
+          "severity": "mild",
+          "detail": "颈椎生理曲度变直（C4-C6轻度骨质增生）",
+          "metricText": "DR 颈椎正侧位",
+          "examYear": 2026,
+          "examDate": "2026-04-12",
+          "recheckDept": "康复医学科 / 骨科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "reviewed"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 2,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 3,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-03",
+      "employeeNo": "HZ-1003",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-rd",
+      "departmentName": "研发中心",
+      "name": "张雨桐",
+      "sex": "F",
+      "age": 31,
+      "jobTitle": "算法工程师",
+      "workType": "研发技术",
+      "phone": "139-1122-3303",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-13",
+      "riskLevel": "high",
+      "householdId": "hh-hz-03",
+      "familyMemberCount": 1,
+      "findings": [
+        {
+          "id": "f-hz-08",
+          "code": "THYROID_NODULE",
+          "name": "甲状腺结节",
+          "category": "甲状腺乳腺",
+          "severity": "high",
+          "detail": "甲状腺右叶实性低回声结节 TI-RADS 4A类（7.8×5.2mm）",
+          "metricText": "TI-RADS 4A",
+          "examYear": 2026,
+          "examDate": "2026-04-13",
+          "recheckDept": "甲乳外科 / 内分泌科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-hz-09",
+          "code": "CERVICAL_SPINE",
+          "name": "颈椎/腰椎退行性变",
+          "category": "脊柱骨骼",
+          "severity": "mild",
+          "detail": "颈椎生理曲度反弓",
+          "metricText": "颈椎曲度异常",
+          "examYear": 2026,
+          "examDate": "2026-04-13",
+          "recheckDept": "康复医学科 / 骨科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "reviewed"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-04",
+      "employeeNo": "HZ-1004",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-rd",
+      "departmentName": "研发中心",
+      "name": "刘浩然",
+      "sex": "M",
+      "age": 28,
+      "jobTitle": "前端开发工程师",
+      "workType": "研发技术",
+      "phone": "137-4455-1004",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-13",
+      "riskLevel": "moderate",
+      "householdId": "hh-hz-04",
+      "familyMemberCount": 0,
+      "findings": [
+        {
+          "id": "f-hz-10",
+          "code": "FATTY_LIVER",
+          "name": "脂肪肝",
+          "category": "肝胆消化",
+          "severity": "mild",
+          "detail": "轻度脂肪肝",
+          "metricText": "肝超声轻度",
+          "examYear": 2026,
+          "examDate": "2026-04-13",
+          "recheckDept": "消化内科 / 营养门诊",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-hz-11",
+          "code": "HYPERURICEMIA",
+          "name": "高尿酸血症",
+          "category": "代谢内分泌",
+          "severity": "moderate",
+          "detail": "血尿酸 468 μmol/L",
+          "metricText": "UA 468 μmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-13",
+          "recheckDept": "内分泌风湿科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-05",
+      "employeeNo": "HZ-1005",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-rd",
+      "departmentName": "研发中心",
+      "name": "徐嘉明",
+      "sex": "M",
+      "age": 45,
+      "jobTitle": "研发总监",
+      "workType": "研发技术",
+      "phone": "138-8877-1005",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-14",
+      "riskLevel": "critical",
+      "householdId": "hh-hz-05",
+      "familyMemberCount": 3,
+      "findings": [
+        {
+          "id": "f-hz-12",
+          "code": "LUNG_NODULE",
+          "name": "肺部结节",
+          "category": "呼吸肺部",
+          "severity": "critical",
+          "detail": "右肺上叶混合磨玻璃结节（9.5mm，建议胸外科薄层CT复查）",
+          "metricText": "mGGN 9.5mm",
+          "examYear": 2026,
+          "examDate": "2026-04-14",
+          "recheckDept": "胸外科 / 呼吸内科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "scheduled"
+        },
+        {
+          "id": "f-hz-13",
+          "code": "HYPERTENSION",
+          "name": "血压偏高/高血压",
+          "category": "心血管",
+          "severity": "high",
+          "detail": "血压 156/98 mmHg（2级高血压倾向）",
+          "metricText": "BP 156/98 mmHg",
+          "examYear": 2026,
+          "examDate": "2026-04-14",
+          "recheckDept": "心血管内科",
+          "recheckTimeframe": "1月",
+          "followUpStatus": "reminded"
+        },
+        {
+          "id": "f-hz-14",
+          "code": "FATTY_LIVER",
+          "name": "脂肪肝",
+          "category": "肝胆消化",
+          "severity": "moderate",
+          "detail": "中度脂肪肝",
+          "metricText": "BMI 27.9",
+          "examYear": 2026,
+          "examDate": "2026-04-14",
+          "recheckDept": "消化内科 / 营养门诊",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-hz-15",
+          "code": "LIVER_ENZYME",
+          "name": "肝功能转氨酶升高",
+          "category": "肝胆消化",
+          "severity": "high",
+          "detail": "谷丙转氨酶 ALT 88 U/L（升高>2倍上限）",
+          "metricText": "ALT 88 U/L",
+          "examYear": 2026,
+          "examDate": "2026-04-14",
+          "recheckDept": "肝病消化科",
+          "recheckTimeframe": "1月",
+          "followUpStatus": "pending"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 2,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 3,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-06",
+      "employeeNo": "HZ-1006",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-rd",
+      "departmentName": "研发中心",
+      "name": "陈思琪",
+      "sex": "F",
+      "age": 26,
+      "jobTitle": "测试开发工程师",
+      "workType": "研发技术",
+      "phone": "136-1006-8821",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-14",
+      "riskLevel": "low",
+      "householdId": "hh-hz-06",
+      "familyMemberCount": 0,
+      "findings": [],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": false,
+          "positiveCount": 0,
+          "hadPositive": false
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-07",
+      "employeeNo": "HZ-1007",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-rd",
+      "departmentName": "研发中心",
+      "name": "孙鹏飞",
+      "sex": "M",
+      "age": 37,
+      "jobTitle": "云原生架构师",
+      "workType": "研发技术",
+      "phone": "135-6677-1007",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-15",
+      "riskLevel": "moderate",
+      "householdId": "hh-hz-07",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-hz-16",
+          "code": "DYSLIPIDEMIA",
+          "name": "血脂异常",
+          "category": "代谢内分泌",
+          "severity": "moderate",
+          "detail": "LDL-C 3.92 mmol/L（低密度脂蛋白升高）",
+          "metricText": "LDL-C 3.92 mmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-15",
+          "recheckDept": "心血管内科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-hz-17",
+          "code": "CERVICAL_SPINE",
+          "name": "颈椎/腰椎退行性变",
+          "category": "脊柱骨骼",
+          "severity": "mild",
+          "detail": "颈椎轻度退行性变",
+          "metricText": "C5-C6 椎间隙略窄",
+          "examYear": 2026,
+          "examDate": "2026-04-15",
+          "recheckDept": "康复医学科 / 骨科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "reviewed"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 2,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-08",
+      "employeeNo": "HZ-1008",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-prod",
+      "departmentName": "产品设计部",
+      "name": "苏婉",
+      "sex": "F",
+      "age": 35,
+      "jobTitle": "产品设计总监",
+      "workType": "管理职能",
+      "phone": "139-2211-1008",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-15",
+      "riskLevel": "moderate",
+      "householdId": "hh-hz-08",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-hz-18",
+          "code": "THYROID_NODULE",
+          "name": "甲状腺结节",
+          "category": "甲状腺乳腺",
+          "severity": "moderate",
+          "detail": "甲状腺左叶囊实性结节 TI-RADS 3类（5.4×3.8mm）",
+          "metricText": "TI-RADS 3类",
+          "examYear": 2026,
+          "examDate": "2026-04-15",
+          "recheckDept": "甲乳外科 / 内分泌科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "scheduled"
+        },
+        {
+          "id": "f-hz-19",
+          "code": "CERVICAL_SPINE",
+          "name": "颈椎/腰椎退行性变",
+          "category": "脊柱骨骼",
+          "severity": "mild",
+          "detail": "颈椎曲度变直",
+          "metricText": "颈椎DR",
+          "examYear": 2026,
+          "examDate": "2026-04-15",
+          "recheckDept": "康复医学科 / 骨科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "reviewed"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-09",
+      "employeeNo": "HZ-1009",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-prod",
+      "departmentName": "产品设计部",
+      "name": "叶清秋",
+      "sex": "F",
+      "age": 29,
+      "jobTitle": "交互设计师",
+      "workType": "研发技术",
+      "phone": "138-3344-1009",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-15",
+      "riskLevel": "low",
+      "householdId": "hh-hz-09",
+      "familyMemberCount": 1,
+      "findings": [
+        {
+          "id": "f-hz-20",
+          "code": "THYROID_NODULE",
+          "name": "甲状腺结节",
+          "category": "甲状腺乳腺",
+          "severity": "mild",
+          "detail": "甲状腺多发小结节 TI-RADS 2-3类（最大 3.5mm）",
+          "metricText": "TI-RADS 3类",
+          "examYear": 2026,
+          "examDate": "2026-04-15",
+          "recheckDept": "甲乳外科 / 内分泌科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "reviewed"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-10",
+      "employeeNo": "HZ-1010",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-prod",
+      "departmentName": "产品设计部",
+      "name": "罗天宇",
+      "sex": "M",
+      "age": 32,
+      "jobTitle": "高级产品经理",
+      "workType": "研发技术",
+      "phone": "137-5566-1010",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-16",
+      "riskLevel": "low",
+      "householdId": "hh-hz-10",
+      "familyMemberCount": 0,
+      "findings": [],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-11",
+      "employeeNo": "HZ-1011",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-sales",
+      "departmentName": "市场销售部",
+      "name": "顾明泽",
+      "sex": "M",
+      "age": 43,
+      "jobTitle": "大客户销售总监",
+      "workType": "市场销售",
+      "phone": "139-8800-1011",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-16",
+      "riskLevel": "high",
+      "householdId": "hh-hz-11",
+      "familyMemberCount": 3,
+      "findings": [
+        {
+          "id": "f-hz-21",
+          "code": "FATTY_LIVER",
+          "name": "脂肪肝",
+          "category": "肝胆消化",
+          "severity": "high",
+          "detail": "重度脂肪肝（伴轻度肝肿大）",
+          "metricText": "重度脂肪肝",
+          "examYear": 2026,
+          "examDate": "2026-04-16",
+          "recheckDept": "消化内科 / 营养门诊",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "reminded"
+        },
+        {
+          "id": "f-hz-22",
+          "code": "HYPERURICEMIA",
+          "name": "高尿酸血症",
+          "category": "代谢内分泌",
+          "severity": "high",
+          "detail": "血尿酸 542 μmol/L（既往有痛风发作史）",
+          "metricText": "UA 542 μmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-16",
+          "recheckDept": "内分泌风湿科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-hz-23",
+          "code": "LIVER_ENZYME",
+          "name": "肝功能转氨酶升高",
+          "category": "肝胆消化",
+          "severity": "high",
+          "detail": "GGT 112 U/L，ALT 74 U/L（酒精/脂肪肝相关）",
+          "metricText": "GGT 112 U/L",
+          "examYear": 2026,
+          "examDate": "2026-04-16",
+          "recheckDept": "肝病消化科",
+          "recheckTimeframe": "1月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-hz-24",
+          "code": "HYPERTENSION",
+          "name": "血压偏高/高血压",
+          "category": "心血管",
+          "severity": "high",
+          "detail": "血压 152/96 mmHg",
+          "metricText": "BP 152/96 mmHg",
+          "examYear": 2026,
+          "examDate": "2026-04-16",
+          "recheckDept": "心血管内科",
+          "recheckTimeframe": "1月",
+          "followUpStatus": "scheduled"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 3,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 4,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-12",
+      "employeeNo": "HZ-1012",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-sales",
+      "departmentName": "市场销售部",
+      "name": "马骁",
+      "sex": "M",
+      "age": 38,
+      "jobTitle": "华东区销售经理",
+      "workType": "市场销售",
+      "phone": "138-9911-1012",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-16",
+      "riskLevel": "high",
+      "householdId": "hh-hz-12",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-hz-25",
+          "code": "FATTY_LIVER",
+          "name": "脂肪肝",
+          "category": "肝胆消化",
+          "severity": "moderate",
+          "detail": "中度脂肪肝",
+          "metricText": "中度脂肪肝",
+          "examYear": 2026,
+          "examDate": "2026-04-16",
+          "recheckDept": "消化内科 / 营养门诊",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-hz-26",
+          "code": "DYSLIPIDEMIA",
+          "name": "血脂异常",
+          "category": "代谢内分泌",
+          "severity": "high",
+          "detail": "甘油三酯 TG 3.86 mmol/L（明显升高）",
+          "metricText": "TG 3.86 mmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-16",
+          "recheckDept": "心血管内科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "reminded"
+        },
+        {
+          "id": "f-hz-27",
+          "code": "HYPERURICEMIA",
+          "name": "高尿酸血症",
+          "category": "代谢内分泌",
+          "severity": "moderate",
+          "detail": "血尿酸 488 μmol/L",
+          "metricText": "UA 488 μmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-16",
+          "recheckDept": "内分泌风湿科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 2,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 2,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-13",
+      "employeeNo": "HZ-1013",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-sales",
+      "departmentName": "市场销售部",
+      "name": "何佳妮",
+      "sex": "F",
+      "age": 33,
+      "jobTitle": "渠道商务经理",
+      "workType": "市场销售",
+      "phone": "137-2233-1013",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-17",
+      "riskLevel": "moderate",
+      "householdId": "hh-hz-13",
+      "familyMemberCount": 1,
+      "findings": [
+        {
+          "id": "f-hz-28",
+          "code": "THYROID_NODULE",
+          "name": "甲状腺结节",
+          "category": "甲状腺乳腺",
+          "severity": "moderate",
+          "detail": "甲状腺双叶结节 TI-RADS 3类（最大 6.1mm）",
+          "metricText": "TI-RADS 3类",
+          "examYear": 2026,
+          "examDate": "2026-04-17",
+          "recheckDept": "甲乳外科 / 内分泌科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "scheduled"
+        },
+        {
+          "id": "f-hz-29",
+          "code": "LUNG_NODULE",
+          "name": "肺部结节",
+          "category": "呼吸肺部",
+          "severity": "moderate",
+          "detail": "左肺下叶微小结节 4.2mm（建议12月随访）",
+          "metricText": "实性结节 4.2mm",
+          "examYear": 2026,
+          "examDate": "2026-04-17",
+          "recheckDept": "胸外科 / 呼吸内科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "reviewed"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-14",
+      "employeeNo": "HZ-1014",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-sales",
+      "departmentName": "市场销售部",
+      "name": "梁博文",
+      "sex": "M",
+      "age": 49,
+      "jobTitle": "政企客户顾问",
+      "workType": "市场销售",
+      "phone": "139-3344-1014",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-17",
+      "riskLevel": "high",
+      "householdId": "hh-hz-14",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-hz-30",
+          "code": "IFG_DIABETES",
+          "name": "空腹血糖升高/糖耐量异常",
+          "category": "代谢内分泌",
+          "severity": "high",
+          "detail": "空腹血糖 7.4 mmol/L，HbA1c 6.9%",
+          "metricText": "FPG 7.4 / HbA1c 6.9%",
+          "examYear": 2026,
+          "examDate": "2026-04-17",
+          "recheckDept": "内分泌科",
+          "recheckTimeframe": "1月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-hz-31",
+          "code": "HYPERTENSION",
+          "name": "血压偏高/高血压",
+          "category": "心血管",
+          "severity": "high",
+          "detail": "血压 148/94 mmHg",
+          "metricText": "BP 148/94 mmHg",
+          "examYear": 2026,
+          "examDate": "2026-04-17",
+          "recheckDept": "心血管内科",
+          "recheckTimeframe": "1月",
+          "followUpStatus": "reminded"
+        },
+        {
+          "id": "f-hz-32",
+          "code": "KIDNEY_STONE",
+          "name": "泌尿系结石/结晶",
+          "category": "泌尿肾脏",
+          "severity": "mild",
+          "detail": "左肾下盏小结石 4mm",
+          "metricText": "肾超声 4mm",
+          "examYear": 2026,
+          "examDate": "2026-04-17",
+          "recheckDept": "泌尿外科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "reviewed"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 2,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 3,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-15",
+      "employeeNo": "HZ-1015",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-ops",
+      "departmentName": "运营支持部",
+      "name": "许静怡",
+      "sex": "F",
+      "age": 36,
+      "jobTitle": "客户成功经理",
+      "workType": "管理职能",
+      "phone": "136-7788-1015",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-18",
+      "riskLevel": "moderate",
+      "householdId": "hh-hz-15",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-hz-33",
+          "code": "THYROID_NODULE",
+          "name": "甲状腺结节",
+          "category": "甲状腺乳腺",
+          "severity": "moderate",
+          "detail": "甲状腺右叶结节 TI-RADS 3类（4.9mm）",
+          "metricText": "TI-RADS 3类",
+          "examYear": 2026,
+          "examDate": "2026-04-18",
+          "recheckDept": "甲乳外科 / 内分泌科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "reviewed"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-16",
+      "employeeNo": "HZ-1016",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-ops",
+      "departmentName": "运营支持部",
+      "name": "丁一帆",
+      "sex": "M",
+      "age": 27,
+      "jobTitle": "运维工程师",
+      "workType": "研发技术",
+      "phone": "135-1016-2300",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-18",
+      "riskLevel": "low",
+      "householdId": "hh-hz-16",
+      "familyMemberCount": 0,
+      "findings": [],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-17",
+      "employeeNo": "HZ-1017",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-hr",
+      "departmentName": "职能管理部",
+      "name": "周明远",
+      "sex": "M",
+      "age": 44,
+      "jobTitle": "HR健康福利总监",
+      "workType": "管理职能",
+      "phone": "139-0188-2001",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-18",
+      "riskLevel": "moderate",
+      "householdId": "hh-hz-17",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-hz-34",
+          "code": "DYSLIPIDEMIA",
+          "name": "血脂异常",
+          "category": "代谢内分泌",
+          "severity": "moderate",
+          "detail": "总胆固醇 5.68 mmol/L，LDL-C 3.65 mmol/L",
+          "metricText": "LDL-C 3.65 mmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-18",
+          "recheckDept": "心血管内科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "reviewed"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-hz-18",
+      "employeeNo": "HZ-1018",
+      "enterpriseId": "ent-huazhi",
+      "departmentId": "hz-ops",
+      "departmentName": "运营支持部",
+      "name": "宋子涵",
+      "sex": "F",
+      "age": 25,
+      "jobTitle": "实施顾问",
+      "workType": "管理职能",
+      "phone": "138-1018-9940",
+      "examStatus": "scheduled",
+      "examYear": 2026,
+      "riskLevel": "low",
+      "householdId": "hh-hz-18",
+      "familyMemberCount": 0,
+      "findings": [],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": false,
+          "positiveCount": 0,
+          "hadPositive": false
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        }
+      ]
+    },
+    {
+      "id": "emp-wang-haitao",
+      "employeeNo": "SJ-2001",
+      "enterpriseId": "ent-shenjiang",
+      "departmentId": "sj-mfg",
+      "departmentName": "精密制造部",
+      "name": "王海涛",
+      "sex": "M",
+      "age": 46,
+      "jobTitle": "车间精密制造主管",
+      "workType": "生产一线",
+      "phone": "139-5120-8801",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-10",
+      "riskLevel": "high",
+      "linkedMemberId": "m-wang-haitao",
+      "householdId": "hh-wang-haitao",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-sj-01",
+          "code": "HYPERTENSION",
+          "name": "血压偏高/高血压",
+          "category": "心血管",
+          "severity": "high",
+          "detail": "诊室血压 154/96 mmHg（建议心血管科调整降压方案）",
+          "metricText": "BP 154/96 mmHg",
+          "examYear": 2026,
+          "examDate": "2026-04-10",
+          "recheckDept": "心血管内科",
+          "recheckTimeframe": "1月",
+          "followUpStatus": "reminded"
+        },
+        {
+          "id": "f-sj-02",
+          "code": "FATTY_LIVER",
+          "name": "脂肪肝",
+          "category": "肝胆消化",
+          "severity": "moderate",
+          "detail": "中度脂肪肝",
+          "metricText": "BMI 27.6",
+          "examYear": 2026,
+          "examDate": "2026-04-10",
+          "recheckDept": "消化内科 / 营养门诊",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-sj-03",
+          "code": "CERVICAL_SPINE",
+          "name": "颈椎/腰椎退行性变",
+          "category": "脊柱骨骼",
+          "severity": "moderate",
+          "detail": "腰椎 L4-L5 间盘膨出伴骨质增生",
+          "metricText": "腰椎DR",
+          "examYear": 2026,
+          "examDate": "2026-04-10",
+          "recheckDept": "康复医学科 / 骨科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "scheduled"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 2,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 2,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-sj-02",
+      "employeeNo": "SJ-2002",
+      "enterpriseId": "ent-shenjiang",
+      "departmentId": "sj-mfg",
+      "departmentName": "精密制造部",
+      "name": "曹建军",
+      "sex": "M",
+      "age": 52,
+      "jobTitle": "数控高级技师",
+      "workType": "生产一线",
+      "phone": "138-5120-2002",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-10",
+      "riskLevel": "critical",
+      "householdId": "hh-sj-02",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-sj-04",
+          "code": "HYPERTENSION",
+          "name": "血压偏高/高血压",
+          "category": "心血管",
+          "severity": "critical",
+          "detail": "诊室血压 172/104 mmHg（2-3级高血压危急复查）",
+          "metricText": "BP 172/104 mmHg",
+          "examYear": 2026,
+          "examDate": "2026-04-10",
+          "recheckDept": "心血管内科",
+          "recheckTimeframe": "1月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-sj-05",
+          "code": "IFG_DIABETES",
+          "name": "空腹血糖升高/糖耐量异常",
+          "category": "代谢内分泌",
+          "severity": "high",
+          "detail": "空腹血糖 7.8 mmol/L",
+          "metricText": "FPG 7.8 mmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-10",
+          "recheckDept": "内分泌科",
+          "recheckTimeframe": "1月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-sj-06",
+          "code": "LUNG_NODULE",
+          "name": "肺部结节",
+          "category": "呼吸肺部",
+          "severity": "high",
+          "detail": "右肺中叶实性结节 6.8mm（长期吸烟史）",
+          "metricText": "结节 6.8mm",
+          "examYear": 2026,
+          "examDate": "2026-04-10",
+          "recheckDept": "胸外科 / 呼吸内科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "scheduled"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 2,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 3,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-sj-03",
+      "employeeNo": "SJ-2003",
+      "enterpriseId": "ent-shenjiang",
+      "departmentId": "sj-mfg",
+      "departmentName": "精密制造部",
+      "name": "胡振宇",
+      "sex": "M",
+      "age": 39,
+      "jobTitle": "装配班组长",
+      "workType": "生产一线",
+      "phone": "137-5120-2003",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-10",
+      "riskLevel": "moderate",
+      "householdId": "hh-sj-03",
+      "familyMemberCount": 1,
+      "findings": [
+        {
+          "id": "f-sj-07",
+          "code": "CERVICAL_SPINE",
+          "name": "颈椎/腰椎退行性变",
+          "category": "脊柱骨骼",
+          "severity": "moderate",
+          "detail": "腰椎退行性变",
+          "metricText": "L5-S1 略窄",
+          "examYear": 2026,
+          "examDate": "2026-04-10",
+          "recheckDept": "康复医学科 / 骨科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "reviewed"
+        },
+        {
+          "id": "f-sj-08",
+          "code": "HYPERURICEMIA",
+          "name": "高尿酸血症",
+          "category": "代谢内分泌",
+          "severity": "moderate",
+          "detail": "血尿酸 475 μmol/L",
+          "metricText": "UA 475 μmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-10",
+          "recheckDept": "内分泌风湿科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-sj-04",
+      "employeeNo": "SJ-2004",
+      "enterpriseId": "ent-shenjiang",
+      "departmentId": "sj-mfg",
+      "departmentName": "精密制造部",
+      "name": "郭明辉",
+      "sex": "M",
+      "age": 31,
+      "jobTitle": "设备维护技师",
+      "workType": "生产一线",
+      "phone": "136-5120-2004",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-11",
+      "riskLevel": "low",
+      "householdId": "hh-sj-04",
+      "familyMemberCount": 0,
+      "findings": [],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        }
+      ]
+    },
+    {
+      "id": "emp-sj-05",
+      "employeeNo": "SJ-2005",
+      "enterpriseId": "ent-shenjiang",
+      "departmentId": "sj-qa",
+      "departmentName": "质量检测部",
+      "name": "钱丽华",
+      "sex": "F",
+      "age": 42,
+      "jobTitle": "质检部经理",
+      "workType": "管理职能",
+      "phone": "139-5120-2005",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-11",
+      "riskLevel": "moderate",
+      "householdId": "hh-sj-05",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-sj-09",
+          "code": "THYROID_NODULE",
+          "name": "甲状腺结节",
+          "category": "甲状腺乳腺",
+          "severity": "moderate",
+          "detail": "甲状腺左叶结节 TI-RADS 3类（5.5mm）",
+          "metricText": "TI-RADS 3类",
+          "examYear": 2026,
+          "examDate": "2026-04-11",
+          "recheckDept": "甲乳外科 / 内分泌科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "scheduled"
+        },
+        {
+          "id": "f-sj-10",
+          "code": "DYSLIPIDEMIA",
+          "name": "血脂异常",
+          "category": "代谢内分泌",
+          "severity": "moderate",
+          "detail": "LDL-C 3.74 mmol/L",
+          "metricText": "LDL-C 3.74 mmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-11",
+          "recheckDept": "心血管内科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "reviewed"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 2,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-sj-06",
+      "employeeNo": "SJ-2006",
+      "enterpriseId": "ent-shenjiang",
+      "departmentId": "sj-qa",
+      "departmentName": "质量检测部",
+      "name": "袁梦瑶",
+      "sex": "F",
+      "age": 29,
+      "jobTitle": "计量工程师",
+      "workType": "研发技术",
+      "phone": "135-5120-2006",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-11",
+      "riskLevel": "low",
+      "householdId": "hh-sj-06",
+      "familyMemberCount": 0,
+      "findings": [],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        }
+      ]
+    },
+    {
+      "id": "emp-sj-07",
+      "employeeNo": "SJ-2007",
+      "enterpriseId": "ent-shenjiang",
+      "departmentId": "sj-sc",
+      "departmentName": "供应链物流部",
+      "name": "赵志强",
+      "sex": "M",
+      "age": 48,
+      "jobTitle": "仓储物流主管",
+      "workType": "生产一线",
+      "phone": "138-5120-2007",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-12",
+      "riskLevel": "high",
+      "householdId": "hh-sj-07",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-sj-11",
+          "code": "HYPERTENSION",
+          "name": "血压偏高/高血压",
+          "category": "心血管",
+          "severity": "high",
+          "detail": "血压 150/94 mmHg",
+          "metricText": "BP 150/94 mmHg",
+          "examYear": 2026,
+          "examDate": "2026-04-12",
+          "recheckDept": "心血管内科",
+          "recheckTimeframe": "1月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-sj-12",
+          "code": "FATTY_LIVER",
+          "name": "脂肪肝",
+          "category": "肝胆消化",
+          "severity": "moderate",
+          "detail": "中度脂肪肝",
+          "metricText": "中度脂肪肝",
+          "examYear": 2026,
+          "examDate": "2026-04-12",
+          "recheckDept": "消化内科 / 营养门诊",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        },
+        {
+          "id": "f-sj-13",
+          "code": "KIDNEY_STONE",
+          "name": "泌尿系结石/结晶",
+          "category": "泌尿肾脏",
+          "severity": "mild",
+          "detail": "右肾小结石 5mm",
+          "metricText": "肾超声 5mm",
+          "examYear": 2026,
+          "examDate": "2026-04-12",
+          "recheckDept": "泌尿外科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "reviewed"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 2,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 2,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-sj-08",
+      "employeeNo": "SJ-2008",
+      "enterpriseId": "ent-shenjiang",
+      "departmentId": "sj-sc",
+      "departmentName": "供应链物流部",
+      "name": "方磊",
+      "sex": "M",
+      "age": 35,
+      "jobTitle": "采购计划员",
+      "workType": "管理职能",
+      "phone": "137-5120-2008",
+      "examStatus": "unscheduled",
+      "examYear": 2026,
+      "riskLevel": "low",
+      "householdId": "hh-sj-08",
+      "familyMemberCount": 1,
+      "findings": [],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-sj-09",
+      "employeeNo": "SJ-2009",
+      "enterpriseId": "ent-shenjiang",
+      "departmentId": "sj-eng",
+      "departmentName": "工程研发部",
+      "name": "吴承宇",
+      "sex": "M",
+      "age": 38,
+      "jobTitle": "PLC 控制高级工程师",
+      "workType": "研发技术",
+      "phone": "139-5120-2009",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-12",
+      "riskLevel": "moderate",
+      "householdId": "hh-sj-09",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-sj-14",
+          "code": "FATTY_LIVER",
+          "name": "脂肪肝",
+          "category": "肝胆消化",
+          "severity": "mild",
+          "detail": "轻度脂肪肝",
+          "metricText": "轻度脂肪肝",
+          "examYear": 2026,
+          "examDate": "2026-04-12",
+          "recheckDept": "消化内科 / 营养门诊",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "reviewed"
+        },
+        {
+          "id": "f-sj-15",
+          "code": "DYSLIPIDEMIA",
+          "name": "血脂异常",
+          "category": "代谢内分泌",
+          "severity": "moderate",
+          "detail": "TG 2.45 mmol/L",
+          "metricText": "TG 2.45 mmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-12",
+          "recheckDept": "心血管内科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 2,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-sj-10",
+      "employeeNo": "SJ-2010",
+      "enterpriseId": "ent-shenjiang",
+      "departmentId": "sj-eng",
+      "departmentName": "工程研发部",
+      "name": "梁静",
+      "sex": "F",
+      "age": 36,
+      "jobTitle": "EHS职业健康主管",
+      "workType": "管理职能",
+      "phone": "139-5120-8899",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-12",
+      "riskLevel": "low",
+      "householdId": "hh-sj-10",
+      "familyMemberCount": 1,
+      "findings": [],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        }
+      ]
+    },
+    {
+      "id": "emp-my-01",
+      "employeeNo": "MY-3001",
+      "enterpriseId": "ent-mingyuan",
+      "departmentId": "my-clin",
+      "departmentName": "临床研究部",
+      "name": "唐致远",
+      "sex": "M",
+      "age": 42,
+      "jobTitle": "临床医学总监",
+      "workType": "医药实验",
+      "phone": "139-5710-3001",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-08",
+      "riskLevel": "high",
+      "householdId": "hh-my-01",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-my-01",
+          "code": "DYSLIPIDEMIA",
+          "name": "血脂异常",
+          "category": "代谢内分泌",
+          "severity": "high",
+          "detail": "LDL-C 4.18 mmol/L（动脉硬化高危）",
+          "metricText": "LDL-C 4.18 mmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-08",
+          "recheckDept": "心血管内科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "scheduled"
+        },
+        {
+          "id": "f-my-02",
+          "code": "FATTY_LIVER",
+          "name": "脂肪肝",
+          "category": "肝胆消化",
+          "severity": "moderate",
+          "detail": "中度脂肪肝",
+          "metricText": "中度脂肪肝",
+          "examYear": 2026,
+          "examDate": "2026-04-08",
+          "recheckDept": "消化内科 / 营养门诊",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 2,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-my-02",
+      "employeeNo": "MY-3002",
+      "enterpriseId": "ent-mingyuan",
+      "departmentId": "my-clin",
+      "departmentName": "临床研究部",
+      "name": "白雪凝",
+      "sex": "F",
+      "age": 34,
+      "jobTitle": "临床监查经理 CRA",
+      "workType": "医药实验",
+      "phone": "138-5710-3002",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-08",
+      "riskLevel": "high",
+      "householdId": "hh-my-02",
+      "familyMemberCount": 1,
+      "findings": [
+        {
+          "id": "f-my-03",
+          "code": "THYROID_NODULE",
+          "name": "甲状腺结节",
+          "category": "甲状腺乳腺",
+          "severity": "high",
+          "detail": "甲状腺左叶结节 TI-RADS 4A类（6.5mm）",
+          "metricText": "TI-RADS 4A",
+          "examYear": 2026,
+          "examDate": "2026-04-08",
+          "recheckDept": "甲乳外科 / 内分泌科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "reminded"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-my-03",
+      "employeeNo": "MY-3003",
+      "enterpriseId": "ent-mingyuan",
+      "departmentId": "my-clin",
+      "departmentName": "临床研究部",
+      "name": "程子墨",
+      "sex": "M",
+      "age": 30,
+      "jobTitle": "生物统计师",
+      "workType": "医药实验",
+      "phone": "137-5710-3003",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-09",
+      "riskLevel": "low",
+      "householdId": "hh-my-03",
+      "familyMemberCount": 0,
+      "findings": [],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        }
+      ]
+    },
+    {
+      "id": "emp-my-04",
+      "employeeNo": "MY-3004",
+      "enterpriseId": "ent-mingyuan",
+      "departmentId": "my-chem",
+      "departmentName": "药物化学部",
+      "name": "陆清欢",
+      "sex": "F",
+      "age": 37,
+      "jobTitle": "合成研发首席科学家",
+      "workType": "医药实验",
+      "phone": "139-5710-3004",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-09",
+      "riskLevel": "moderate",
+      "householdId": "hh-my-04",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-my-04",
+          "code": "THYROID_NODULE",
+          "name": "甲状腺结节",
+          "category": "甲状腺乳腺",
+          "severity": "moderate",
+          "detail": "甲状腺右叶结节 TI-RADS 3类（5.0mm）",
+          "metricText": "TI-RADS 3类",
+          "examYear": 2026,
+          "examDate": "2026-04-09",
+          "recheckDept": "甲乳外科 / 内分泌科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "reviewed"
+        },
+        {
+          "id": "f-my-05",
+          "code": "LIVER_ENZYME",
+          "name": "肝功能转氨酶升高",
+          "category": "肝胆消化",
+          "severity": "moderate",
+          "detail": "ALT 56 U/L（轻度升高，建议复查肝功）",
+          "metricText": "ALT 56 U/L",
+          "examYear": 2026,
+          "examDate": "2026-04-09",
+          "recheckDept": "肝病消化科",
+          "recheckTimeframe": "1月",
+          "followUpStatus": "pending"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-my-05",
+      "employeeNo": "MY-3005",
+      "enterpriseId": "ent-mingyuan",
+      "departmentId": "my-chem",
+      "departmentName": "药物化学部",
+      "name": "肖锐",
+      "sex": "M",
+      "age": 33,
+      "jobTitle": "制剂研究员",
+      "workType": "医药实验",
+      "phone": "136-5710-3005",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-09",
+      "riskLevel": "moderate",
+      "householdId": "hh-my-05",
+      "familyMemberCount": 1,
+      "findings": [
+        {
+          "id": "f-my-06",
+          "code": "HYPERURICEMIA",
+          "name": "高尿酸血症",
+          "category": "代谢内分泌",
+          "severity": "moderate",
+          "detail": "血尿酸 462 μmol/L",
+          "metricText": "UA 462 μmol/L",
+          "examYear": 2026,
+          "examDate": "2026-04-09",
+          "recheckDept": "内分泌风湿科",
+          "recheckTimeframe": "3月",
+          "followUpStatus": "pending"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-my-06",
+      "employeeNo": "MY-3006",
+      "enterpriseId": "ent-mingyuan",
+      "departmentId": "my-qa",
+      "departmentName": "质量法规部",
+      "name": "沈嘉诚",
+      "sex": "M",
+      "age": 39,
+      "jobTitle": "注册法规与健康专员",
+      "workType": "管理职能",
+      "phone": "139-5710-3006",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-10",
+      "riskLevel": "moderate",
+      "householdId": "hh-my-06",
+      "familyMemberCount": 2,
+      "findings": [
+        {
+          "id": "f-my-07",
+          "code": "CERVICAL_SPINE",
+          "name": "颈椎/腰椎退行性变",
+          "category": "脊柱骨骼",
+          "severity": "mild",
+          "detail": "颈椎生理曲度变直",
+          "metricText": "颈椎DR",
+          "examYear": 2026,
+          "examDate": "2026-04-10",
+          "recheckDept": "康复医学科 / 骨科",
+          "recheckTimeframe": "6月",
+          "followUpStatus": "reviewed"
+        }
+      ],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        }
+      ]
+    },
+    {
+      "id": "emp-my-07",
+      "employeeNo": "MY-3007",
+      "enterpriseId": "ent-mingyuan",
+      "departmentId": "my-qa",
+      "departmentName": "质量法规部",
+      "name": "温晴",
+      "sex": "F",
+      "age": 28,
+      "jobTitle": "QA专员",
+      "workType": "管理职能",
+      "phone": "138-5710-3007",
+      "examStatus": "completed",
+      "examYear": 2026,
+      "examDate": "2026-04-10",
+      "riskLevel": "low",
+      "householdId": "hh-my-07",
+      "familyMemberCount": 0,
+      "findings": [],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 0,
+          "hadPositive": false
+        }
+      ]
+    },
+    {
+      "id": "emp-my-08",
+      "employeeNo": "MY-3008",
+      "enterpriseId": "ent-mingyuan",
+      "departmentId": "my-chem",
+      "departmentName": "药物化学部",
+      "name": "傅承泽",
+      "sex": "M",
+      "age": 45,
+      "jobTitle": "分析测试主管",
+      "workType": "医药实验",
+      "phone": "137-5710-3008",
+      "examStatus": "scheduled",
+      "examYear": 2026,
+      "riskLevel": "low",
+      "householdId": "hh-my-08",
+      "familyMemberCount": 1,
+      "findings": [],
+      "yearlyHistory": [
+        {
+          "year": 2024,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        },
+        {
+          "year": 2025,
+          "examined": true,
+          "positiveCount": 1,
+          "hadPositive": true
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "id": "acc-org-admin",
+      "username": "org_admin",
+      "displayName": "林正华",
+      "role": "institution_admin",
+      "roleTitle": "万佳体检机构 · 健康管理中心主任",
+      "phone": "139-0010-8800",
+      "status": "active",
+      "enterpriseName": "万佳健康管理中心（总院）",
+      "createdAt": "2024-01-01",
+      "lastLoginAt": "2026-12-05 08:16",
+      "passwordSalt": "c1323161ee9e3799855699054d4b6738",
+      "passwordHash": "42fe2d0e09d1a819a609607c8746b7bb9e739eac5747d8441331607dea876c2e4e0ddfbf6582d92abe63fae4636cba6ab1a752c46abf92f74d545c457cb23548"
+    },
+    {
+      "id": "acc-hr-huazhi",
+      "username": "hr_huazhi",
+      "displayName": "周明远",
+      "role": "enterprise_admin",
+      "roleTitle": "HR健康福利总监（企业健康负责人）",
+      "phone": "139-0188-2001",
+      "status": "active",
+      "enterpriseId": "ent-huazhi",
+      "enterpriseName": "华智科技集团有限公司",
+      "departmentName": "职能管理部",
+      "employeeId": "emp-hz-17",
+      "permissions": {
+        "viewPositiveStats": true,
+        "viewEmployeeFindingDetails": true,
+        "dispatchFollowUp": true,
+        "exportSummaryReport": true
+      },
+      "assignedBy": "林正华（万佳体检机构）",
+      "createdAt": "2024-02-20",
+      "lastLoginAt": "2026-12-05 08:08",
+      "passwordSalt": "8f1f99a311c4fea5e9ac60bb0dae2d8a",
+      "passwordHash": "3c83d76dc7c8484552d7e66344b8e032d88094607805f8c7958d872243efaacba5e2dc5c0d2b14051801ce52f5272e9a0006931863da41506cf18362f6c0366b"
+    },
+    {
+      "id": "acc-ehs-shenjiang",
+      "username": "ehs_shenjiang",
+      "displayName": "梁静",
+      "role": "enterprise_admin",
+      "roleTitle": "EHS职业健康主管（企业健康负责人）",
+      "phone": "139-5120-8899",
+      "status": "active",
+      "enterpriseId": "ent-shenjiang",
+      "enterpriseName": "申江智能制造有限公司",
+      "departmentName": "工程研发部",
+      "employeeId": "emp-sj-10",
+      "permissions": {
+        "viewPositiveStats": true,
+        "viewEmployeeFindingDetails": true,
+        "dispatchFollowUp": true,
+        "exportSummaryReport": true
+      },
+      "assignedBy": "林正华（万佳体检机构）",
+      "createdAt": "2024-04-15",
+      "lastLoginAt": "2026-04-19 16:30",
+      "passwordSalt": "04424a1242fa5855b6cf311b2e42cf29",
+      "passwordHash": "fabd972e56826a61021634d330978babcd5ac0ddc7416db276f1ac5612afdf3611cf6350acda012caec9e77da916824cb3aa984eddf512365e8fa659f1804093"
+    },
+    {
+      "id": "acc-admin-mingyuan",
+      "username": "admin_mingyuan",
+      "displayName": "沈嘉诚",
+      "role": "enterprise_admin",
+      "roleTitle": "综合与健康专员（企业健康负责人）",
+      "phone": "139-5710-3006",
+      "status": "active",
+      "enterpriseId": "ent-mingyuan",
+      "enterpriseName": "明远生物医药股份有限公司",
+      "departmentName": "质量法规部",
+      "employeeId": "emp-my-06",
+      "permissions": {
+        "viewPositiveStats": true,
+        "viewEmployeeFindingDetails": true,
+        "dispatchFollowUp": true,
+        "exportSummaryReport": false
+      },
+      "assignedBy": "林正华（万佳体检机构）",
+      "createdAt": "2025-02-01",
+      "lastLoginAt": "2026-04-18 11:05",
+      "passwordSalt": "16cbaf2e7d108136eb91ba9eb37aa44f",
+      "passwordHash": "434fcfb905c8efc0c630f6a82b058cdb4955e72732721b70a9a46aa6665ae07978e86f613358d796e7174b0ad92ac8c926aaf8c265b3170a394abd915bc7f5c9"
+    },
+    {
+      "id": "acc-emp-chen",
+      "username": "emp_chen",
+      "displayName": "陈惠尔",
+      "role": "employee",
+      "roleTitle": "华智科技 · 研发中心首席架构师",
+      "phone": "138-0192-4510",
+      "status": "active",
+      "enterpriseId": "ent-huazhi",
+      "enterpriseName": "华智科技集团有限公司",
+      "departmentName": "研发中心",
+      "employeeId": "emp-chen-huier",
+      "memberId": "mem-chen-huier",
+      "householdId": "hh-chen-huier",
+      "createdAt": "2024-03-01",
+      "lastLoginAt": "2026-12-05 08:09",
+      "passwordSalt": "f2aff27ebea9585dd67a0f83fb893a99",
+      "passwordHash": "1aef4ee450978ae3014055db68f00db5e4e68aebbc723cf683ce69dff1efc539ab175b208f103ecc6ec453bdbd44530986bdf33026ce988dded5195fed8a87f1"
+    },
+    {
+      "id": "acc-emp-wang",
+      "username": "emp_wang",
+      "displayName": "王海涛",
+      "role": "employee",
+      "roleTitle": "申江智造 · 精密制造部主管",
+      "phone": "139-5120-8801",
+      "status": "active",
+      "enterpriseId": "ent-shenjiang",
+      "enterpriseName": "申江智能制造有限公司",
+      "departmentName": "精密制造部",
+      "employeeId": "emp-wang-haitao",
+      "memberId": "m-wang-haitao",
+      "householdId": "hh-wang-haitao",
+      "createdAt": "2024-05-01",
+      "lastLoginAt": "2026-04-19 19:20",
+      "passwordSalt": "7dad55543b41050ba4759f503709a30d",
+      "passwordHash": "3989611be22dd7736393eeeca3eb75a1620541da2bc5f38a7d7962f0a6c3043ee2198747a6f30500aec57fa352abd6baf65a72ba83cc9a1c41ce6ffd9fec6afd"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "camp-hz-01",
+      "enterpriseId": "ent-huazhi",
+      "title": "研发中心与销售部 · 脂肪肝/高尿酸 12 周代谢逆转营",
+      "targetFindingCode": "FATTY_LIVER",
+      "targetFindingName": "脂肪肝",
+      "targetDepartmentId": "hz-rd",
+      "targetDepartmentName": "研发中心",
+      "targetEmployeeIds": [
+        "emp-chen-huier",
+        "emp-hz-02",
+        "emp-hz-05",
+        "emp-hz-11",
+        "emp-hz-12"
+      ],
+      "channel": "小程序推送",
+      "note": "已向检出中重度脂肪肝员工同步营养餐盘处方与 3 个月肝超声复查提醒。",
+      "createdBy": "周明远",
+      "createdAt": "2026-04-17 14:20",
+      "completedCount": 3,
+      "status": "active"
+    },
+    {
+      "id": "camp-hz-02",
+      "enterpriseId": "ent-huazhi",
+      "title": "甲状腺结节 TI-RADS 3-4A 类专科超声复查绿色通道",
+      "targetFindingCode": "THYROID_NODULE",
+      "targetFindingName": "甲状腺结节",
+      "targetEmployeeIds": [
+        "emp-hz-03",
+        "emp-hz-08",
+        "emp-hz-13",
+        "emp-hz-15"
+      ],
+      "channel": "健管师电话",
+      "note": "已对接万佳合作三甲医院甲乳外科，优先安排 4A 类员工超声复查。",
+      "createdBy": "周明远",
+      "createdAt": "2026-04-18 10:15",
+      "completedCount": 2,
+      "status": "active"
+    },
+    {
+      "id": "camp-sj-01",
+      "enterpriseId": "ent-shenjiang",
+      "title": "精密制造部高血压分级随访与居家血压计发放",
+      "targetFindingCode": "HYPERTENSION",
+      "targetFindingName": "血压偏高/高血压",
+      "targetDepartmentId": "sj-mfg",
+      "targetDepartmentName": "精密制造部",
+      "targetEmployeeIds": [
+        "emp-wang-haitao",
+        "emp-sj-02",
+        "emp-sj-07"
+      ],
+      "channel": "健管师电话",
+      "note": "针对血压 ≥150 mmHg 的一线员工启动每周小程序血压打卡与专科随访。",
+      "createdBy": "梁静",
+      "createdAt": "2026-04-13 09:30",
+      "completedCount": 1,
+      "status": "active"
+    }
+  ]
+}

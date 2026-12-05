@@ -1,0 +1,25 @@
+.fam-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fam-name {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.fam-foot {
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 2rpx solid #EEF2EF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.switch-link {
+  color: #0F6B4B;
+  font-size: 24rpx;
+  font-weight: 600;
+}

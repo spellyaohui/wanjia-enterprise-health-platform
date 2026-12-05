@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  /* Clinical Editorial Brand Scale (Doc 2 v1.1 WCAG AA Verified) */
+  --brand-900: #0A3D2B;
+  --brand-800: #0C5139;
+  --brand-700: #0F6B4B;
+  --brand-600: #138A60;
+  --brand-500: #1FA971;
+  --brand-400: #4DBE8F;
+  --brand-300: #85D3B2;
+  --brand-200: #B8E5D0;
+  --brand-100: #DAF2E6;
+  --brand-050: #EAF6F0;
+
+  /* Neutrals */
+  --ink-900: #14211B;
+  --ink-700: #33433A;
+  --ink-600: #4A5850;
+  --ink-500: #5B6A62;
+  --line-strong: #C5D0CA;
+  --line: #DDE5E0;
+  --track: #E4EAE7;
+  --surface: #F6F9F7;
+  --paper: #FFFFFF;
+
+  /* Four-tier + Low Status Triplets (Mark / Ink / Bg) */
+  --st-normal: #2E9D6F;
+  --st-normal-ink: #1E7A54;
+  --st-normal-bg: #E8F5EE;
+
+  --st-attention: #B87900;
+  --st-attention-ink: #8A5A00;
+  --st-attention-bg: #FFF4D6;
+
+  --st-abnormal: #D4562B;
+  --st-abnormal-ink: #A93A14;
+  --st-abnormal-bg: #FDE9E1;
+
+  --st-critical: #B3202F;
+  --st-critical-ink: #A11D2B;
+  --st-critical-bg: #FBE3E6;
+
+  --st-low: #2B6CB0;
+  --st-low-ink: #1F5A99;
+  --st-low-bg: #E6EFFA;
+
+  /* Monochrome Risk Stratification Scale (Slate Blue) */
+  --risk-1: #DCE6EE;
+  --risk-2: #B7CBDD;
+  --risk-3: #8DAAC6;
+  --risk-4: #5C82A8;
+  --risk-5: #2F5A85;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--ink-900);
+    background-color: var(--surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  .num-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Report Large-Type (适老化大字版) & Monochrome Print Mode */
+.report-sheet[data-scale="large"] {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.report-sheet[data-scale="large"] .report-note {
+  font-size: 13px;
+  color: #33433A;
+}
+
+.report-sheet[data-scale="large"] .report-hero-num {
+  font-size: 36px;
+}
+
+.report-sheet[data-mode="mono"] {
+  filter: grayscale(100%) contrast(1.06);
+}
+
+/* Print Stylesheet for A4 Clinical Editorial PDF Output */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 12mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .report-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    break-after: page;
+  }
+
+  .report-card, figure, tr {
+    break-inside: avoid;
+  }
+}

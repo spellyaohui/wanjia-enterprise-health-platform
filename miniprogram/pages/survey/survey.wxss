@@ -1,0 +1,39 @@
+.q-item {
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #EEF2EF;
+}
+
+.q-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #F6F9F7;
+  padding: 20rpx;
+  border-radius: 16rpx;
+}
+
+.score-big {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #A93A14;
+}
+
+.score-level {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #14211B;
+  text-align: right;
+}
+
+.int-item {
+  font-size: 26rpx;
+  color: #33433A;
+  padding: 8rpx 0;
+}

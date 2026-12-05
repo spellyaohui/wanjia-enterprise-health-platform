@@ -1,0 +1,23 @@
+<view class="page-wrap">
+  <view class="card">
+    <view class="card-title">家庭亲友健康监护圈</view>
+    <view class="muted">支持多代亲友档案一键切换与危急值联动通知；心理健康筛查默认对亲友隐藏。</view>
+  </view>
+
+  <view wx:for="{{members}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="onSwitchToMember">
+    <view class="fam-head">
+      <view>
+        <text class="fam-name">{{item.name}}</text>
+        <text class="muted"> · {{item.relationShort}} · {{item.age}}岁</text>
+      </view>
+      <text class="{{item.hasCritical ? 'tag-critical' : 'tag-normal'}}">
+        {{item.hasCritical ? '危急关注' : '档案正常'}}
+      </text>
+    </view>
+    <view class="muted" style="margin-top: 12rpx;">{{item.summaryLine}}</view>
+    <view class="fam-foot">
+      <text class="muted">心理数据默认隐私隔离</text>
+      <text class="switch-link">切换至该档案 →</text>
+    </view>
+  </view>
+</view>

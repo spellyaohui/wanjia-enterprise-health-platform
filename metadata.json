@@ -1,0 +1,6 @@
+{
+  "name": "万佳健康平台 · 体检机构×企业员工×家庭一体化健康管理系统",
+  "description": "面向体检机构、合作企业健康管理负责人与员工及家属的一体化 Web + 微信小程序健康管理平台，支持多角色账号分级权限、企业多维度阳性发现统计穿透、部门阳性率分析与多代家庭健康监护。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

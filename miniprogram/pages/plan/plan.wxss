@@ -1,0 +1,56 @@
+.gate-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #A11D2B;
+}
+
+.task-box {
+  background: #F6F9F7;
+  border: 2rpx solid #DDE5E0;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-top: 16rpx;
+}
+
+.task-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #14211B;
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10rpx;
+  margin-top: 16rpx;
+}
+
+.day-btn {
+  height: 64rpx;
+  line-height: 64rpx;
+  text-align: center;
+  background: #FFFFFF;
+  border: 2rpx solid #C5D0CA;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: #5B6A62;
+}
+
+.day-done {
+  background: #0F6B4B;
+  border-color: #0F6B4B;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.rc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 2rpx solid #EEF2EF;
+}
+
+.rc-row:last-child {
+  border-bottom: none;
+}

@@ -1,0 +1,18 @@
+{
+  "description": "万佳家庭健康管理档案 · 微信小程序独立前端",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": false
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.5.0",
+  "appid": "touristappid",
+  "projectname": "huikang-health-miniprogram",
+  "condition": {}
+}

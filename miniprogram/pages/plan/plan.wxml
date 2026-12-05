@@ -1,0 +1,41 @@
+<view class="page-wrap">
+  <view wx:if="{{!exerciseEligible}}" class="alert-box">
+    <view class="gate-title">运动前安全门控已暂缓进阶训练</view>
+    <view class="muted" style="margin-top: 8rpx;">{{exerciseBlockReason}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">{{memberName}} · 本周处方打卡</view>
+    <view wx:for="{{weeklyTasks}}" wx:key="id" class="task-box">
+      <view class="task-title">{{item.goalTitle}}</view>
+      <view class="muted">{{item.actionText}}</view>
+      <view class="days-grid">
+        <view
+          wx:for="{{item.days}}"
+          wx:for-item="done"
+          wx:for-index="dIdx"
+          wx:key="*this"
+          class="day-btn {{done ? 'day-done' : ''}}"
+          data-taskid="{{item.id}}"
+          data-day="{{dIdx}}"
+          bindtap="onToggleDay"
+        >
+          {{weekLabels[dIdx]}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">复查随访日程</view>
+    <view wx:for="{{rechecks}}" wx:key="id" class="rc-row">
+      <view>
+        <view class="task-title">{{item.item}}</view>
+        <view class="muted">{{item.timeframe}} · {{item.dept}} · 截止 {{item.dueDate}}</view>
+      </view>
+      <text class="{{item.status === 'completed' ? 'tag-normal' : 'tag-abnormal'}}">
+        {{item.status === 'completed' ? '已完成' : '待复查'}}
+      </text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/family/family",
+    "pages/survey/survey",
+    "pages/plan/plan"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#0F6B4B",
+    "navigationBarTitleText": "万佳健康档案",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F3F6F4"
+  },
+  "tabBar": {
+    "color": "#5B6A62",
+    "selectedColor": "#0F6B4B",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "健康首页"
+      },
+      {
+        "pagePath": "pages/family/family",
+        "text": "亲友监护"
+      },
+      {
+        "pagePath": "pages/survey/survey",
+        "text": "健康问卷"
+      },
+      {
+        "pagePath": "pages/plan/plan",
+        "text": "处方打卡"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

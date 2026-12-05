@@ -1,0 +1,45 @@
+<view class="page-wrap">
+  <view class="card">
+    <view class="card-title">{{memberName}} · 问卷与体检联合评估</view>
+    <view class="muted">结合已关联的体检血压、血糖与 BMI，完成快速问卷后即可计算中国糖尿病 CDRS 与个性化干预建议。</view>
+  </view>
+
+  <view class="card">
+    <view class="q-item">
+      <text class="q-label">1. 一级亲属是否有糖尿病家族史？</text>
+      <switch checked="{{familyHistoryDiabetes}}" color="#0F6B4B" bindchange="onToggleDiabetesFam" />
+    </view>
+
+    <view class="q-item">
+      <text class="q-label">2. 日常饮食口味是否偏咸/偏油/常外卖？</text>
+      <switch checked="{{heavySalt}}" color="#0F6B4B" bindchange="onToggleSalt" />
+    </view>
+
+    <view class="q-item">
+      <text class="q-label">3. 每周中等强度运动天数（目标 ≥5 天）</text>
+      <slider min="0" max="7" value="{{moderateExerciseDays}}" show-value activeColor="#0F6B4B" bindchange="onChangeDays" />
+    </view>
+
+    <view class="btn-primary" style="margin-top: 24rpx;" bindtap="onSubmitSurvey">
+      提交问卷并结合体检评估
+    </view>
+  </view>
+
+  <view wx:if="{{latestAssessment}}" class="card">
+    <view class="card-title">联合评估结论</view>
+    <view class="score-row">
+      <view>
+        <view class="muted">中国糖尿病 CDRS 评分</view>
+        <view class="score-big">{{latestAssessment.cdrs.score}} / 51 分</view>
+      </view>
+      <view>
+        <view class="muted">心脑血管联合分层</view>
+        <view class="score-level">{{latestAssessment.cardiometabolic.stratumLabel}}</view>
+      </view>
+    </view>
+    <view class="muted" style="margin: 16rpx 0;">推荐干预行动：</view>
+    <view wx:for="{{latestAssessment.interventions}}" wx:key="title" class="int-item">
+      • {{item.title}}
+    </view>
+  </view>
+</view>

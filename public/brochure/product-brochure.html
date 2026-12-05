@@ -1,0 +1,1575 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>万佳健康管理平台 · 三端一体化产品说明书（2026 旗舰完整版 · 20页）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    :root {
+      --emerald: #0F6B4B;
+      --emerald-dark: #0A4D36;
+      --emerald-soft: #EAF6F0;
+      --emerald-border: #C5E2D4;
+      --slate: #244F7A;
+      --slate-soft: #EDF4FA;
+      --slate-border: #C4D8EC;
+      --amber: #9E4A16;
+      --amber-soft: #FEF5ED;
+      --amber-border: #F2D2B6;
+      --crimson: #A11D2B;
+      --crimson-soft: #FDF3F4;
+      --ink: #14211B;
+      --ink-2: #3A4B42;
+      --ink-3: #64756C;
+      --paper: #F5F8F6;
+      --white: #FFFFFF;
+      --line: #DAE3DE;
+      --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+    }
+
+    html, body {
+      background: #E4EBE7;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      font-feature-settings: "tnum" 1;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: var(--paper);
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      margin: 0 auto 24px auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+      margin-bottom: 0;
+    }
+
+    @media print {
+      html, body { background: #FFFFFF; }
+      .slide { margin: 0; box-shadow: none; }
+    }
+
+    /* Slide Header & Footer */
+    .slide-header {
+      height: 76px;
+      padding: 16px 44px 10px 44px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+      flex-shrink: 0;
+    }
+
+    .slide-kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .role-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .role-hospital { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .role-enterprise { background: var(--slate-soft); color: var(--slate); border: 1px solid var(--slate-border); }
+    .role-employee { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .role-unified { background: #EEF2F0; color: var(--ink-2); border: 1px solid #CFDAD4; }
+
+    .slide-kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: var(--ink-3); }
+    .slide-title { font-family: var(--font-serif); font-size: 22.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; line-height: 1.2; }
+    .slide-brand { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-3); padding-bottom: 3px; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--emerald); display: inline-block; }
+
+    .slide-body {
+      flex: 1;
+      padding: 20px 44px 14px 44px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      height: 36px;
+      padding: 0 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-3);
+      border-top: 1px solid var(--line);
+      background: var(--white);
+      flex-shrink: 0;
+    }
+
+    .page-num { font-weight: 700; color: var(--emerald); letter-spacing: 0.06em; }
+
+    /* Cover */
+    .cover-slide { background: linear-gradient(135deg, #0A4D36 0%, #0F6B4B 52%, #135D43 100%); color: #FFFFFF; }
+    .cover-wrap { flex: 1; padding: 40px 52px 26px 52px; display: grid; grid-template-columns: 520px 1fr; gap: 36px; align-items: center; }
+    .cover-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #BFE8D4; border: 1px solid rgba(191,232,212,0.35); background: rgba(255,255,255,0.08); padding: 5px 12px; border-radius: 6px; margin-bottom: 16px; }
+    .cover-h1 { font-family: var(--font-serif); font-size: 37px; line-height: 1.24; font-weight: 700; margin-bottom: 14px; }
+    .cover-sub { font-size: 14px; line-height: 1.72; color: #DDF3E8; margin-bottom: 20px; }
+    .cover-roles { display: grid; gap: 9px; margin-bottom: 16px; }
+    .cover-role-item { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; padding: 10px 14px; display: flex; align-items: flex-start; gap: 12px; }
+    .cover-role-num { font-size: 12px; font-weight: 700; color: #0A4D36; background: #BFE8D4; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .cover-role-title { font-size: 13.5px; font-weight: 700; color: #FFFFFF; margin-bottom: 2px; }
+    .cover-role-desc { font-size: 11.5px; color: #D5EFE2; line-height: 1.45; }
+    .cover-visual { display: flex; flex-direction: column; gap: 14px; }
+    .cover-shot-card { background: #FFFFFF; border-radius: 12px; padding: 7px; box-shadow: 0 18px 40px rgba(5,34,24,0.34); }
+    .cover-shot-card img { width: 100%; max-height: 256px; object-fit: contain; background: #FFFFFF; display: block; border-radius: 7px; border: 1px solid #DDE5E0; }
+    .cover-shot-caption { font-size: 11px; color: var(--ink-2); padding: 5px 4px 1px 4px; display: flex; justify-content: space-between; }
+    .cover-footer { height: 42px; padding: 0 52px; border-top: 1px solid rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: #CBEAD9; background: rgba(0,0,0,0.12); }
+
+    /* Zero-Crop Browser Frames */
+    .split-showcase {
+      display: grid;
+      grid-template-columns: 790px 1fr;
+      gap: 22px;
+      height: 100%;
+      min-height: 0;
+      align-items: center;
+    }
+
+    .browser-frame {
+      background: var(--white);
+      border: 1px solid #C8D5CE;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(15, 65, 45, 0.07);
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+    }
+
+    .browser-bar {
+      height: 27px;
+      background: #EEF3F0;
+      border-bottom: 1px solid #D8E2DC;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .browser-dots { display: flex; gap: 5px; }
+    .browser-dots span { width: 7px; height: 7px; border-radius: 99px; background: #BCC9C2; display: inline-block; }
+    .browser-url { font-size: 10.5px; color: var(--ink-3); background: var(--white); border: 1px solid #D8E2DC; border-radius: 5px; padding: 1px 10px; }
+
+    .browser-viewport {
+      flex: 1;
+      min-height: 0;
+      background: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .browser-viewport img {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
+
+    .dual-shots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .dual-shots .browser-frame { height: 100%; }
+    .dual-shots .browser-viewport img { width: 100%; height: 100%; object-fit: contain; background: #FFFFFF; }
+
+    /* Phone Mockup Showcases (Zero Crop 390x844) */
+    .phone-stage {
+      display: grid;
+      gap: 18px;
+      align-items: start;
+      justify-items: center;
+    }
+
+    .phone-stage-4 { grid-template-columns: repeat(4, 1fr); }
+    .phone-stage-3 { grid-template-columns: repeat(3, 1fr); }
+    .phone-stage-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .phone-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .phone-bezel {
+      background: #1B2923;
+      padding: 6px;
+      border-radius: 22px;
+      box-shadow: 0 14px 30px rgba(15, 50, 36, 0.16);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .phone-screen {
+      background: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-screen img {
+      display: block;
+      height: 440px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .phone-screen.compact img {
+      height: 365px;
+      width: auto;
+    }
+
+    .phone-screen.tall img {
+      height: 490px;
+      width: auto;
+    }
+
+    .phone-caption {
+      text-align: center;
+      width: 100%;
+    }
+
+    .phone-caption-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .phone-caption-sub {
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    /* Info Panels & Cards */
+    .info-panel { display: flex; flex-direction: column; justify-content: space-between; gap: 11px; height: 100%; }
+    .panel-lead { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--emerald); border-radius: 10px; padding: 13px 15px; }
+    .panel-lead.slate { border-left-color: var(--slate); }
+    .panel-lead.amber { border-left-color: var(--amber); }
+    .panel-lead-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .panel-lead-desc { font-size: 11.8px; color: var(--ink-2); line-height: 1.58; }
+
+    .feature-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .feature-card { background: var(--white); border: 1px solid var(--line); border-radius: 9px; padding: 10px 13px; }
+    .feature-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .feature-step { font-size: 10.5px; font-weight: 700; color: var(--emerald); background: var(--emerald-soft); padding: 1px 6px; border-radius: 4px; flex-shrink: 0; }
+    .feature-step.slate { color: var(--slate); background: var(--slate-soft); }
+    .feature-step.amber { color: var(--amber); background: var(--amber-soft); }
+    .feature-name { font-size: 12.8px; font-weight: 700; color: var(--ink); }
+    .feature-text { font-size: 11.3px; color: var(--ink-2); line-height: 1.52; }
+
+    .tip-strip { background: var(--emerald-soft); border: 1px solid var(--emerald-border); border-radius: 8px; padding: 9px 13px; font-size: 11.3px; color: var(--emerald-dark); line-height: 1.48; }
+    .tip-strip.slate { background: var(--slate-soft); border-color: var(--slate-border); color: var(--slate); }
+    .tip-strip.amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+
+    /* Grids & Tables */
+    .three-col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .six-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+
+    .adv-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--emerald);
+      border-radius: 9px;
+      padding: 11px 14px;
+    }
+    .adv-card.slate { border-top-color: var(--slate); }
+    .adv-card.amber { border-top-color: var(--amber); }
+    .adv-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; display: flex; align-items: center; gap: 7px; }
+    .adv-num { font-size: 10.5px; color: var(--emerald); background: var(--emerald-soft); padding: 1px 6px; border-radius: 4px; }
+    .adv-card.slate .adv-num { color: var(--slate); background: var(--slate-soft); }
+    .adv-card.amber .adv-num { color: var(--amber); background: var(--amber-soft); }
+    .adv-desc { font-size: 11.3px; color: var(--ink-2); line-height: 1.5; }
+
+    .matrix-table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 11.3px; }
+    .matrix-table th { background: #EDF3F0; color: var(--ink); font-weight: 700; text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+    .matrix-table td { padding: 7px 12px; border-bottom: 1px solid #EDF2EF; color: var(--ink-2); line-height: 1.42; }
+    .matrix-table tr:last-child td { border-bottom: none; }
+    .tag-allow { color: var(--emerald); font-weight: 700; }
+    .tag-scope { color: var(--slate); font-weight: 700; }
+    .tag-deny { color: var(--crimson); font-weight: 700; }
+
+    /* Architecture Flow Strip */
+    .loop-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+    .loop-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+    .loop-idx { font-size: 10px; font-weight: 700; color: var(--emerald); margin-bottom: 3px; }
+    .loop-title { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .loop-sub { font-size: 10.5px; color: var(--ink-3); line-height: 1.35; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 01: COVER ==================== -->
+  <section class="slide cover-slide">
+    <div class="cover-wrap">
+      <div>
+        <div class="cover-kicker">
+          <span>WANJIA HEALTH PLATFORM</span>
+          <span>·</span>
+          <span>2026 三端一体化旗舰白皮书（20页）</span>
+        </div>
+        <h1 class="cover-h1">万佳健康管理平台<br />三端产品说明白皮书</h1>
+        <p class="cover-sub">
+          全面覆盖「医院 / 体检机构全局总控 × 企业员工阳性多维管理 × 员工个人与多代家庭健康守护」。Web 前后端与微信小程序同源一套架构，同一入口按账号角色自动切换工作台，全书收录 24 张实机页面与手机真机截图。
+        </p>
+        <div class="cover-roles">
+          <div class="cover-role-item">
+            <div class="cover-role-num">01</div>
+            <div>
+              <div class="cover-role-title">医院 / 体检机构视角（P04–P07 · 含 3 联小程序真机）</div>
+              <div class="cover-role-desc">跨企业团检运营总控、在线指派与精细授权对方企业健康负责人、体检阳性实时回传与机构移动总控台。</div>
+            </div>
+          </div>
+          <div class="cover-role-item">
+            <div class="cover-role-num">02</div>
+            <div>
+              <div class="cover-role-title">企业健康管理端视角（P08–P11 · 含 4 联小程序真机）</div>
+              <div class="cover-role-desc">严格本企业隔离：阳性发现排行与受检员工穿透、部门阳性率与交叉热力矩阵、年龄/性别/3年趋势与移动催办。</div>
+            </div>
+          </div>
+          <div class="cover-role-item">
+            <div class="cover-role-num">03</div>
+            <div>
+              <div class="cover-role-title">个人员工与多代家庭视角（P12–P20 · 含 H5 适老与 4 联小程序）</div>
+              <div class="cover-role-desc">健康一页通、多代家属建档与隐私墙、多维监控质控、问卷联合评估、危急预警、运动安全闸与 A4 电子报告。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-visual">
+        <div class="cover-shot-card">
+          <img src="/brochure-shots/20-login-portal.png" alt="三端统一登录入口" />
+          <div class="cover-shot-caption">
+            <span><strong>统一身份入口</strong> · 医院 / 企业 / 员工同源登录自动分流</span>
+            <span>Web + 微信小程序</span>
+          </div>
+        </div>
+        <div class="cover-shot-card">
+          <img src="/brochure-shots/24-ent-findings.png" alt="企业员工健康管理驾驶舱" />
+          <div class="cover-shot-caption">
+            <span><strong>企业多维统计驾驶舱</strong> · 阳性发现排行与员工实时穿透</span>
+            <span>严格租户隔离</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cover-footer">
+      <span>万佳健康管理中心 · 医院 × 企业 × 家庭全周期健康管理方案</span>
+      <span>共 20 页 · 全部采用运行系统无裁切实机截屏 · 咨询电话：0431-8056-2700</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 02: SIX ADVANTAGES & COMPARISON ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-unified">产品优势</span>
+          <span class="slide-kicker">CORE ADVANTAGES VS TRADITIONAL CHECKUP SYSTEMS</span>
+        </div>
+        <h2 class="slide-title">六大核心产品优势与传统体检软件能力深度对比</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot"></span><span>从「静态报告堆砌」跃迁至「三端闭环健康运营」</span></div>
+    </header>
+    <div class="slide-body" style="gap: 14px;">
+      <div class="six-grid">
+        <div class="adv-card">
+          <div class="adv-title"><span class="adv-num">优势 01</span>医院—企业—家庭三端同源</div>
+          <div class="adv-desc">一套 Web 前后端与微信小程序通过统一账号登录自动切换医院总控、企业多维统计、员工与家庭守护三大视图，零重复建设。</div>
+        </div>
+        <div class="adv-card slate">
+          <div class="adv-title"><span class="adv-num">优势 02</span>企业阳性穿透与部门热力图</div>
+          <div class="adv-desc">突破传统团检仅给静态 PDF 汇总的局限，支持点击任意阳性项目穿透受检员工、部门交叉热力下钻与在线批量随访催办。</div>
+        </div>
+        <div class="adv-card">
+          <div class="adv-title"><span class="adv-num">优势 03</span>企业健康负责人精细治理</div>
+          <div class="adv-desc">体检机构可随时为签约单位开通/调整/停用内部健康负责人账号，独立开关统计、明细、催办、导出 4 项数据权限。</div>
+        </div>
+        <div class="adv-card amber">
+          <div class="adv-title"><span class="adv-num">优势 04</span>员工团检自然延伸多代家庭</div>
+          <div class="adv-desc">员工一人参检即可纳管父母、配偶与子女档案，叠加 65+ 大字适老 H5 与高龄危急血压通知，大幅提升员工日常活跃留存。</div>
+        </div>
+        <div class="adv-card amber">
+          <div class="adv-title"><span class="adv-num">优势 05</span>可审计临床规则与安全红灯闸</div>
+          <div class="adv-desc">内置 5 层录入质控、CDRS/IPAQ/PSQI/PHQ-9 联合评估及 SBP≥160 运动安全红灯拦截，临床级严谨防误报、防运动风险。</div>
+        </div>
+        <div class="adv-card slate">
+          <div class="adv-title"><span class="adv-num">优势 06</span>企业与家庭双重隐私隔离墙</div>
+          <div class="adv-desc">服务端强锁企业租户与家庭户籍编号；企业端仅见家属建档覆盖度，无法查阅员工家属临床详情及个人心理筛查结果。</div>
+        </div>
+      </div>
+
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th style="width: 18%;">对比维度</th>
+            <th style="width: 38%;">传统体检软件 / 静态报告平台</th>
+            <th style="width: 44%;">万佳三端一体化健康管理平台（2026）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>政企团检交付形态</strong></td>
+            <td>一次性交付纸质/PDF 团检总报告，HR 难以下钻具体高危人群</td>
+            <td class="tag-allow">在线实时企业驾驶舱：阳性排行、员工名单穿透、部门热力矩阵与 3 年趋势</td>
+          </tr>
+          <tr>
+            <td><strong>合作企业权限交付</strong></td>
+            <td>缺乏企业内部负责人账号体系，需要医院客服反复人工发 Excel</td>
+            <td class="tag-allow">医院端在线指派企业负责人账号与 4 项精细权限开关，Web/小程序即刻可用</td>
+          </tr>
+          <tr>
+            <td><strong>员工与家属服务</strong></td>
+            <td>仅限个人查单次体检结果，查完即流失，无法照护父母与子女</td>
+            <td class="tag-allow">员工个人 + 多代家庭全周期档案，支持亲友 5 维授权、长辈危急监护与每日打卡</td>
+          </tr>
+          <tr>
+            <td><strong>检后随访与质控</strong></td>
+            <td>静态指标无干预、无居家质控，危急血压人群易盲目跟练高强度运动</td>
+            <td class="tag-allow">医院阳性回传 → 企业催办 → 员工复查闭环 + 5 层数据质控 + 运动安全红灯闸</td>
+          </tr>
+          <tr>
+            <td><strong>移动端微信小程序</strong></td>
+            <td>仅提供单一查报告入口，企业管理者与体检机构无移动运营工具</td>
+            <td class="tag-allow">同一小程序按登录角色自动切换员工 4 Tab / 企业 4 Tab / 机构 4 Tab 移动工作台</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <footer class="slide-footer">
+      <span>总览篇 · 六大产品优势与传统体检系统能力对比</span>
+      <span class="page-num">P02 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 03: ARCHITECTURE, 6-STEP LOOP & RBAC ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-unified">架构与权限</span>
+          <span class="slide-kicker">UNIFIED ARCHITECTURE, 6-STEP CLOSED LOOP & RBAC MATRIX</span>
+        </div>
+        <h2 class="slide-title">四层统一技术架构、六步自动化闭环与三端权限隔离矩阵</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot"></span><span>Node.js + Express + TypeScript · 单一可信数据源</span></div>
+    </header>
+    <div class="slide-body" style="gap: 14px;">
+      <div class="three-col-grid">
+        <div class="adv-card">
+          <div class="adv-title"><span class="adv-num">展现层</span>三端同源多形态前端</div>
+          <div class="adv-desc">React 19 Web 管理台（医院/企业/个人三视角）+ 手机 H5 问卷（含 65+ 大字适老）+ 原生微信小程序工程（miniprogram/），共享同一套登录态与 UI 规范。</div>
+        </div>
+        <div class="adv-card slate">
+          <div class="adv-title"><span class="adv-num">引擎层</span>可审计纯函数计算中台</div>
+          <div class="adv-desc">集成了企业多维聚合引擎（阳性率/部门矩阵/穿透/防注入 CSV）与临床健康规则引擎（参考标尺/5层质控/CDRS 联合评估/运动安全闸），均经单元测试验证。</div>
+        </div>
+        <div class="adv-card amber">
+          <div class="adv-title"><span class="adv-num">安全层</span>服务端鉴权与多租户隔离</div>
+          <div class="adv-desc">采用 scrypt 加盐密码哈希与 HMAC-SHA256 会话令牌，每次 API 请求由服务端强校验角色、企业 tenantId 及家庭 householdId，杜绝前端篡改越权。</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px; font-weight:700; color:var(--ink-2); margin-bottom:7px;">六步全周期自动化健康管理闭环</div>
+        <div class="loop-strip">
+          <div class="loop-box"><div class="loop-idx">STEP 01</div><div class="loop-title">体检 / 居家采集</div><div class="loop-sub">医院回传阳性与员工居家血压血糖录入</div></div>
+          <div class="loop-box"><div class="loop-idx">STEP 02</div><div class="loop-title">5 层质控防误报</div><div class="loop-sub">硬边界/逻辑校验拦截异常录入极值</div></div>
+          <div class="loop-box"><div class="loop-idx">STEP 03</div><div class="loop-title">多维统计与建模</div><div class="loop-sub">重算企业阳性矩阵与个人联合风险</div></div>
+          <div class="loop-box"><div class="loop-idx">STEP 04</div><div class="loop-title">分级预警与催办</div><div class="loop-sub">危急通知亲友、企业一键催办复查</div></div>
+          <div class="loop-box"><div class="loop-idx">STEP 05</div><div class="loop-title">处方与运动安全闸</div><div class="loop-sub">7 日打卡与高危血压红灯自动拦截</div></div>
+          <div class="loop-box"><div class="loop-idx">STEP 06</div><div class="loop-title">复查闭环与签发</div><div class="loop-sub">医师电子签发 A4 报告与闭环归档</div></div>
+        </div>
+      </div>
+
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th style="width: 22%;">核心模块与数据权限</th>
+            <th style="width: 26%;">医院 / 体检机构端（institution_admin）</th>
+            <th style="width: 26%;">企业管理员端（enterprise_admin）</th>
+            <th style="width: 26%;">个人员工端（employee）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>合作企业与负责人分配</strong></td>
+            <td class="tag-allow">全局管理：建企、分人、开关权限、启停</td>
+            <td class="tag-deny">无权访问（服务端 403 拦截）</td>
+            <td class="tag-deny">无权访问（导航与接口双隐藏）</td>
+          </tr>
+          <tr>
+            <td><strong>企业阳性统计与部门矩阵</strong></td>
+            <td class="tag-allow">跨企业对比 + 任意切换查看各企业明细</td>
+            <td class="tag-scope">强锁定所属本企业，严防跨企越权</td>
+            <td class="tag-deny">无权访问（仅看个人报告结论）</td>
+          </tr>
+          <tr>
+            <td><strong>个人与多代家属临床档案</strong></td>
+            <td class="tag-allow">全局临床质控与检后危急值处置权限</td>
+            <td class="tag-scope">仅见家属建档覆盖度，临床隐私零可见</td>
+            <td class="tag-scope">仅限本人与所属家庭成员（按户隔离）</td>
+          </tr>
+          <tr>
+            <td><strong>微信小程序移动端工作台</strong></td>
+            <td class="tag-allow">机构总览 / 负责人 / 全局阳性 / 预览</td>
+            <td class="tag-scope">企业概览 / 阳性穿透 / 部门统计 / 催办</td>
+            <td class="tag-scope">健康首页 / 亲友监护 / 健康问卷 / 打卡</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <footer class="slide-footer">
+      <span>总览篇 · 四层技术架构、六步闭环与三端权限隔离矩阵</span>
+      <span class="page-num">P03 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 04: HOSPITAL 1 ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-hospital">医院 / 体检机构视角 · 01</span>
+          <span class="slide-kicker">HOSPITAL GLOBAL OPERATIONS CONSOLE</span>
+        </div>
+        <h2 class="slide-title">体检机构全局总控台：跨企业运营总盘与横向对比</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot"></span><span>演示账号：org_admin（林正华 · 万佳健康管理中心）</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="split-showcase">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">体检机构管理端 / 机构总控与负责人 · 全局总览（纯净全局侧栏）</div>
+            <div style="width:24px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/21-inst-overview.png" alt="体检机构全局总控台" />
+          </div>
+        </div>
+        <div class="info-panel">
+          <div class="panel-lead">
+            <div class="panel-lead-title">面向医院体检中心的政企大客户全局驾驶舱</div>
+            <div class="panel-lead-desc">采用纯净全局管理侧边栏（已移除个人家庭切换器），让医院管理者聚焦所有签约企业的团检进度、阳性负担与检后运营转化。</div>
+          </div>
+          <div class="feature-list">
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step">核心 01</span><span class="feature-name">四大全院级团检 KPI 实时汇总</span></div>
+              <div class="feature-text">一屏聚合合作签约企业数（3/3 家）、覆盖员工与总体参检率（36 人 · 91.7%）、全机构阳性发现率（75.8% · 高危 12 人）及延伸家属档案（48 位）。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step">核心 02</span><span class="feature-name">跨企业健康画像与负责人状态对比</span></div>
+              <div class="feature-text">逐家对比华智科技、申江智造、明远生物的行业、套餐规格、参检率、最高发阳性项目及已指派的对方企业健康负责人，辅助精准制定检后服务方案。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step">核心 03</span><span class="feature-name">一键穿透任意企业统计驾驶舱</span></div>
+              <div class="feature-text">点击任意企业的「查看该企业统计」即可瞬间切换至该企业的完整阳性多维统计视图，支持医院大客户专员与企业 HR 同屏复盘团检结果。</div>
+            </div>
+          </div>
+          <div class="tip-strip"><strong>管理视角：</strong>医院最高管理权限以机构与合作企业为管理粒度，侧栏清爽无冗余家庭切换项，同时保留必要时的临床个案核查入口。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角一 · 医院 / 体检机构管理端 · 全局总控台</span>
+      <span class="page-num">P04 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 05: HOSPITAL 2 ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-hospital">医院 / 体检机构视角 · 02</span>
+          <span class="slide-kicker">PARTNER ENTERPRISE & ADMIN PROVISIONING</span>
+        </div>
+        <h2 class="slide-title">合作企业建档与对方企业健康负责人分配治理</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot"></span><span>新建即生效 · Web 与微信小程序同步授权</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="split-showcase">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">体检机构管理端 / 企业健康负责人分配与 4 项精细权限治理</div>
+            <div style="width:24px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/22-inst-admins.png" alt="企业健康负责人分配" />
+          </div>
+        </div>
+        <div class="info-panel">
+          <div class="panel-lead">
+            <div class="panel-lead-title">医院自主为每家合作单位指派与管控内部负责人</div>
+            <div class="panel-lead-desc">无需技术人员改配置，医院端可随时新增签约企业及部门列表，并为企业 HR/EHS 负责人开通专属管理账号与细粒度数据权限。</div>
+          </div>
+          <div class="feature-list">
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step">流程 01</span><span class="feature-name">在线创建并指派企业管理员账号</span></div>
+              <div class="feature-text">选择合作企业，录入负责人姓名、职务、登录账号、初始密码（≥6位，服务端加盐哈希）与联系电话，提交后即刻生效。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step">流程 02</span><span class="feature-name">4 项企业数据操作权限按需开关</span></div>
+              <div class="feature-text">针对每位企业负责人实时勾选控制：①阳性多维统计、②查看阳性员工明细、③发起复查随访催办、④导出统计报表，灵活满足企业合规制度。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step">流程 03</span><span class="feature-name">归属企业变更与一键停用风控</span></div>
+              <div class="feature-text">企业对接人离职或换岗时，医院可一键切换负责人归属企业或停用账号，停用后立即阻断其在 Web 端与小程序端的全部访问。</div>
+            </div>
+          </div>
+          <div class="tip-strip"><strong>实测闭环：</strong>在右侧表单新建负责人账号后，退出登录并用该账号密码直接登录，系统即自动锁定进入该企业专属驾驶舱。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角一 · 医院 / 体检机构管理端 · 企业负责人分配与治理</span>
+      <span class="page-num">P05 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 06: HOSPITAL 3 ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-hospital">医院 / 体检机构视角 · 03</span>
+          <span class="slide-kicker">LIVE POSITIVE FINDING PUSH & EMPLOYEE REGISTRATION</span>
+        </div>
+        <h2 class="slide-title">体检阳性实时回传、员工建档与三端数据秒级联动</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot"></span><span>检后阳性发现闭环回传</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="split-showcase">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">体检机构管理端 / 体检阳性回传与企业员工建档</div>
+            <div style="width:24px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/23-inst-push.png" alt="体检阳性回传与员工建档" />
+          </div>
+        </div>
+        <div class="info-panel">
+          <div class="panel-lead">
+            <div class="panel-lead-title">医院一次总检回传，企业统计与员工复查同步刷新</div>
+            <div class="panel-lead-desc">打通体检总检到检后管理的最后一公里：医院医师在线推送员工阳性结论后，系统自动联动刷新企业端统计矩阵与员工端复查任务。</div>
+          </div>
+          <div class="feature-list">
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step">联动 01</span><span class="feature-name">12 类标准化体检阳性词典与四级风险</span></div>
+              <div class="feature-text">涵盖脂肪肝、甲状腺结节、高血压、血脂异常、空腹血糖升高、肺结节、高尿酸、乳腺结节等标准编码及危急/高危/中危/轻度四级风险定义。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step">联动 02</span><span class="feature-name">实时重算企业阳性排行与部门热力矩阵</span></div>
+              <div class="feature-text">阳性结论入库瞬间自动更新所属企业阳性发现率、部门检出热力矩阵与企业小程序高发阳性 Top 榜单，彻底告别人工统计。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step">联动 03</span><span class="feature-name">员工档案建档与个人复查日程同步生成</span></div>
+              <div class="feature-text">支持为签约企业快速登记新参检员工；关联个人档案的阳性发现自动写入员工复查日程与危急预警任务池，形成完整随访闭环。</div>
+            </div>
+          </div>
+          <div class="tip-strip"><strong>院内对接：</strong>标准数据结构天然适配医院体检系统 LIS/PACS 异步回传接口或团检总检 Excel 批量导入扩展。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角一 · 医院 / 体检机构管理端 · 体检阳性回传与建档</span>
+      <span class="page-num">P06 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 07: HOSPITAL MINI PROGRAM (3 PHONES) ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-hospital">医院 / 体检机构视角 · 微信小程序</span>
+          <span class="slide-kicker">INSTITUTION MOBILE MINI PROGRAM SHOWCASE</span>
+        </div>
+        <h2 class="slide-title">医院 / 体检机构端微信小程序：3 大移动总控界面实机展示</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot"></span><span>使用 org_admin 登录微信小程序自动进入</span></div>
+    </header>
+    <div class="slide-body" style="gap: 14px; justify-content: space-between;">
+      <div class="phone-stage phone-stage-3">
+        <div class="phone-item">
+          <div class="phone-bezel">
+            <div class="phone-screen"><img src="/brochure-shots/31-mp-inst-overview.png" alt="机构端小程序-机构总览" /></div>
+          </div>
+          <div class="phone-caption">
+            <div class="phone-caption-title">Tab 01 · 机构总览与企业对比</div>
+            <div class="phone-caption-sub">随手查看签约企业数、全局阳性率、纳管家属数及各企业参检表现</div>
+          </div>
+        </div>
+
+        <div class="phone-item">
+          <div class="phone-bezel">
+            <div class="phone-screen"><img src="/brochure-shots/32-mp-inst-admins.png" alt="机构端小程序-企业负责人" /></div>
+          </div>
+          <div class="phone-caption">
+            <div class="phone-caption-title">Tab 02 · 企业健康负责人台账</div>
+            <div class="phone-caption-sub">手机端随时核查已指派的各企业对接负责人账号、归属单位与启用状态</div>
+          </div>
+        </div>
+
+        <div class="phone-item">
+          <div class="phone-bezel">
+            <div class="phone-screen"><img src="/brochure-shots/33-mp-inst-findings.png" alt="机构端小程序-全局阳性" /></div>
+          </div>
+          <div class="phone-caption">
+            <div class="phone-caption-title">Tab 03 · 全机构高危阳性动态</div>
+            <div class="phone-caption-sub">掌上监控跨企业重点阳性检出与待复查跟进进度，便于外出拜访客户汇报</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-strip" style="display:flex; justify-content:space-between; align-items:center;">
+        <span><strong>移动办公场景：</strong>体检机构大客户经理或健康管理科主任外出拜访企业时，打开微信即可实时展示全局运营数据，并可通过第 4 Tab 一键预览家庭端体验。</span>
+        <span style="font-weight:700; white-space:nowrap; margin-left:16px;">390×844 原生真机实拍</span>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角一 · 医院 / 体检机构端微信小程序 · 三屏真机实拍</span>
+      <span class="page-num">P07 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 08: ENTERPRISE 1 ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-enterprise">企业健康管理视角 · 01</span>
+          <span class="slide-kicker">POSITIVE FINDING RANKING & EMPLOYEE DRILL-DOWN</span>
+        </div>
+        <h2 class="slide-title">企业阳性发现排行与受检员工名单一键穿透</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot" style="background:var(--slate);"></span><span>演示账号：hr_huazhi（周明远 · 华智科技集团）</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="split-showcase">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">企业健康管理端 / 阳性发现统计与受检员工实时穿透</div>
+            <div style="width:24px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/24-ent-findings.png" alt="企业阳性发现排行与员工穿透" />
+          </div>
+        </div>
+        <div class="info-panel">
+          <div class="panel-lead slate">
+            <div class="panel-lead-title">直击企业 HR 最关心问题：哪些阳性最高发？涉及哪些员工？</div>
+            <div class="panel-lead-desc">企业管理员登录后服务端严格锁定在本企业租户内，左侧展示高发阳性排行榜，右侧实时穿透检出该阳性的具体员工清单与随访状态。</div>
+          </div>
+          <div class="feature-list">
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step slate">核心 01</span><span class="feature-name">阳性排行、检出率与上年同比变化</span></div>
+              <div class="feature-text">自动按检出率降序排列脂肪肝（35.3%）、甲状腺结节（29.4%）、高血压（23.5%）等阳性项目，标示高危等级、较上年同比增减及待复查项次。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step slate">核心 02</span><span class="feature-name">点击任意阳性即刻穿透受检员工明细</span></div>
+              <div class="feature-text">点击左侧任意阳性，右侧立即列出检出该阳性的员工姓名、工号、部门、体检所见、建议复查科室及时间，无需翻找零散体检报告。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step slate">核心 03</span><span class="feature-name">单人流转与「一键批量催办复查」</span></div>
+              <div class="feature-text">支持逐人点击「发送复查提醒 / 登记已预约 / 标记复查闭环」，或点击「一键批量催办复查」自动创建企业专项随访干预计划。</div>
+            </div>
+          </div>
+          <div class="tip-strip slate"><strong>家属隐私保护：</strong>顶部展示员工家属建档覆盖度（26 位家属 · 72.2% 员工已建档），但家属临床详情对企业管理员完全隔离。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角二 · 企业健康管理端 · 阳性发现排行与员工穿透</span>
+      <span class="page-num">P08 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 09: ENTERPRISE 2 ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-enterprise">企业健康管理视角 · 02</span>
+          <span class="slide-kicker">DEPARTMENT POSITIVE RATES & HEATMAP MATRIX</span>
+        </div>
+        <h2 class="slide-title">部门阳性发现率统计与「部门 × 阳性项目」交叉热力矩阵</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot" style="background:var(--slate);"></span><span>定位高风险业务部门 · 点击热力格下钻</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="split-showcase">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">企业健康管理端 / 部门阳性率排行与交叉热力矩阵</div>
+            <div style="width:24px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/25-ent-dept-matrix.png" alt="部门阳性率与交叉热力矩阵" />
+          </div>
+        </div>
+        <div class="info-panel">
+          <div class="panel-lead slate">
+            <div class="panel-lead-title">按企业组织架构精准洞察部门健康差异与职业风险</div>
+            <div class="panel-lead-desc">横向对比企业全部部门的体检参检率与阳性检出率，并通过「部门 × 高发阳性项目」交叉热力矩阵快速识别不同岗位的职业病与慢病特征。</div>
+          </div>
+          <div class="feature-list">
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step slate">洞察 01</span><span class="feature-name">各部门阳性发现率横向排行榜</span></div>
+              <div class="feature-text">清晰展示市场销售部、研发中心、产品设计部、运营支持部等部门已检/在册人数、阳性率进度条、高危人数、首要高发阳性及家属建档员工数。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step slate">洞察 02</span><span class="feature-name">部门 × Top 6 阳性项目热力矩阵</span></div>
+              <div class="feature-text">以色阶深浅直观呈现检出密度（如研发中心脂肪肝 57.1%、产品设计部甲状腺结节 66.7%），清晰揭示久坐加班、高频应酬等岗位健康痛点。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step slate">洞察 03</span><span class="feature-name">点击任意热力格子直达部门穿透名单</span></div>
+              <div class="feature-text">点击矩阵中任意非零单元格，系统自动组合「该部门 + 该阳性项目」双重筛选条件并跳转至员工穿透清单，实现从宏观热力到个体催办的一键直达。</div>
+            </div>
+          </div>
+          <div class="tip-strip slate"><strong>决策价值：</strong>助力企业 HR 与工会针对研发/销售等高发部门定制专项健康讲座、企业减脂营或来年度差异化团检加项预算。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角二 · 企业健康管理端 · 部门阳性率与热力矩阵</span>
+      <span class="page-num">P09 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 10: ENTERPRISE 3 ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-enterprise">企业健康管理视角 · 03</span>
+          <span class="slide-kicker">MULTI-DIMENSIONAL SLICING, 3-YEAR TREND & CSV EXPORT</span>
+        </div>
+        <h2 class="slide-title">年龄 / 性别 / 系统 / 3 年趋势多维分析与花名册导出</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot" style="background:var(--slate);"></span><span>多维组合筛选 · 防注入安全 CSV 导出</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="split-showcase">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">企业健康管理端 / 年龄段 · 性别 · 临床系统 · 2024–2026 趋势</div>
+            <div style="width:24px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/26-ent-dimensions.png" alt="多维切片与三年趋势" />
+          </div>
+        </div>
+        <div class="info-panel">
+          <div class="panel-lead slate">
+            <div class="panel-lead-title">任意维度组合切片，一键输出管理层年度健康汇报</div>
+            <div class="panel-lead-desc">支持「部门 × 性别 × 年龄段 × 风险级别 × 关键字」实时组合筛选，全部 KPI、图表与员工花名册毫秒联动重算。</div>
+          </div>
+          <div class="feature-list">
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step slate">维度 01</span><span class="feature-name">4 档年龄段与性别阳性结构对比</span></div>
+              <div class="feature-text">自动对比 30 岁以下、30–39 岁、40–49 岁、50 岁及以上四档人群以及男/女员工阳性率、人均阳性项次与高发疾病谱差异。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step slate">维度 02</span><span class="feature-name">临床系统分布与 2024–2026 连续三年趋势</span></div>
+              <div class="feature-text">按心血管、代谢内分泌、肝胆消化、甲状腺乳腺、呼吸系统聚合占比，并纵向追踪连续 3 年企业参检率与阳性检出率演变，量化健康投入成效。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step slate">维度 03</span><span class="feature-name">员工花名册随访台账与安全 CSV 导出</span></div>
+              <div class="feature-text">配套「员工花名册与随访」页签跟踪全员复查状态与专项随访计划；一键导出 UTF-8 且防电子表格公式注入的统计 CSV 文件。</div>
+            </div>
+          </div>
+          <div class="tip-strip slate"><strong>租户安全：</strong>切换登录申江智造（ehs_shenjiang）可验证仅能看到申江智造 10 人数据，与华智科技完全物理逻辑隔离。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角二 · 企业健康管理端 · 多维分析与统计报表导出</span>
+      <span class="page-num">P10 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 11: ENTERPRISE MINI PROGRAM (4 PHONES) ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-enterprise">企业健康管理视角 · 微信小程序</span>
+          <span class="slide-kicker">ENTERPRISE ADMIN 4-TAB MINI PROGRAM SHOWCASE</span>
+        </div>
+        <h2 class="slide-title">企业健康管理端微信小程序：4 大核心页面真机全展示</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot" style="background:var(--slate);"></span><span>使用 hr_huazhi / ehs_shenjiang 登录自动进入</span></div>
+    </header>
+    <div class="slide-body" style="gap: 14px; justify-content: space-between;">
+      <div class="phone-stage phone-stage-4">
+        <div class="phone-item">
+          <div class="phone-bezel">
+            <div class="phone-screen"><img src="/brochure-shots/34-mp-ent-overview.png" alt="企业小程序-企业概览" /></div>
+          </div>
+          <div class="phone-caption">
+            <div class="phone-caption-title">Tab 01 · 企业健康概览</div>
+            <div class="phone-caption-sub">参检率 / 阳性率 / 随访闭环 / 家属关怀 + 高发阳性 Top 4</div>
+          </div>
+        </div>
+
+        <div class="phone-item">
+          <div class="phone-bezel">
+            <div class="phone-screen"><img src="/brochure-shots/35-mp-ent-findings.png" alt="企业小程序-阳性穿透员工" /></div>
+          </div>
+          <div class="phone-caption">
+            <div class="phone-caption-title">Tab 02 · 阳性穿透员工与催办</div>
+            <div class="phone-caption-sub">点击脂肪肝直达 6 名受检员工明细，手机一键发送复查提醒</div>
+          </div>
+        </div>
+
+        <div class="phone-item">
+          <div class="phone-bezel">
+            <div class="phone-screen"><img src="/brochure-shots/36-mp-ent-depts.png" alt="企业小程序-部门统计" /></div>
+          </div>
+          <div class="phone-caption">
+            <div class="phone-caption-title">Tab 03 · 部门阳性率排行</div>
+            <div class="phone-caption-sub">市场销售部 / 研发中心 / 产品设计部阳性率与高发项一目了然</div>
+          </div>
+        </div>
+
+        <div class="phone-item">
+          <div class="phone-bezel">
+            <div class="phone-screen"><img src="/brochure-shots/37-mp-ent-campaigns.png" alt="企业小程序-随访催办" /></div>
+          </div>
+          <div class="phone-caption">
+            <div class="phone-caption-title">Tab 04 · 企业随访催办计划</div>
+            <div class="phone-caption-sub">掌上跟踪进行中的企业专项随访计划覆盖人数与触达完成度</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-strip slate" style="display:flex; justify-content:space-between; align-items:center;">
+        <span><strong>实时同源同步：</strong>企业负责人在小程序内点击「发送复查提醒」后，Web 企业驾驶舱、医院总控台及员工个人端均实时同步更新随访闭环率。</span>
+        <span style="font-weight:700; white-space:nowrap; margin-left:16px;">4 大 Tab 100% 真机实拍</span>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角二 · 企业健康管理端微信小程序 · 四屏真机全展示</span>
+      <span class="page-num">P11 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 12: EMPLOYEE 1 - OVERVIEW ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-employee">个人员工与家庭视角 · 01</span>
+          <span class="slide-kicker">EMPLOYEE HEALTH ONE-PAGE OVERVIEW</span>
+        </div>
+        <h2 class="slide-title">员工健康一页通：30 秒读懂核心结论与三档行动优先级</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot" style="background:var(--amber);"></span><span>演示账号：emp_chen（陈惠尔 · 华智研发）</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="split-showcase">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">企业员工端 / 健康一页通（严格隔离企业与医院后台）</div>
+            <div style="width:24px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/28-emp-overview.png" alt="员工端健康一页通" />
+          </div>
+        </div>
+        <div class="info-panel">
+          <div class="panel-lead amber">
+            <div class="panel-lead-title">让每位参检员工 30 秒看懂体检结论与优先行动</div>
+            <div class="panel-lead-desc">员工登录后仅呈现个人与所属家庭健康导航，顶部标明归属企业与家庭隐私边界，避免冰冷冗长的纯表格体检报告阅读障碍。</div>
+          </div>
+          <div class="feature-list">
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">核心 01</span><span class="feature-name">状态环汇总与「最需优先处理的三件事」</span></div>
+              <div class="feature-text">自动聚类生理系统异常指标（如血糖、血压、BMI），按危急度、风险贡献与可改变性排序，每项明确给出日常行动建议与建议复查科室。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">核心 02</span><span class="feature-name">参考区间可视化标尺与较上次趋势</span></div>
+              <div class="feature-text">核心指标采用临床区间标尺直观标注本次数值落点及较上期改善/需留意方向，一眼看清指标是否向理想区间靠拢。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">核心 03</span><span class="feature-name">未来 10 年风险对比与可控因素拆解</span></div>
+              <div class="feature-text">对比个人风险、同龄均值与理想值，清晰量化减重、控盐、戒烟等单一生活习惯改变后可降低的慢病风险幅度。</div>
+            </div>
+          </div>
+          <div class="tip-strip amber"><strong>户籍隔离：</strong>不同员工账号（如华智陈惠尔与申江王海涛）在服务端按家庭编号严格隔离，绝不串档。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角三 · 个人员工与家庭端 · 健康一页通</span>
+      <span class="page-num">P12 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 13: EMPLOYEE 2 - FAMILY CARE ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-employee">个人员工与家庭视角 · 02</span>
+          <span class="slide-kicker">MULTI-GENERATION FAMILY CARE & PRIVACY MATRIX</span>
+        </div>
+        <h2 class="slide-title">员工家属多代建档与 5 维亲友隐私授权矩阵</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot" style="background:var(--amber);"></span><span>一人团检福利 · 延伸全家健康守护</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="split-showcase">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">企业员工端 / 家庭与亲友档案及 5 维隐私授权矩阵</div>
+            <div style="width:24px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/02-family.jpg" alt="家庭与亲友隐私授权" />
+          </div>
+        </div>
+        <div class="info-panel">
+          <div class="panel-lead amber">
+            <div class="panel-lead-title">完整承接万佳多代家庭管理能力，让企业福利惠及全家</div>
+            <div class="panel-lead-desc">员工可在个人账号下自由建立并管理父母、配偶与子女健康档案，左侧边栏一键切换家庭成员视角，实时守护异地长辈健康。</div>
+          </div>
+          <div class="feature-list">
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">亮点 01</span><span class="feature-name">四类典型家庭成员状态矩阵</span></div>
+              <div class="feature-text">以陈惠尔四口之家为例：本人（多代谢关注）、父亲陈建国（68岁高血压危急预警）、配偶林婉清（健康低危对照）、母亲周秀兰（66岁适老大字偏好）。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">亮点 02</span><span class="feature-name">5 项亲友独立隐私权限开关</span></div>
+              <div class="feature-text">按亲友关系精细勾选「基础体征、危急预警通知、完整报告、代约复查、心理敏感项（默认关闭）」，兼顾亲情监护与个人隐私尊严。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">亮点 03</span><span class="feature-name">企业端零可见的双重家庭隐私墙</span></div>
+              <div class="feature-text">家属所有体检指标、危急通知日志及本人心理筛查均受隐私墙保护，企业管理员与同事均无法查阅任何家属个人临床信息。</div>
+            </div>
+          </div>
+          <div class="tip-strip amber"><strong>家庭延伸价值：</strong>把一年一次的职场团检转化为 365 天全家高频使用的健康守护工具，极大提升员工对企业与体检机构的粘性。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角三 · 个人员工与家庭端 · 员工家属多代健康管理</span>
+      <span class="page-num">P13 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 14: EMPLOYEE 3 - MONITORING & QC ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-employee">个人员工与家庭视角 · 03</span>
+          <span class="slide-kicker">MULTI-SYSTEM MONITORING & 5-LAYER DATA QC</span>
+        </div>
+        <h2 class="slide-title">多维健康数据监控、多期趋势与 5 层质控防误报</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot" style="background:var(--amber);"></span><span>六大临床系统分群 · 异常极值自动拦截</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="split-showcase">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">企业员工端 / 多维数据监控与生理硬边界质控</div>
+            <div style="width:24px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/03-monitor.jpg" alt="多维健康数据监控" />
+          </div>
+        </div>
+        <div class="info-panel">
+          <div class="panel-lead amber">
+            <div class="panel-lead-title">把体检中心数据与居家自测数据融合进同一纵向曲线</div>
+            <div class="panel-lead-desc">按糖代谢、血压、血脂、体格代谢、肝肾功能等六大临床系统自动归类，支持员工与家属随时录入居家自测值并追溯多期演变。</div>
+          </div>
+          <div class="feature-list">
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">质控 01</span><span class="feature-name">六大临床系统视图与多期趋势折线</span></div>
+              <div class="feature-text">点击任意指标即展开多期历史折线与参考带，清晰区分「静脉血检验」与「家用上臂式血压计」等测量方法与数据来源标签。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">质控 02</span><span class="feature-name">5 层生理硬边界与一致性校验防误报</span></div>
+              <div class="feature-text">当录入收缩压低于舒张压、或出现极端离群值（如甘油三酯 0.17 软阈值提示）时，系统自动拦截或标记「待复核」，绝不因手误触发虚假危急警报。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">质控 03</span><span class="feature-name">Web 端与微信小程序居家快录双向同步</span></div>
+              <div class="feature-text">员工在家用手机小程序录入早晚血压或空腹血糖后，毫秒回写共享后端，立即更新 Web 端趋势图并按规则判定是否触发预警。</div>
+            </div>
+          </div>
+          <div class="tip-strip amber"><strong>临床严谨性：</strong>质控校验规则全部沉淀为可测试纯函数，并保留完整质控日志，满足医疗级长期慢病随访要求。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角三 · 个人员工与家庭端 · 多维数据监控与质控</span>
+      <span class="page-num">P14 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 15: EMPLOYEE 4 - QUESTIONNAIRE & STAFF ENTRY ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-employee">个人员工与家庭视角 · 04</span>
+          <span class="slide-kicker">QUESTIONNAIRE × EXAM FUSION & STAFF PROXY ENTRY</span>
+        </div>
+        <h2 class="slide-title">健康问卷 × 体检联合评估与医护后台代录双通道</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot" style="background:var(--amber);"></span><span>CDRS / IPAQ / PSQI / PHQ-9 标准量表融合</span></div>
+    </header>
+    <div class="slide-body" style="gap: 14px;">
+      <div class="dual-shots" style="height: 374px;">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">问卷 × 体检联合风险评估报告（自动计算 CDRS 与协同风险）</div>
+            <div style="width:18px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/04-questionnaire-report.jpg" alt="问卷联合评估报告" />
+          </div>
+        </div>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">医护后台代录模式（适配门诊 / 电话回访 / 纸质问卷转录）</div>
+            <div style="width:18px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/05-questionnaire-staff.jpg" alt="医护后台代录表单" />
+          </div>
+        </div>
+      </div>
+
+      <div class="three-col-grid">
+        <div class="feature-card">
+          <div class="feature-card-head"><span class="feature-step amber">量表 01</span><span class="feature-name">五大临床标准量表交叉建模</span></div>
+          <div class="feature-text">内置中国糖尿病风险评分（CDRS 0–51分）、IPAQ 体力活动、PSQI 睡眠及 PHQ-9/GAD-7 情绪量表，自动与最新体检指标交叉计算协同风险。</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-head"><span class="feature-step amber">通道 02</span><span class="feature-name">扫码自填 + 医护后台代录无缝协同</span></div>
+          <div class="feature-text">员工可手机微信扫码自填，高龄父母或不便操作手机者由健管师一键切换「后台代录」录入，同一套算法实时生成联合报告。</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-head"><span class="feature-step amber">闭环 03</span><span class="feature-name">一键写入干预处方与心理保护通道</span></div>
+          <div class="feature-text">联合结论可一键同步写入 7 日打卡清单与复查日历；若 PHQ-9 第 9 题阳性，自动走独立心理保护通道，不向家属或企业外泄。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角三 · 个人员工与家庭端 · 问卷联合评估与后台代录</span>
+      <span class="page-num">P15 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 16: EMPLOYEE 5 - H5 MOBILE STANDARD & ELDERLY ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-employee">个人员工与家庭视角 · 05</span>
+          <span class="slide-kicker">MOBILE H5 SURVEY — STANDARD & 65+ ELDERLY LARGE-FONT MODE</span>
+        </div>
+        <h2 class="slide-title">独立手机 H5 健康问卷：标准版与 65+ 大字适老版双形态</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot" style="background:var(--amber);"></span><span>微信扫码即填 · 贴心关爱员工高龄父母</span></div>
+    </header>
+    <div class="slide-body">
+      <div style="display:grid; grid-template-columns: 560px 1fr; gap: 28px; height: 100%; align-items: center;">
+        <div class="phone-stage phone-stage-2">
+          <div class="phone-item">
+            <div class="phone-bezel">
+              <div class="phone-screen tall"><img src="/brochure-shots/06-h5-mobile-std.jpg" alt="H5 手机端标准自填" /></div>
+            </div>
+            <div class="phone-caption">
+              <div class="phone-caption-title">H5 手机端 · 标准版</div>
+              <div class="phone-caption-sub">单手流畅勾选 · 6 步清晰进度</div>
+            </div>
+          </div>
+
+          <div class="phone-item">
+            <div class="phone-bezel">
+              <div class="phone-screen tall"><img src="/brochure-shots/07-h5-mobile-elder.jpg" alt="H5 65+ 大字适老版" /></div>
+            </div>
+            <div class="phone-caption">
+              <div class="phone-caption-title">H5 手机端 · 65+ 大字适老版</div>
+              <div class="phone-caption-sub">高对比超大字号 · 父母也能轻松填</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="panel-lead amber">
+            <div class="panel-lead-title">专为微信生态与高龄父母打造的零门槛 H5 问卷体验</div>
+            <div class="panel-lead-desc">员工可通过链接或二维码把健康问卷发给异地父母，系统自动识别高龄长辈大字偏好，无需下载 App 即可在微信内轻松完成填报。</div>
+          </div>
+          <div class="feature-list">
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">适老 01</span><span class="feature-name">65+ 适老大字模式与超大防误触热区</span></div>
+              <div class="feature-text">以母亲周秀兰（66 岁）为例，开启大字模式后自动放大正文与选项按钮字号、拉大行间距并去除冗余装饰，显著提升老年人自主完成率。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">适老 02</span><span class="feature-name">6 步分步引导与耗时预期提示</span></div>
+              <div class="feature-text">将问卷拆分为基线特征、膳食、体力活动、睡眠与情绪等 6 个轻量步骤，顶部实时显示进度条，全程 3 分钟内即可完成。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">适老 03</span><span class="feature-name">提交毫秒级同步联合评估与子女可见</span></div>
+              <div class="feature-text">父母在手机上点提交后，后台自动融合其体检指标重新计算联合评估结果，并实时同步至员工 Web 端及微信小程序。</div>
+            </div>
+          </div>
+          <div class="tip-strip amber"><strong>无障碍细节：</strong>除 H5 问卷外，员工端微信小程序首页右上角同样提供一键「大字 T」切换按钮，全链路适老关怀。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角三 · 个人员工与家庭端 · 手机 H5 问卷标准版与适老大字版</span>
+      <span class="page-num">P16 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 17: EMPLOYEE 6 - ALERTS & FOLLOW-UP ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-employee">个人员工与家庭视角 · 06</span>
+          <span class="slide-kicker">AUTOMATED ALERT ENGINE & RECHECK CALENDAR</span>
+        </div>
+        <h2 class="slide-title">自动化预警引擎、亲友危急通知与复查随访日历</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot" style="background:var(--amber);"></span><span>示例样本：陈建国（父亲 · SBP 184 危急预警）</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="split-showcase">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">预警与随访中心 / 危急工单处置、规则库与复查日历</div>
+            <div style="width:24px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/08-alerts.jpg" alt="自动化预警与随访中心" />
+          </div>
+        </div>
+        <div class="info-panel">
+          <div class="panel-lead amber">
+            <div class="panel-lead-title">危急值自动派单与家庭联动通知，不错过任何关键窗口</div>
+            <div class="panel-lead-desc">当员工本人或高龄家属的体检/居家指标触发危急阈值时，系统自动生成分级预警工单，严格按亲友授权链路推送提醒并全程留痕。</div>
+          </div>
+          <div class="feature-list">
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">预警 01</span><span class="feature-name">危急工单池与全流程处置留痕</span></div>
+              <div class="feature-text">直观展示触发数值（如陈建国收缩压 184 mmHg）、临床参考区间与建议处置科室，支持一键执行「通知亲友 / 医师跟进 / 闭环归档」。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">预警 02</span><span class="feature-name">机构端可配置临床阈值规则引擎</span></div>
+              <div class="feature-text">内置高血压危急、空腹血糖偏高、血脂重度异常等临床预警规则库，体检机构管理员可按需启停或新增自定义阈值规则。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">预警 03</span><span class="feature-name">1 周至 12 个月复查随访日历</span></div>
+              <div class="feature-text">自动承接体检阳性回传与企业催办任务，生成清晰的个人及家庭复查日历，打卡标记完成后实时回写提升企业随访闭环率。</div>
+            </div>
+          </div>
+          <div class="tip-strip amber"><strong>三端协同：</strong>医院回传高危阳性 → 员工复查日历自动新增待办 → 员工完成复查打卡 → 企业端随访闭环率实时上升。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角三 · 个人员工与家庭端 · 自动化预警与随访闭环</span>
+      <span class="page-num">P17 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 18: EMPLOYEE 7 - PRESCRIPTIONS & SAFETY GATE ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-employee">个人员工与家庭视角 · 07</span>
+          <span class="slide-kicker">LIFESTYLE PRESCRIPTIONS & EXERCISE SAFETY GATE</span>
+        </div>
+        <h2 class="slide-title">个性化干预处方打卡与危急血压「运动安全红灯闸」</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot" style="background:var(--amber);"></span><span>科学膳食交换份 · 12 周运动处方 · 危急强制拦截</span></div>
+    </header>
+    <div class="slide-body" style="gap: 14px;">
+      <div class="dual-shots" style="height: 374px;">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">陈惠尔（本人）· 膳食餐盘交换份、7 日打卡与 12 周阶梯运动处方</div>
+            <div style="width:18px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/09-interventions.jpg" alt="个性化饮食与运动处方" />
+          </div>
+        </div>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">陈建国（父亲 · SBP 184）· 强制触发「运动安全红灯闸」拦截</div>
+            <div style="width:18px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/09b-interventions-gate.jpg" alt="危急血压运动安全红灯拦截" />
+          </div>
+        </div>
+      </div>
+
+      <div class="three-col-grid">
+        <div class="feature-card">
+          <div class="feature-card-head"><span class="feature-step amber">处方 01</span><span class="feature-name">每日膳食餐盘与食物交换份</span></div>
+          <div class="feature-text">结合员工 BMI、血糖、血脂生成每日热量带、碳水/蛋白/蔬菜餐盘比例与中医体质调养建议，让健康饮食具体到每一餐。</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-head"><span class="feature-step amber">安全 02</span><span class="feature-name">SBP ≥ 160 mmHg 强制运动安全闸</span></div>
+          <div class="feature-text">当血压处于危急状态时自动亮起红灯安全闸，强制屏蔽中高强度运动处方，引导先就医平稳控压后再启动运动，杜绝居家运动意外。</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-head"><span class="feature-step amber">依从 03</span><span class="feature-name">7 天打卡与微信小程序实时同步</span></div>
+          <div class="feature-text">所有每日饮食、控盐、快走及测压打卡均与员工微信小程序实时双向同步，配合家庭成员互相鼓励提升长期依从性。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角三 · 个人员工与家庭端 · 个性化干预处方与运动安全闸</span>
+      <span class="page-num">P18 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 19: EMPLOYEE 8 - A4 REPORT STUDIO ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-employee">个人员工与家庭视角 · 08</span>
+          <span class="slide-kicker">A4 CLINICAL REPORT STUDIO & PHYSICIAN E-SIGN</span>
+        </div>
+        <h2 class="slide-title">A4 临床健康报告输出中心与主管医师电子签发</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot" style="background:var(--amber);"></span><span>所见即所得 A4 分页 · 版本锁控与打印存档</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="split-showcase">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">报告输出中心 / 多页 A4 临床健康管理报告排版与电子签发</div>
+            <div style="width:24px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img src="/brochure-shots/10-report-studio.jpg" alt="A4 临床健康报告输出中心" />
+          </div>
+        </div>
+        <div class="info-panel">
+          <div class="panel-lead amber">
+            <div class="panel-lead-title">媲美高端体检中心的 A4 出版级临床健康管理档案</div>
+            <div class="panel-lead-desc">无需第三方插件，在浏览器内即可实时预览、主管医师电子签发并高精度打印或另存为多页 A4 PDF 健康档案交付员工与家属。</div>
+          </div>
+          <div class="feature-list">
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">排版 01</span><span class="feature-name">全要素临床内容与确定性几何封面</span></div>
+              <div class="feature-text">完整覆盖专属档案编号封面、核心异常摘要、临床参考区间标尺表、生活方式联合评估、中医体质辨识与饮食运动处方。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">治理 02</span><span class="feature-name">草稿 / 已签发状态与版本递增留痕</span></div>
+              <div class="feature-text">支持主管医师在线电子签发并锁定当前版本号，后续复检或修订自动递增版本号，满足医疗文书审计合规要求。</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-card-head"><span class="feature-step amber">交付 03</span><span class="feature-name">一键高精度打印与 PDF 电子留存</span></div>
+              <div class="feature-text">内置专业 `@media print` 分页样式，自动隐藏侧边栏与操作按钮，一键输出纸质报告或电子版 PDF 方便员工复诊携带。</div>
+            </div>
+          </div>
+          <div class="tip-strip amber"><strong>服务闭环：</strong>团检结束后员工即可在个人端随时查阅并下载经主检医师签发的完整个人及家属健康管理报告。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>视角三 · 个人员工与家庭端 · A4 临床报告输出与电子签发</span>
+      <span class="page-num">P19 / 20</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 20: EMPLOYEE MINI PROGRAM (4 PHONES) & DEMO ACCOUNTS ==================== -->
+  <section class="slide">
+    <header class="slide-header">
+      <div>
+        <div class="slide-kicker-row">
+          <span class="role-badge role-employee">个人员工与家庭视角 · 微信小程序</span>
+          <span class="slide-kicker">EMPLOYEE 4-TAB MINI PROGRAM & UNIFIED DEMO ACCOUNTS</span>
+        </div>
+        <h2 class="slide-title">员工与家庭端微信小程序 4 大页面真机展示与三端演示账号</h2>
+      </div>
+      <div class="slide-brand"><span class="brand-dot" style="background:var(--amber);"></span><span>首页危急拦截 · 亲友监护 · 移动问卷 · 处方安全闸</span></div>
+    </header>
+    <div class="slide-body" style="gap: 12px; justify-content: space-between;">
+      <div class="phone-stage phone-stage-4">
+        <div class="phone-item">
+          <div class="phone-bezel">
+            <div class="phone-screen compact"><img src="/brochure-shots/12-mp-home-critical.jpg" alt="员工小程序-首页危急拦截" /></div>
+          </div>
+          <div class="phone-caption">
+            <div class="phone-caption-title">Tab 01 · 首页与危急拦截</div>
+            <div class="phone-caption-sub">高龄父母危急血压置顶提醒 + 快录</div>
+          </div>
+        </div>
+
+        <div class="phone-item">
+          <div class="phone-bezel">
+            <div class="phone-screen compact"><img src="/brochure-shots/13-mp-family.jpg" alt="员工小程序-家庭亲友" /></div>
+          </div>
+          <div class="phone-caption">
+            <div class="phone-caption-title">Tab 02 · 多代亲友监护</div>
+            <div class="phone-caption-sub">全家状态卡与心理隐私严格隔离</div>
+          </div>
+        </div>
+
+        <div class="phone-item">
+          <div class="phone-bezel">
+            <div class="phone-screen compact"><img src="/brochure-shots/38-mp-emp-survey.png" alt="员工小程序-健康问卷" /></div>
+          </div>
+          <div class="phone-caption">
+            <div class="phone-caption-title">Tab 03 · 移动健康问卷</div>
+            <div class="phone-caption-sub">微信内完成 CDRS/生活习惯评估</div>
+          </div>
+        </div>
+
+        <div class="phone-item">
+          <div class="phone-bezel">
+            <div class="phone-screen compact"><img src="/brochure-shots/14-mp-plan-gate.jpg" alt="员工小程序-打卡安全闸" /></div>
+          </div>
+          <div class="phone-caption">
+            <div class="phone-caption-title">Tab 04 · 打卡与运动安全闸</div>
+            <div class="phone-caption-sub">7 日行动打卡 + 高压红灯拦截</div>
+          </div>
+        </div>
+      </div>
+
+      <table class="matrix-table" style="font-size:10.8px;">
+        <thead>
+          <tr>
+            <th style="width: 17%; padding: 6px 10px;">三端演示视角</th>
+            <th style="width: 19%; padding: 6px 10px;">登录账号 / 密码</th>
+            <th style="width: 20%; padding: 6px 10px;">身份与归属单位</th>
+            <th style="width: 44%; padding: 6px 10px;">推荐验收与演示路径（Web 与小程序同源）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 5px 10px;"><span class="role-badge role-hospital">医院 / 体检机构</span></td>
+            <td style="padding: 5px 10px;"><strong>org_admin</strong> / wanjia123</td>
+            <td style="padding: 5px 10px;">林正华 · 万佳总院</td>
+            <td style="padding: 5px 10px;">跨企业对比 → 指派新企业负责人 → 阳性回传 → 机构 3 Tab 小程序</td>
+          </tr>
+          <tr>
+            <td style="padding: 5px 10px;"><span class="role-badge role-enterprise">企业健康管理端</span></td>
+            <td style="padding: 5px 10px;"><strong>hr_huazhi</strong> / huazhi123</td>
+            <td style="padding: 5px 10px;">周明远 · 华智科技</td>
+            <td style="padding: 5px 10px;">阳性排行穿透员工 → 部门热力下钻 → 催办复查 → 企业 4 Tab 小程序</td>
+          </tr>
+          <tr>
+            <td style="padding: 5px 10px;"><span class="role-badge role-enterprise">企业健康管理端</span></td>
+            <td style="padding: 5px 10px;"><strong>ehs_shenjiang</strong> / shenjiang123</td>
+            <td style="padding: 5px 10px;">梁静 · 申江智能制造</td>
+            <td style="padding: 5px 10px;">验证多企业严格租户隔离（仅见申江智造 10 人数据与 CSV 导出）</td>
+          </tr>
+          <tr>
+            <td style="padding: 5px 10px;"><span class="role-badge role-employee">个人员工与家庭</span></td>
+            <td style="padding: 5px 10px;"><strong>emp_chen</strong> / emp123 &nbsp;|&nbsp; <strong>emp_wang</strong></td>
+            <td style="padding: 5px 10px;">陈惠尔(4人) · 王海涛(2人)</td>
+            <td style="padding: 5px 10px;">本人一页通 + 父亲危急拦截 + 家属隐私墙 + 员工 4 Tab 小程序</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <footer class="slide-footer">
+      <span>万佳健康管理平台 · 医院 × 企业 × 家庭三端一体化白皮书 · 咨询电话：0431-8056-2700</span>
+      <span class="page-num">P20 / 20</span>
+    </footer>
+  </section>
+
+</body>
+</html>
