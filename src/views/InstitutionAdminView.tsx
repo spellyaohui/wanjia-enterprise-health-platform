@@ -36,6 +36,8 @@ interface InstitutionAdminViewProps {
     enterpriseId: string,
     payload: {
       status?: 'active' | 'paused';
+      desensitizedMode?: boolean;
+      groupReportIssuedAt?: string;
       checkupPackage?: string;
       examQuota?: number;
       addDepartmentName?: string;
@@ -169,8 +171,16 @@ export const InstitutionAdminView: React.FC<InstitutionAdminViewProps> = ({
   async function handleAssignAdminSubmit(e: React.FormEvent) {
     e.preventDefault();
     setAdminError('');
-    if (!adminEntId || !adminName.trim() || !adminUsername.trim() || adminPassword.trim().length < 6) {
-      setAdminError('请选择企业，填写负责人姓名、登录账号，并设置至少 6 位初始密码。');
+    const pwd = adminPassword.trim();
+    if (
+      !adminEntId ||
+      !adminName.trim() ||
+      !adminUsername.trim() ||
+      pwd.length < 8 ||
+      !/[A-Za-z]/.test(pwd) ||
+      !/[0-9]/.test(pwd)
+    ) {
+      setAdminError('请选择企业，填写负责人姓名、登录账号，并设置至少 8 位且包含字母与数字的初始密码。');
       return;
     }
     try {
@@ -425,7 +435,25 @@ export const InstitutionAdminView: React.FC<InstitutionAdminViewProps> = ({
                   {overview.enterpriseMetrics.map((m) => (
                     <tr key={m.enterprise.id} className="hover:bg-[#F6F9F7]">
                       <td className="py-3.5 pr-4">
-                        <div className="font-semibold text-[#14211B]">{m.enterprise.name}</div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-semibold text-[#14211B]">{m.enterprise.name}</span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onUpdateEnterprise(m.enterprise.id, {
+                                desensitizedMode: !m.enterprise.desensitizedMode,
+                              })
+                            }
+                            className={`text-[10px] font-medium px-1.5 py-0.5 rounded border cursor-pointer transition-colors ${
+                              m.enterprise.desensitizedMode
+                                ? 'bg-[#EDF4FA] text-[#244F7A] border-[#C4D8EC]'
+                                : 'bg-[#F6F9F7] text-[#5B6A62] border-[#DDE5E0] hover:border-[#0F6B4B]'
+                            }`}
+                            title="点击切换该企业管理端是否开启隐私脱敏合规模式"
+                          >
+                            {m.enterprise.desensitizedMode ? '脱敏合规模式' : '实名协同模式'}
+                          </button>
+                        </div>
                         <div className="text-[11px] text-[#5B6A62]">
                           {m.enterprise.industry} · {m.enterprise.city} ·{' '}
                           {m.enterprise.status === 'active' ? '正常服务' : '已暂停'}
@@ -718,14 +746,14 @@ export const InstitutionAdminView: React.FC<InstitutionAdminViewProps> = ({
                 </div>
                 <div>
                   <label htmlFor="assign-password" className="block text-xs font-medium text-[#33433A] mb-1">
-                    初始登录密码（≥6位）
+                    初始登录密码（≥8位含字母与数字）
                   </label>
                   <input
                     id="assign-password"
                     type="password"
                     value={adminPassword}
                     onChange={(e) => setAdminPassword(e.target.value)}
-                    placeholder="设置初始密码"
+                    placeholder="至少 8 位含字母与数字"
                     className="w-full h-9 px-3 text-xs bg-[#F6F9F7] border border-[#C5D0CA] rounded-md text-[#14211B] focus:bg-white focus:border-[#0F6B4B] focus:outline-none"
                   />
                 </div>
@@ -815,17 +843,34 @@ export const InstitutionAdminView: React.FC<InstitutionAdminViewProps> = ({
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onUpdateEnterprise(ent.id, {
-                          status: ent.status === 'active' ? 'paused' : 'active',
-                        })
-                      }
-                      className="h-8 px-3 text-xs font-medium border border-[#C5D0CA] hover:border-[#0F6B4B] rounded-md text-[#14211B] cursor-pointer whitespace-nowrap"
-                    >
-                      {ent.status === 'active' ? '暂停服务' : '恢复服务'}
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onUpdateEnterprise(ent.id, {
+                            desensitizedMode: !ent.desensitizedMode,
+                          })
+                        }
+                        className={`h-8 px-3 text-xs font-medium border rounded-md cursor-pointer whitespace-nowrap transition-colors ${
+                          ent.desensitizedMode
+                            ? 'bg-[#EDF4FA] text-[#244F7A] border-[#C4D8EC]'
+                            : 'bg-white text-[#33433A] border-[#C5D0CA] hover:border-[#0F6B4B]'
+                        }`}
+                      >
+                        {ent.desensitizedMode ? '企业端：脱敏合规（点击切实名）' : '企业端：实名协同（点击开脱敏）'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onUpdateEnterprise(ent.id, {
+                            status: ent.status === 'active' ? 'paused' : 'active',
+                          })
+                        }
+                        className="h-8 px-3 text-xs font-medium border border-[#C5D0CA] hover:border-[#0F6B4B] rounded-md text-[#14211B] cursor-pointer whitespace-nowrap"
+                      >
+                        {ent.status === 'active' ? '暂停服务' : '恢复服务'}
+                      </button>
+                    </div>
                   </div>
 
                   <div className="text-xs text-[#33433A]">

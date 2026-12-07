@@ -1,9 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  applyEnterprisePrivacyMask,
+  buildEnterpriseGroupReportRecommendations,
   computeEnterpriseAnalytics,
+  computeEnterpriseSlaSummary,
   computeInstitutionOverview,
+  desensitizeEmployeeForEnterprise,
   escapeCsvCell,
+  getAccessibleMemberIds,
   getEmployeesByPositiveFinding,
   scopeHealthDatabaseForAccount,
 } from './enterpriseEngine';
@@ -246,12 +251,35 @@ test('scopeHealthDatabaseForAccount strictly isolates employee households while 
       { id: 'm-3', householdId: 'hh-wang', name: '王海涛' },
     ],
     familyLinks: [
-      { id: 'l-1', fromMemberId: 'm-1', toMemberId: 'm-2' },
-      { id: 'l-2', fromMemberId: 'm-3', toMemberId: 'm-3' },
+      {
+        id: 'l-1',
+        fromMemberId: 'm-1',
+        toMemberId: 'm-2',
+        permissions: {
+          viewBasicMetrics: true,
+          receiveCriticalAlerts: true,
+          viewFullReport: true,
+          viewPsychSensitive: false,
+          bookFollowUp: true,
+        },
+      },
+      {
+        id: 'l-2',
+        fromMemberId: 'm-3',
+        toMemberId: 'm-3',
+        permissions: {
+          viewBasicMetrics: true,
+          receiveCriticalAlerts: true,
+          viewFullReport: true,
+          viewPsychSensitive: true,
+          bookFollowUp: true,
+        },
+      },
     ],
     alerts: [
-      { id: 'a-1', memberId: 'm-2' },
-      { id: 'a-2', memberId: 'm-3' },
+      { id: 'a-1', memberId: 'm-2', indicatorCode: 'SBP' },
+      { id: 'a-psych', memberId: 'm-2', indicatorCode: 'PHQ9' },
+      { id: 'a-2', memberId: 'm-3', indicatorCode: 'SBP' },
     ],
     alertRules: [],
     rechecks: [
@@ -286,16 +314,87 @@ test('scopeHealthDatabaseForAccount strictly isolates employee households while 
 
   const empScoped = scopeHealthDatabaseForAccount(mockDb, employeeAccount);
   assert.deepEqual(empScoped.members.map((m) => m.id), ['m-1', 'm-2']);
+  // PHQ9 alert for m-2 must be filtered out because viewPsychSensitive is false
   assert.deepEqual(empScoped.alerts.map((a) => a.id), ['a-1']);
   assert.deepEqual(empScoped.rechecks.map((r) => r.id), ['r-1']);
 
   const instScoped = scopeHealthDatabaseForAccount(mockDb, instAccount);
   assert.equal(instScoped.members.length, 3);
-  assert.equal(instScoped.alerts.length, 2);
+  assert.equal(instScoped.alerts.length, 3);
+});
+
+test('unbound enterprise_admin receives zero clinical health members (no fallback to employees)', () => {
+  const entAdmin: UserAccountPublic = {
+    id: 'acc-hr',
+    username: 'hr_huazhi',
+    displayName: '周明远',
+    role: 'enterprise_admin',
+    roleTitle: 'HR负责人',
+    phone: '13900001111',
+    status: 'active',
+    enterpriseId: 'ent-1',
+    createdAt: '2026-01-01',
+  };
+  const mockMembers = [
+    { id: 'm-1', enterpriseId: 'ent-1', isEmployeeSelf: true, householdId: 'hh-1' },
+    { id: 'm-2', enterpriseId: 'ent-1', isEmployeeSelf: false, householdId: 'hh-1' },
+  ] as unknown as HealthDatabase['members'];
+
+  const allowed = getAccessibleMemberIds(entAdmin, mockMembers);
+  assert.equal(allowed.size, 0);
+});
+
+test('applyEnterprisePrivacyMask suppresses small departments (<5 examined) and strips employeeIds', () => {
+  const raw = computeEnterpriseAnalytics(sampleEnterprise, sampleEmployees);
+  // Both dept-rd (n=2) and dept-sales (n=1) have < 5 examined employees
+  const masked = applyEnterprisePrivacyMask(raw, {
+    stripEmployeeIds: true,
+    minDepartmentSampleSize: 5,
+  });
+
+  for (const dept of masked.departmentStats) {
+    assert.equal(dept.smallSampleSuppressed, true);
+    assert.deepEqual(dept.findingRates, {});
+    assert.ok(dept.topFindingName.includes('样本<5人'));
+  }
+  for (const finding of masked.findingStats) {
+    assert.deepEqual(finding.employeeIds, []);
+    assert.deepEqual(finding.departmentBreakdown, []);
+  }
 });
 
 test('escapeCsvCell neutralizes spreadsheet formula injection characters', () => {
   assert.equal(escapeCsvCell('=SUM(A1:A2)'), "'=SUM(A1:A2)");
   assert.equal(escapeCsvCell('+cmd'), "'+cmd");
   assert.equal(escapeCsvCell('正常文本,含逗号'), '"正常文本,含逗号"');
+});
+
+test('desensitizeEmployeeForEnterprise masks PII and clinical finding details for PIPL compliance', () => {
+  const masked = desensitizeEmployeeForEnterprise(sampleEmployees[0]);
+  assert.equal(masked.isDesensitized, true);
+  assert.equal(masked.name, '陈**');
+  assert.equal(masked.phone, '138****1111');
+  assert.equal(masked.employeeNo, 'HZ***01');
+  assert.equal(masked.linkedMemberId, undefined);
+  assert.ok(masked.findings[0].detail.includes('隐私脱敏保护'));
+  assert.equal(masked.findings[0].metricText, undefined);
+  // Original finding category/code preserved for aggregate drilldown
+  assert.equal(masked.findings[0].code, 'FATTY_LIVER');
+});
+
+test('computeEnterpriseSlaSummary computes all 8 contract standards and stratified 4x/8x follow-ups', () => {
+  const sla = computeEnterpriseSlaSummary(sampleEnterprise, sampleEmployees, []);
+  assert.equal(sla.standards.length, 8);
+  assert.equal(sla.totalEmployees, 4);
+  // 1 high-risk employee (8x) + 3 non-high-risk employees (3*4=12x)
+  assert.equal(sla.followUpSummary.highRiskTargetTotal, 8);
+  assert.equal(sla.followUpSummary.routineTargetTotal, 12);
+  // 2 interpretations/person/year => 8 total quota
+  assert.equal(sla.interpretationSummary.totalQuota, 8);
+
+  const analytics = computeEnterpriseAnalytics(sampleEnterprise, sampleEmployees);
+  const recs = buildEnterpriseGroupReportRecommendations(sampleEnterprise, analytics, sla);
+  assert.ok(recs.length >= 3);
+  assert.ok(recs.some((r) => r.title.includes('脂肪肝')));
+  assert.ok(recs.some((r) => r.title.includes('DeepSeek AI')));
 });

@@ -56,8 +56,39 @@ export interface Enterprise {
   checkupPackage: string;
   examQuota: number;
   status: 'active' | 'paused';
+  /** 甲方合规模式：开启后企业管理端仅展示脱敏看板与部门分布，不展示员工姓名/电话/个人隐私明细 */
+  desensitizedMode?: boolean;
+  /** 年度团体健康分析报告签发状态（1份/年） */
+  groupReportIssuedAt?: string;
   departments: EnterpriseDepartment[];
   createdAt: string;
+}
+
+export interface EmployeeSlaTrack {
+  /** 健康问卷采集与信息整合（1次/人/年） */
+  questionnaireDone: boolean;
+  /** 个人电子健康档案动态更新次数（标准 ≥4次/人/年） */
+  archiveUpdatesCount: number;
+  /** 专家/AI 一对一报告解读已使用次数（标准 2次/人/年） */
+  interpretationsUsed: number;
+  /** 初评完成与基线风险等级（初评1次/年） */
+  initialEvalDone: boolean;
+  initialRiskLevel: 'critical' | 'high' | 'moderate' | 'low';
+  /** 年度复评完成与当前风险等级（复评1次/年） */
+  annualReevalDone: boolean;
+  reevalRiskLevel?: 'critical' | 'high' | 'moderate' | 'low';
+  /** 慢病专项随访年度目标（常规4次 / 高危危急8次） */
+  chronicFollowUpTarget: 4 | 8;
+  chronicFollowUpDone: number;
+  /** 定期双通道提醒次数（常规1次/月=12，重点半月1次=24） */
+  reminderTarget: 12 | 24;
+  reminderSentCount: number;
+  /** 一人一策个性化方案（1份/人/年） */
+  personalizedPlanIssued: boolean;
+  /** 指定责任健康管理师/医师 */
+  assignedManager: string;
+  lastFollowUpAt?: string;
+  lastFollowUpNote?: string;
 }
 
 export interface EnterpriseEmployee {
@@ -86,6 +117,9 @@ export interface EnterpriseEmployee {
     positiveCount: number;
     hadPositive: boolean;
   }[];
+  slaTrack?: EmployeeSlaTrack;
+  /** 标记该员工对象是否已经服务端脱敏处理 */
+  isDesensitized?: boolean;
 }
 
 export interface EnterpriseAdminPermissions {
@@ -184,6 +218,8 @@ export interface DepartmentHealthStat {
   topFindingName: string;
   topFindingRate: number;
   findingRates: Record<string, { count: number; rate: number }>;
+  /** 当部门参检人数 < 5 时启用 k-匿名隐私抑制，隐藏具体单元格人数与比例防止反推个人 */
+  smallSampleSuppressed?: boolean;
 }
 
 export interface DemographicSliceStat {
@@ -266,9 +302,77 @@ export interface InstitutionOverviewSummary {
   }[];
 }
 
+export interface SlaStandardProgress {
+  key: string;
+  label: string;
+  standardText: string;
+  completedCount: number;
+  targetCount: number;
+  completionRate: number;
+  detailText: string;
+}
+
+export interface EnterpriseSlaSummary {
+  enterpriseId: string;
+  contractYear: number;
+  totalEmployees: number;
+  overallSlaRate: number;
+  standards: SlaStandardProgress[];
+  riskShift: {
+    initialHighOrCritical: number;
+    reevalCompletedCount: number;
+    downgradedCount: number;
+    maintainedLowCount: number;
+    improvementRate: number;
+  };
+  followUpSummary: {
+    routineTargetTotal: number;
+    routineDoneTotal: number;
+    highRiskTargetTotal: number;
+    highRiskDoneTotal: number;
+  };
+  interpretationSummary: {
+    totalQuota: number;
+    usedCount: number;
+    aiDeepSeekCount: number;
+    doctorReviewCount: number;
+  };
+}
+
+export interface InterpretationSection {
+  title: string;
+  points: string[];
+}
+
+export interface InterpretationRecord {
+  id: string;
+  memberId: string;
+  memberName: string;
+  employeeId?: string;
+  enterpriseId?: string;
+  enterpriseName?: string;
+  year: number;
+  quotaIndex: number; // 1 or 2 (每人每年2次)
+  quotaLimit: number; // 2
+  mode: 'ai_deepseek' | 'face_to_face' | 'phone';
+  engineLabel: string; // e.g. 'DeepSeek 大模型 (deepseek-chat)' | 'AI 临床结构化引擎（待接入 DeepSeek Key）' | '主检专家面对面解读'
+  modelUsed?: string;
+  focusQuestion?: string;
+  executiveSummary: string;
+  sections: InterpretationSection[];
+  followUpAdvice: string;
+  createdBy: string;
+  createdAt: string;
+  doctorReviewedBy?: string;
+  doctorReviewedAt?: string;
+  doctorReviewNote?: string;
+}
+
 export interface EnterprisePortalPayload {
   enterprise: Enterprise;
   analytics: EnterpriseAnalyticsSummary;
+  slaSummary: EnterpriseSlaSummary;
+  desensitizedActive: boolean;
   employees: EnterpriseEmployee[];
   campaigns: EnterpriseCampaign[];
   catalog: PositiveFindingCatalogItem[];
@@ -282,3 +386,4 @@ export interface InstitutionPortalPayload {
   campaigns: EnterpriseCampaign[];
   catalog: PositiveFindingCatalogItem[];
 }
+

@@ -17,8 +17,11 @@ import {
   GAD7_QUESTIONS,
   MEDICATION_ADHERENCE_OPTIONS,
   MENTAL_FREQ_OPTIONS,
+  OCCUPATIONAL_EXPOSURE_OPTIONS,
   PHQ9_QUESTIONS,
+  PROTECTIVE_GEAR_OPTIONS,
   SLEEP_OPTIONS,
+  WORK_HOURS_OPTIONS,
   createDefaultAnswers,
   createHealthyPresetAnswers,
   createHighRiskPresetAnswers,
@@ -86,6 +89,25 @@ export const StaffBackendEntryForm: React.FC<StaffBackendEntryFormProps> = ({
       const next = [...prev.gad7];
       next[index] = value;
       return { ...prev, gad7: next };
+    });
+  }
+
+  function toggleExposure(val: string) {
+    setAnswers((prev) => {
+      const cur = prev.occupationalExposure ?? {
+        exposures: ['none'],
+        workHoursPerDay: '8_to_10' as const,
+        protectiveGearUse: 'sometimes' as const,
+      };
+      if (val === 'none') {
+        return { ...prev, occupationalExposure: { ...cur, exposures: ['none'] } };
+      }
+      const cleaned = cur.exposures.filter((e) => e !== 'none');
+      const next = cleaned.includes(val) ? cleaned.filter((e) => e !== val) : [...cleaned, val];
+      return {
+        ...prev,
+        occupationalExposure: { ...cur, exposures: next.length > 0 ? next : ['none'] },
+      };
     });
   }
 
@@ -518,6 +540,97 @@ export const StaffBackendEntryForm: React.FC<StaffBackendEntryFormProps> = ({
               placeholder="记录纸质卷上的补充主诉、药物名称或特殊生活情况…"
               className="w-full px-3 py-2 text-sm border border-[#C5D0CA] rounded-md focus:outline-none focus:border-[#0F6B4B]"
             />
+          </div>
+        </section>
+
+        {/* Block 6: Occupational Exposure */}
+        <section className="bg-white border border-[#DDE5E0] rounded-lg p-5 space-y-4">
+          <h4 className="text-sm font-semibold text-[#14211B] border-b border-[#EEF2EF] pb-2">
+            06. 职业暴露与岗位负荷（企业健康管理核心维度 · GBZ 188）
+          </h4>
+
+          <div className="space-y-2">
+            <div className="text-xs font-medium text-[#5B6A62]">岗位职业暴露因素（可多选）</div>
+            <div className="flex flex-wrap gap-2">
+              {OCCUPATIONAL_EXPOSURE_OPTIONS.map((opt) => {
+                const active = (answers.occupationalExposure?.exposures ?? ['sedentary_screen']).includes(
+                  opt.value
+                );
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => toggleExposure(opt.value)}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#0F6B4B] text-white border-[#0F6B4B]'
+                        : 'bg-white text-[#33433A] border-[#C5D0CA] hover:bg-[#F6F9F7]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <label htmlFor="staff-work-hours" className="block text-xs font-medium text-[#5B6A62]">
+                日均工作时长
+              </label>
+              <select
+                id="staff-work-hours"
+                value={answers.occupationalExposure?.workHoursPerDay ?? '8_to_10'}
+                onChange={(e) =>
+                  setAnswers((prev) => ({
+                    ...prev,
+                    occupationalExposure: {
+                      exposures: prev.occupationalExposure?.exposures ?? ['sedentary_screen'],
+                      protectiveGearUse: prev.occupationalExposure?.protectiveGearUse ?? 'sometimes',
+                      workHoursPerDay: e.target.value as 'under_8' | '8_to_10' | 'over_10',
+                    },
+                  }))
+                }
+                className="w-full px-3 py-2 text-sm border border-[#C5D0CA] rounded-md bg-white text-[#14211B]"
+              >
+                {WORK_HOURS_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="space-y-1.5">
+              <label htmlFor="staff-gear" className="block text-xs font-medium text-[#5B6A62]">
+                防护与工间拉伸执行
+              </label>
+              <select
+                id="staff-gear"
+                value={answers.occupationalExposure?.protectiveGearUse ?? 'sometimes'}
+                onChange={(e) =>
+                  setAnswers((prev) => ({
+                    ...prev,
+                    occupationalExposure: {
+                      exposures: prev.occupationalExposure?.exposures ?? ['sedentary_screen'],
+                      workHoursPerDay: prev.occupationalExposure?.workHoursPerDay ?? '8_to_10',
+                      protectiveGearUse: e.target.value as
+                        | 'not_applicable'
+                        | 'always'
+                        | 'sometimes'
+                        | 'rarely',
+                    },
+                  }))
+                }
+                className="w-full px-3 py-2 text-sm border border-[#C5D0CA] rounded-md bg-white text-[#14211B]"
+              >
+                {PROTECTIVE_GEAR_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </section>
       </div>

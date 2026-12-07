@@ -3,6 +3,7 @@ import type {
   EnterpriseCampaign,
   EnterpriseEmployee,
   FindingSeverity,
+  InterpretationRecord,
   PositiveFindingRecord,
 } from '../src/types/enterprise';
 import type { HealthMember, HealthAlert, RecheckItem, FamilyLink } from '../src/types/health';
@@ -14,6 +15,7 @@ export interface PlatformStore {
   employees: EnterpriseEmployee[];
   accounts: StoredUserAccount[];
   campaigns: EnterpriseCampaign[];
+  interpretations: InterpretationRecord[];
 }
 
 function makeFinding(
@@ -1250,7 +1252,74 @@ export function createInitialPlatformStore(): PlatformStore {
     },
   ];
 
-  return { enterprises, employees, accounts, campaigns };
+  // Seed enterprise compliance defaults:
+  // 明远生物 defaults to strict desensitized mode; 华智/申江 can be toggled live by institution_admin
+  if (enterprises[0]) {
+    enterprises[0].desensitizedMode = false;
+    enterprises[0].groupReportIssuedAt = '2026-04-18';
+  }
+  if (enterprises[1]) {
+    enterprises[1].desensitizedMode = false;
+    enterprises[1].groupReportIssuedAt = '2026-04-15';
+  }
+  if (enterprises[2]) {
+    enterprises[2].desensitizedMode = true;
+    enterprises[2].groupReportIssuedAt = '2026-04-16';
+  }
+
+  const interpretations: InterpretationRecord[] = [
+    {
+      id: 'interp-chen-01',
+      memberId: 'mem-chen-huier',
+      memberName: '陈惠尔',
+      employeeId: 'emp-chen-huier',
+      enterpriseId: 'ent-huazhi',
+      enterpriseName: '华智科技集团有限公司',
+      year: 2026,
+      quotaIndex: 1,
+      quotaLimit: 2,
+      mode: 'ai_deepseek',
+      engineLabel: 'DeepSeek AI 临床结构化引擎（已获主管医师复核）',
+      modelUsed: 'deepseek-chat',
+      focusQuestion: '今年空腹血糖 6.8 且检出中度脂肪肝，是否需要先吃药还是先靠饮食运动逆转？',
+      executiveSummary:
+        '陈惠尔您好，结合您 2026 年度团检报告与生活方式评估，当前处于“代谢综合征早期可逆窗口期”（空腹血糖 6.8 mmol/L、诊室收缩压 146 mmHg、中度脂肪肝、BMI 27.4）。建议先通过 12 周强化饮食与运动干预观察回落幅度，并于 1 个月内复查空腹血糖 + 糖化血红蛋白，由内分泌科医生决定是否启动药物辅助。',
+      sections: [
+        {
+          title: '一、核心异常指标与阳性发现逐项解读',
+          points: [
+            '【空腹血糖 6.8 mmol/L · 异常】高于正常上限 6.1 mmol/L，较半年前上升 0.5 mmol/L，高度提示空腹血糖受损（糖尿病前期），建议 1 个月内加测糖化血红蛋白（HbA1c）与餐后 2 小时血糖。',
+            '【中度脂肪肝 · 中危关注】与中心性肥胖（BMI 27.4）和长期伏案久坐高度相关，减重 5%–8% 通常可显著降低肝脏脂肪含量并同步改善转氨酶。',
+            '【诊室血压 146/92 mmHg · 异常】需连续 7 天记录居家早晚血压以排除“白大衣高血压”，若家庭自测均值仍 ≥135/85 mmHg 建议心内科评估。',
+          ],
+        },
+        {
+          title: '二、风险因子与岗位职业暴露关联分析',
+          points: [
+            '研发中心高强度脑力与长期视屏久坐（>8h/日）导致餐后胰岛素敏感性下降，是血糖与脂肪肝同步进展的关键推手。',
+            '运动安全红灯闸已评估通过（当前无危急高血压），可安全执行餐后 30 分钟快走与抗阻训练。',
+          ],
+        },
+        {
+          title: '三、一人一策 · 未来 90 天可执行行动清单',
+          points: [
+            '主食“杂粮置换”：将 1/3 以上精白米面替换为燕麦、糙米或杂豆，严格戒除含糖饮料与 21:00 后夜宵。',
+            '限盐与微运动：每日食盐 ≤5g，工作日每 50 分钟起身活动 3 分钟，每周累计 ≥150 分钟中等强度快走/游泳。',
+            '复查节点：1 个月内内分泌科复查血糖谱，3 个月后复查肝胆超声并启用本年度第 2/2 次 1 对 1 复评解读。',
+          ],
+        },
+      ],
+      followUpAdvice:
+        '本年度您已使用 1/2 次免费 1 对 1 报告解读额度，建议 3 个月完成血糖与肝脏超声复查后发起第 2 次年度复评解读。',
+      createdBy: '陈惠尔（员工自助发起）',
+      createdAt: '2026-04-18 10:20',
+      doctorReviewedBy: '王明远 主任医师',
+      doctorReviewedAt: '2026-04-18 14:05',
+      doctorReviewNote: '同意 AI 解读意见，已同步纳入 12 周脂肪肝与糖代谢逆转随访队列。',
+    },
+  ];
+
+  return { enterprises, employees, accounts, campaigns, interpretations };
 }
 
 /**

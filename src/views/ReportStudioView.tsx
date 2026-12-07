@@ -20,12 +20,14 @@ import {
   RiskMeter,
   StatusRing,
 } from '../components/charts/ClinicalCharts';
+import type { AccountRole } from '../types/enterprise';
 import { ClinicalStatusTag, DeltaBadge } from '../components/ui/ClinicalPrimitives';
 
 interface ReportStudioViewProps {
   member: HealthMember;
   org: HealthDatabase['org'];
   memberAlerts: HealthAlert[];
+  currentRole?: AccountRole;
   onSignReport: (memberId: string, mode: 'sign' | 'revise') => Promise<void>;
 }
 
@@ -33,8 +35,10 @@ export function ReportStudioView({
   member,
   org,
   memberAlerts,
+  currentRole = 'employee',
   onSignReport,
 }: ReportStudioViewProps) {
+  const canSignReport = currentRole === 'institution_admin';
   const [reportType, setReportType] = useState<'R1' | 'R3' | 'R5'>('R1');
   const [typeScale, setTypeScale] = useState<'standard' | 'large'>(
     member.preferredLargeFont ? 'large' : 'standard'
@@ -105,27 +109,28 @@ export function ReportStudioView({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {isDraft ? (
-              <button
-                type="button"
-                disabled={signing}
-                onClick={() => handleSignAction('sign')}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#0F6B4B] text-white rounded-md hover:bg-[#0C5139] cursor-pointer whitespace-nowrap"
-              >
-                <FileCheck2 className="w-4 h-4" aria-hidden="true" />
-                <span>{signing ? '签发中...' : '医生电子签发（锁定版本）'}</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                disabled={signing}
-                onClick={() => handleSignAction('revise')}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white text-[#14211B] border border-[#C5D0CA] rounded-md hover:bg-[#F6F9F7] cursor-pointer whitespace-nowrap"
-              >
-                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>更正生成 v{member.reportSignState.version + 1}</span>
-              </button>
-            )}
+            {canSignReport &&
+              (isDraft ? (
+                <button
+                  type="button"
+                  disabled={signing}
+                  onClick={() => handleSignAction('sign')}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#0F6B4B] text-white rounded-md hover:bg-[#0C5139] cursor-pointer whitespace-nowrap"
+                >
+                  <FileCheck2 className="w-4 h-4" aria-hidden="true" />
+                  <span>{signing ? '签发中...' : '医生电子签发（锁定版本）'}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={signing}
+                  onClick={() => handleSignAction('revise')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white text-[#14211B] border border-[#C5D0CA] rounded-md hover:bg-[#F6F9F7] cursor-pointer whitespace-nowrap"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>更正生成 v{member.reportSignState.version + 1}</span>
+                </button>
+              ))}
 
             <button
               type="button"

@@ -427,6 +427,48 @@ export const CombinedAssessmentReport: React.FC<CombinedAssessmentReportProps> =
         </p>
       </section>
 
+      {/* Occupational Exposure Evaluation Card */}
+      {assessment.occupationalHealth && (
+        <section
+          className={`bg-white border border-[#DDE5E0] space-y-2.5 overflow-hidden ${
+            compactMobile ? 'rounded-2xl p-4' : 'rounded-lg p-5'
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-editorial text-base font-semibold text-[#14211B]">
+              职业暴露与岗位负荷评估（GBZ 188 职业健康维度）
+            </h3>
+            <span
+              className={`text-xs font-semibold px-2.5 py-1 rounded ${
+                assessment.occupationalHealth.level === '高风险职业暴露'
+                  ? 'bg-[#FDF4F5] text-[#A11D2B] border border-[#E6B8BE]'
+                  : assessment.occupationalHealth.level === '中度职业暴露'
+                    ? 'bg-[#FEF7F3] text-[#A93A14] border border-[#F0D4C8]'
+                    : 'bg-[#EAF6F0] text-[#0F6B4B] border border-[#B8E5D0]'
+              }`}
+            >
+              {assessment.occupationalHealth.level}
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs">
+            {assessment.occupationalHealth.exposureLabels.map((lbl) => (
+              <span
+                key={lbl}
+                className="px-2.5 py-1 rounded bg-[#F6F9F7] border border-[#DDE5E0] text-[#33433A]"
+              >
+                {lbl}
+              </span>
+            ))}
+            <span className="px-2.5 py-1 rounded bg-[#EDF4FA] border border-[#C4D8EC] text-[#244F7A]">
+              {assessment.occupationalHealth.workHoursLabel}
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-[#4A5850] leading-relaxed">
+            {assessment.occupationalHealth.synergyAdvice} {assessment.occupationalHealth.protectionNote}
+          </p>
+        </section>
+      )}
+
       {/* Mental Health Protected Notice if triggered */}
       {assessment.mentalHealth.psychFlag !== 'none' && (
         <section

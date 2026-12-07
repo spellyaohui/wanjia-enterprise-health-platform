@@ -272,6 +272,13 @@ export interface QuestionnaireAnswers {
   phq9: number[]; // length 9
   gad7: number[]; // length 7
 
+  // Module 6: Occupational Exposure & Job Strain (职业暴露维度 - 甲方方案必备)
+  occupationalExposure?: {
+    exposures: string[]; // 'none' | 'sedentary_screen' | 'night_shift' | 'noise' | 'dust_chemical' | 'heavy_manual' | 'high_stress'
+    workHoursPerDay: 'under_8' | '8_to_10' | 'over_10';
+    protectiveGearUse: 'not_applicable' | 'always' | 'sometimes' | 'rarely';
+  };
+
   // Optional notes from patient or staff recorder
   remarks?: string;
 }
@@ -343,6 +350,14 @@ export interface CombinedRiskAssessment {
   exerciseGate: {
     eligible: boolean;
     reason?: string;
+  };
+  // 5b. Occupational Exposure Assessment (职业暴露评估)
+  occupationalHealth?: {
+    level: '低负荷' | '中度职业暴露' | '高风险职业暴露';
+    exposureLabels: string[];
+    workHoursLabel: string;
+    protectionNote: string;
+    synergyAdvice: string;
   };
   // 6. Generated Lifestyle summary items (compatible with HealthMember.lifestyle)
   updatedLifestyle: LifestyleItem[];

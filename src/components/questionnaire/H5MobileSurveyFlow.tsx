@@ -19,9 +19,12 @@ import {
   GAD7_QUESTIONS,
   MEDICATION_ADHERENCE_OPTIONS,
   MENTAL_FREQ_OPTIONS,
+  OCCUPATIONAL_EXPOSURE_OPTIONS,
   PHQ9_QUESTIONS,
+  PROTECTIVE_GEAR_OPTIONS,
   QUESTIONNAIRE_SECTIONS,
   SLEEP_OPTIONS,
+  WORK_HOURS_OPTIONS,
   createDefaultAnswers,
 } from '../../core/questionnaireBank';
 import { CombinedAssessmentReport } from './CombinedAssessmentReport';
@@ -84,6 +87,27 @@ export const H5MobileSurveyFlow: React.FC<H5MobileSurveyFlowProps> = ({
       const next = [...prev.gad7];
       next[idx] = val;
       return { ...prev, gad7: next };
+    });
+  }
+
+  function toggleExposure(val: string) {
+    setAnswers((prev) => {
+      const cur = prev.occupationalExposure ?? {
+        exposures: ['none'],
+        workHoursPerDay: '8_to_10' as const,
+        protectiveGearUse: 'sometimes' as const,
+      };
+      if (val === 'none') {
+        return { ...prev, occupationalExposure: { ...cur, exposures: ['none'] } };
+      }
+      const withoutNone = cur.exposures.filter((e) => e !== 'none');
+      const next = withoutNone.includes(val)
+        ? withoutNone.filter((e) => e !== val)
+        : [...withoutNone, val];
+      return {
+        ...prev,
+        occupationalExposure: { ...cur, exposures: next.length > 0 ? next : ['none'] },
+      };
     });
   }
 
@@ -642,6 +666,109 @@ export const H5MobileSurveyFlow: React.FC<H5MobileSurveyFlowProps> = ({
                 placeholder="例如：近期晚间入睡较慢，偶尔感觉头胀…"
                 className="w-full px-3 py-2.5 text-sm border border-[#C5D0CA] rounded-lg focus:outline-none focus:border-[#0F6B4B]"
               />
+            </div>
+          </div>
+        )}
+
+        {/* STEP 6: Occupational Exposure & Job Strain */}
+        {currentSection.id === 'occupational' && (
+          <div className="space-y-5">
+            <div className="bg-white border border-[#DDE5E0] rounded-xl p-4 space-y-3">
+              <div className={`font-semibold text-[#14211B] ${textBase}`}>
+                1. 您目前工作岗位是否存在以下职业暴露或负荷因素？（可多选）
+              </div>
+              <div className="space-y-2.5">
+                {OCCUPATIONAL_EXPOSURE_OPTIONS.map((opt) => {
+                  const occExposures = answers.occupationalExposure?.exposures ?? ['sedentary_screen'];
+                  const active = occExposures.includes(opt.value);
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => toggleExposure(opt.value)}
+                      className={`w-full text-left min-h-[48px] px-3.5 py-2.5 rounded-lg border transition-colors cursor-pointer flex items-start justify-between gap-2 ${
+                        active
+                          ? 'bg-[#EAF6F0] border-[#0F6B4B] text-[#0F6B4B]'
+                          : 'bg-white border-[#C5D0CA] text-[#14211B]'
+                      }`}
+                    >
+                      <div>
+                        <div className={`font-medium ${textBase}`}>{opt.label}</div>
+                        <div className="text-xs text-[#5B6A62] mt-0.5">{opt.hint}</div>
+                      </div>
+                      {active && <Check className="w-4 h-4 shrink-0 mt-0.5 text-[#0F6B4B]" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="bg-white border border-[#DDE5E0] rounded-xl p-4 space-y-3">
+              <div className={`font-semibold text-[#14211B] ${textBase}`}>
+                2. 近 3 个月您的日均实际工作时长？
+              </div>
+              <div className="space-y-2">
+                {WORK_HOURS_OPTIONS.map((opt) => {
+                  const active = (answers.occupationalExposure?.workHoursPerDay ?? '8_to_10') === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() =>
+                        setAnswers((prev) => ({
+                          ...prev,
+                          occupationalExposure: {
+                            exposures: prev.occupationalExposure?.exposures ?? ['sedentary_screen'],
+                            protectiveGearUse: prev.occupationalExposure?.protectiveGearUse ?? 'sometimes',
+                            workHoursPerDay: opt.value,
+                          },
+                        }))
+                      }
+                      className={`w-full text-left min-h-[44px] px-3.5 py-2 rounded-lg border font-medium transition-colors cursor-pointer ${textBase} ${
+                        active
+                          ? 'bg-[#0F6B4B] text-white border-[#0F6B4B]'
+                          : 'bg-white text-[#14211B] border-[#C5D0CA]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="bg-white border border-[#DDE5E0] rounded-xl p-4 space-y-3">
+              <div className={`font-semibold text-[#14211B] ${textBase}`}>
+                3. 岗位防护措施或工间定时放松执行情况？
+              </div>
+              <div className="space-y-2">
+                {PROTECTIVE_GEAR_OPTIONS.map((opt) => {
+                  const active = (answers.occupationalExposure?.protectiveGearUse ?? 'sometimes') === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() =>
+                        setAnswers((prev) => ({
+                          ...prev,
+                          occupationalExposure: {
+                            exposures: prev.occupationalExposure?.exposures ?? ['sedentary_screen'],
+                            workHoursPerDay: prev.occupationalExposure?.workHoursPerDay ?? '8_to_10',
+                            protectiveGearUse: opt.value,
+                          },
+                        }))
+                      }
+                      className={`w-full text-left min-h-[44px] px-3.5 py-2 rounded-lg border font-medium transition-colors cursor-pointer ${textBase} ${
+                        active
+                          ? 'bg-[#0F6B4B] text-white border-[#0F6B4B]'
+                          : 'bg-white text-[#14211B] border-[#C5D0CA]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         )}

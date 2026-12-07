@@ -1,7 +1,7 @@
 import type { QuestionnaireAnswers, QuestionnaireEntryChannel } from '../types/health';
 
 export interface QuestionnaireSectionMeta {
-  id: 'history' | 'diet' | 'activity' | 'sleep' | 'mental';
+  id: 'history' | 'diet' | 'activity' | 'sleep' | 'mental' | 'occupational';
   stepNumber: number;
   title: string;
   subtitle: string;
@@ -49,6 +49,14 @@ export const QUESTIONNAIRE_SECTIONS: QuestionnaireSectionMeta[] = [
     subtitle: '评估近两周情绪与焦虑状态（数据默认对亲友隐藏）',
     standardSource: 'PHQ-9 抑郁筛查量表 + GAD-7 广泛性焦虑量表',
     estimatedMinutes: '约 2 分钟',
+  },
+  {
+    id: 'occupational',
+    stepNumber: 6,
+    title: '职业暴露与岗位负荷',
+    subtitle: '评估久坐视屏、夜班倒班、噪声粉尘及岗位防护状况',
+    standardSource: 'GBZ 188 职业健康监护技术规范（企业团检核心维度）',
+    estimatedMinutes: '约 1 分钟',
   },
 ];
 
@@ -185,6 +193,35 @@ export const MENTAL_FREQ_OPTIONS = [
   { value: 3, label: '几乎每天', short: '3分' },
 ];
 
+export const OCCUPATIONAL_EXPOSURE_OPTIONS = [
+  { value: 'none', label: '无明显特殊职业暴露', hint: '常规舒适办公或居家环境' },
+  { value: 'sedentary_screen', label: '长期久坐与高频视屏（≥6小时/日）', hint: '研发/财务/客服等电脑伏案岗位' },
+  { value: 'night_shift', label: '夜班、倒班或高频加班熬夜', hint: '生物钟紊乱、影响血压与糖脂代谢' },
+  { value: 'noise', label: '生产车间噪声或机械振动', hint: '制造/工程现场，需关注听力与血压' },
+  { value: 'dust_chemical', label: '粉尘、有机溶剂或化学试剂接触', hint: '实验室/制药/制造车间，需强化呼吸防护' },
+  { value: 'heavy_manual', label: '重体力搬运或长期固定姿势负荷', hint: '易诱发颈腰椎退行性变与肌肉劳损' },
+  { value: 'high_stress', label: '高强度绩效压力或频繁跨城出差', hint: '交感神经过度激活与作息饮食不规律' },
+];
+
+export const WORK_HOURS_OPTIONS: {
+  value: 'under_8' | '8_to_10' | 'over_10';
+  label: string;
+}[] = [
+  { value: 'under_8', label: '日均 ≤8 小时（节律规律）' },
+  { value: '8_to_10', label: '日均 8–10 小时（轻度超时）' },
+  { value: 'over_10', label: '日均 >10 小时（长期高负荷）' },
+];
+
+export const PROTECTIVE_GEAR_OPTIONS: {
+  value: 'not_applicable' | 'always' | 'sometimes' | 'rarely';
+  label: string;
+}[] = [
+  { value: 'not_applicable', label: '办公室岗位无需特殊护具' },
+  { value: 'always', label: '规范佩戴防护装备 / 定时工间拉伸' },
+  { value: 'sometimes', label: '偶尔采取防护或工间活动' },
+  { value: 'rarely', label: '较少防护或几乎不间断连续工作' },
+];
+
 export function createDefaultAnswers(): QuestionnaireAnswers {
   return {
     chronicDiseases: ['none'],
@@ -208,6 +245,11 @@ export function createDefaultAnswers(): QuestionnaireAnswers {
     daytimeFatigue: 1,
     phq9: [0, 0, 1, 1, 0, 0, 0, 0, 0],
     gad7: [1, 0, 1, 0, 0, 0, 0],
+    occupationalExposure: {
+      exposures: ['sedentary_screen'],
+      workHoursPerDay: '8_to_10',
+      protectiveGearUse: 'sometimes',
+    },
     remarks: '',
   };
 }
@@ -235,6 +277,11 @@ export function createHighRiskPresetAnswers(): QuestionnaireAnswers {
     daytimeFatigue: 2,
     phq9: [2, 2, 2, 2, 1, 1, 1, 0, 0], // Total 11 -> 中度抑郁倾向
     gad7: [2, 2, 2, 2, 1, 1, 0], // Total 10 -> 中度焦虑
+    occupationalExposure: {
+      exposures: ['sedentary_screen', 'night_shift', 'high_stress'],
+      workHoursPerDay: 'over_10',
+      protectiveGearUse: 'rarely',
+    },
     remarks: '近期工作应酬多，夜间打鼾明显，偶有漏服降压药。',
   };
 }
@@ -262,6 +309,11 @@ export function createHealthyPresetAnswers(): QuestionnaireAnswers {
     daytimeFatigue: 0,
     phq9: [0, 0, 0, 1, 0, 0, 0, 0, 0], // Total 1
     gad7: [0, 0, 1, 0, 0, 0, 0], // Total 1
+    occupationalExposure: {
+      exposures: ['none'],
+      workHoursPerDay: 'under_8',
+      protectiveGearUse: 'always',
+    },
     remarks: '规律锻炼与清淡饮食，作息稳定。',
   };
 }

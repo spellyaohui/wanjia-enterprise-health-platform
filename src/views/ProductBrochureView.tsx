@@ -31,6 +31,7 @@ export type BrochureJumpTab =
   | 'alerts'
   | 'prescriptions'
   | 'report'
+  | 'ai_interpretation'
   | 'miniprogram';
 
 type PerspectiveKey = 'all' | 'hospital' | 'enterprise' | 'employee' | 'miniprogram';
@@ -61,15 +62,15 @@ const BROCHURE_SLIDES: BrochureSlideMeta[] = [
     section: '封面 · 三端旗舰版',
     title: '万佳健康管理平台 · 三端一体化产品说明白皮书（2026）',
     subtitle:
-      '全面覆盖医院 / 体检机构总控 × 企业员工阳性多维管理 × 员工个人与多代家庭健康守护，收录 24 张无裁切实机与小程序真机截屏',
+      '全面覆盖医院 / 体检机构总控 × 企业脱敏合规、年度团体报告与 8 项 SLA 履约 × 员工多代家庭与 DeepSeek AI 1 对 1 报告解读，收录 30 张无裁切实机截屏',
     highlights: [
-      '医院 / 体检机构视角（P04–P07）：跨企业运营对比、企业健康负责人分配治理、体检阳性实时回传与机构 3 屏小程序',
-      '企业健康管理视角（P08–P11）：阳性排行与受检员工穿透、部门阳性率与交叉热力矩阵、多维切片导出与企业 4 屏小程序',
-      '个人员工与家庭视角（P12–P20）：健康一页通、多代家属建档、多维监控质控、问卷与 H5 适老、预警、运动安全闸、A4 报告及员工 4 屏小程序',
+      '医院 / 体检机构视角（P04–P07）：跨企业运营与脱敏合规治理、企业负责人分配授权、阳性实时回传与机构 3 屏小程序',
+      '企业健康管理视角（P08–P13）：阳性穿透、部门热力矩阵、多维趋势、脱敏模式与年度团体报告（1份/年）、8 项合同 SLA 与慢病 4/8 次随访、企业 4 屏小程序',
+      '个人员工与家庭视角（P14–P23）：健康一页通、多代家属建档、5 层质控监控、GBZ188 职业暴露问卷与 H5 适老、预警、运动安全闸、A4 报告、DeepSeek AI 1 对 1 解读及员工 4 屏小程序',
     ],
     shots: [
       { src: '/brochure-shots/20-login-portal.png', caption: '统一身份认证入口（三端同源）' },
-      { src: '/brochure-shots/24-ent-findings.png', caption: '企业健康管理驾驶舱（实机）' },
+      { src: '/brochure-shots/42b-emp-ai-deepseek-card.png', caption: 'DeepSeek AI 专家 1 对 1 体检报告解读' },
     ],
     jumpTab: 'miniprogram',
     jumpLabel: '体验三端联动小程序',
@@ -81,15 +82,15 @@ const BROCHURE_SLIDES: BrochureSlideMeta[] = [
     perspectiveLabel: '总览篇',
     section: '产品优势与对比',
     title: '六大核心产品优势与传统体检软件能力深度对比',
-    subtitle: '从「静态纸质/PDF 团检报告」跃迁至「医院—企业—家庭可穿透、可干预、可闭环」的临床级运营平台',
+    subtitle: '从「静态纸质/PDF 团检报告」跃迁至「医院—企业—家庭可脱敏合规、可量化履约、可 AI 解读闭环」的临床级运营平台',
     highlights: [
-      '三端同源零重复建设：一套 Web 前后端与微信小程序通过账号角色自动切换医院、企业、个人家庭三大工作台',
-      '企业阳性穿透 + 部门热力图：打破静态汇总表局限，HR 点击任意阳性或部门热力格即可定位高危人群并在线批量催办',
-      '临床规则引擎与双重隐私墙：5 层数据质控防误报、SBP≥160 运动安全红灯闸，且企业端完全隔离员工家属临床隐私',
+      '三端同源 + 《个保法》脱敏合规：医院可按企业合同独立配置「实名协同 / 脱敏合规」模式，脱敏态自动生成年度团体健康报告（1份/年）且零泄漏明细',
+      '8 项合同 SLA 量化履约：内置 4 次常规 / 8 次高危慢病随访追踪与初评→复评风险降级台账，把年度健康管理协议变成可核验数据资产',
+      'DeepSeek AI 专家 1 对 1 解读（2次/年）+ 双重隐私墙：结合体检指标与问卷生成结构化临床解读并支持医师复核签章，同时保留 5 层质控与运动安全红灯闸',
     ],
     shots: [
-      { src: '/brochure-shots/21-inst-overview.png', caption: '医院全局总控台实机' },
-      { src: '/brochure-shots/28-emp-overview.png', caption: '员工个人健康一页通实机' },
+      { src: '/brochure-shots/21-inst-overview.png', caption: '医院全局总控台与脱敏合规治理' },
+      { src: '/brochure-shots/40b-ent-group-report-body.png', caption: '企业年度团体健康分析报告（A4）' },
     ],
     jumpTab: 'enterprise_dashboard',
     jumpLabel: '查看企业多维驾驶舱',
@@ -123,11 +124,11 @@ const BROCHURE_SLIDES: BrochureSlideMeta[] = [
     subtitle: '纯净全局管理侧栏（无冗余个人档案切换），一屏掌握全部签约企业的参检率、阳性率、高危人群与家属建档规模',
     highlights: [
       '四大全院 KPI 实时聚合：签约企业数（3/3 家）、总参检率（91.7%）、全机构阳性率（75.8%）及延伸家属建档总数（48 位）',
-      '跨企业横向对比台账：呈现各企业行业属性、套餐规格、最高发阳性及已指派的对方企业负责人',
-      '点击任意企业「查看该企业统计」一键穿透进入该企业多维阳性驾驶舱，便于大客户专员与企业 HR 同屏复盘',
+      '跨企业横向对比与合规治理：呈现各企业套餐规格、最高发阳性与负责人，并支持按企业一键切换「实名协同模式 / 脱敏合规模式」',
+      '点击任意企业「查看该企业统计」一键穿透进入该企业多维阳性驾驶舱、年度团体报告与 8 项 SLA 履约台账',
     ],
     shots: [
-      { src: '/brochure-shots/21-inst-overview.png', caption: '体检机构全局总控台（纯净全局视角）' },
+      { src: '/brochure-shots/21-inst-overview.png', caption: '体检机构全局总控台（含企业脱敏合规模式治理）' },
     ],
     jumpTab: 'institution_console',
     jumpLabel: '进入体检机构总控台',
@@ -253,6 +254,46 @@ const BROCHURE_SLIDES: BrochureSlideMeta[] = [
   {
     page: '11',
     perspective: 'enterprise',
+    perspectiveLabel: '企业健康管理视角',
+    section: '企业端视角 · 04',
+    title: '企业数据脱敏合规模式与年度团体健康分析报告（1份/年）',
+    subtitle: '严格遵循《个人信息保护法》《数据安全法》，支持企业脱敏合规展示并一键生成 A4 出版级年度团体健康分析报告',
+    highlights: [
+      '脱敏合规模式下自动隐藏员工个人姓名、工号及个体隐私明细，顶部亮显合规提示横幅，企业 HR 仅查看群体统计、部门分布与团体建议',
+      '内置年度团体健康分析报告（1份/年）：涵盖 4 项执行摘要 KPI、Top 6 高发阳性趋势、2024–2026 三年群体演变及 Top 3 高风险部门画像',
+      '自动按高发阳性生成可落地的企业健康改善建议（工间操、慢病讲座、食堂减盐等），支持浏览器一键 A4 打印或另存 PDF 汇报管理层',
+    ],
+    shots: [
+      { src: '/brochure-shots/40-ent-group-report.png', caption: '企业脱敏合规模式横幅与年度团体报告入口' },
+      { src: '/brochure-shots/40b-ent-group-report-body.png', caption: '年度团体健康分析报告（A4 执行摘要与趋势表）' },
+    ],
+    jumpTab: 'enterprise_dashboard',
+    jumpLabel: '查看年度团体分析报告',
+    allowedRoles: ['institution_admin', 'enterprise_admin'],
+  },
+  {
+    page: '12',
+    perspective: 'enterprise',
+    perspectiveLabel: '企业健康管理视角',
+    section: '企业端视角 · 05',
+    title: '年度 8 项合同履约看板与慢病分级随访（4次/8次 + 初复评降级）',
+    subtitle: '完整对齐《企业员工健康管理实行方案》8 大服务交付标准，量化追踪常规 4 次 / 高危 8 次慢病随访及年度风险降级成效',
+    highlights: [
+      '8 项合同服务交付标准逐项对表：平台账号、健康问卷、个人档案动态更新 ≥4 次、双维度解读、初复评、慢病专项、定期双通道提醒与一人一策',
+      '慢病专项分级随访工作台：严格区分中危常规随访（4次/人/年）与高危重点随访（8次/人/年），支持「+1 随访」实时记录与进度条追踪',
+      '初评 → 年度复评风险降级追踪：一键登记年度复评结果并自动统计风险降级转化率，为企业续约评估提供硬核量化依据',
+    ],
+    shots: [
+      { src: '/brochure-shots/41-ent-sla-fulfillment.png', caption: '年度 8 项服务标准履约进度总览' },
+      { src: '/brochure-shots/41b-ent-sla-table.png', caption: '慢病 4次/8次分级随访与初复评风险降级台账' },
+    ],
+    jumpTab: 'enterprise_dashboard',
+    jumpLabel: '查看年度 SLA 履约看板',
+    allowedRoles: ['institution_admin', 'enterprise_admin'],
+  },
+  {
+    page: '13',
+    perspective: 'enterprise',
     isMiniProgramShowcase: true,
     perspectiveLabel: '企业健康管理视角',
     section: '企业端视角 · 微信小程序',
@@ -274,7 +315,7 @@ const BROCHURE_SLIDES: BrochureSlideMeta[] = [
     allowedRoles: ['enterprise_admin'],
   },
   {
-    page: '12',
+    page: '14',
     perspective: 'employee',
     perspectiveLabel: '个人员工与家庭视角',
     section: '员工与家庭 · 01',
@@ -294,7 +335,7 @@ const BROCHURE_SLIDES: BrochureSlideMeta[] = [
     sampleMemberName: '陈惠尔',
   },
   {
-    page: '13',
+    page: '15',
     perspective: 'employee',
     perspectiveLabel: '个人员工与家庭视角',
     section: '员工与家庭 · 02',
@@ -314,7 +355,7 @@ const BROCHURE_SLIDES: BrochureSlideMeta[] = [
     sampleMemberName: '陈惠尔',
   },
   {
-    page: '14',
+    page: '16',
     perspective: 'employee',
     perspectiveLabel: '个人员工与家庭视角',
     section: '员工与家庭 · 03',
@@ -334,28 +375,28 @@ const BROCHURE_SLIDES: BrochureSlideMeta[] = [
     sampleMemberName: '陈惠尔',
   },
   {
-    page: '15',
+    page: '17',
     perspective: 'employee',
     perspectiveLabel: '个人员工与家庭视角',
     section: '员工与家庭 · 04',
-    title: '健康问卷 × 体检联合评估与医护后台代录双通道',
-    subtitle: '融合 CDRS / IPAQ / PSQI / PHQ-9 标准量表与体检结果交叉建模，同时支持患者扫码自填与医护代录',
+    title: '健康问卷（含 GBZ188 职业暴露）× 体检联合评估与医护代录',
+    subtitle: '新增第 6 步 GBZ188 职业暴露与岗位负荷评估，融合 CDRS / IPAQ / PSQI / PHQ-9 标准量表与体检结果交叉建模',
     highlights: [
       '自动融合中国糖尿病风险评分（CDRS 0–51 分）、体力活动、睡眠与情绪量表，与最新体检指标交叉计算协同风险',
-      '一键切换「后台代录模式」，完美适配高龄老人门诊问诊、电话回访或纸质问卷转录场景',
-      '联合评估结论可一键写入饮食/运动打卡与复查日历；PHQ-9 第 9 题阳性走独立心理保护通道',
+      '全新集成「06. 职业暴露与岗位负荷（GBZ188）」：采集夜班轮班频次、视屏时长、噪声/粉尘/化学/辐射暴露及颈腰劳损，自动生成护眼护颈与职卫复查建议',
+      '支持患者扫码自填与「医护后台代录」双通道，PHQ-9 第 9 题阳性走独立心理保护通道',
     ],
     shots: [
       { src: '/brochure-shots/04-questionnaire-report.jpg', caption: '问卷 × 体检联合风险评估报告' },
-      { src: '/brochure-shots/05-questionnaire-staff.jpg', caption: '医护后台代录表单模式' },
+      { src: '/brochure-shots/43-emp-occupational-survey.png', caption: '第 6 步 · GBZ188 职业暴露与岗位负荷评估' },
     ],
     jumpTab: 'questionnaire',
-    jumpLabel: '体验健康问卷评估',
+    jumpLabel: '体验健康问卷与职业暴露评估',
     allowedRoles: ['institution_admin', 'employee'],
     sampleMemberName: '陈惠尔',
   },
   {
-    page: '16',
+    page: '18',
     perspective: 'employee',
     isMiniProgramShowcase: true,
     perspectiveLabel: '个人员工与家庭视角',
@@ -377,7 +418,7 @@ const BROCHURE_SLIDES: BrochureSlideMeta[] = [
     sampleMemberName: '周秀兰',
   },
   {
-    page: '17',
+    page: '19',
     perspective: 'employee',
     perspectiveLabel: '个人员工与家庭视角',
     section: '员工与家庭 · 06',
@@ -397,7 +438,7 @@ const BROCHURE_SLIDES: BrochureSlideMeta[] = [
     sampleMemberName: '陈建国',
   },
   {
-    page: '18',
+    page: '20',
     perspective: 'employee',
     perspectiveLabel: '个人员工与家庭视角',
     section: '员工与家庭 · 07',
@@ -418,7 +459,7 @@ const BROCHURE_SLIDES: BrochureSlideMeta[] = [
     sampleMemberName: '陈建国',
   },
   {
-    page: '19',
+    page: '21',
     perspective: 'employee',
     perspectiveLabel: '个人员工与家庭视角',
     section: '员工与家庭 · 08',
@@ -438,7 +479,28 @@ const BROCHURE_SLIDES: BrochureSlideMeta[] = [
     sampleMemberName: '陈惠尔',
   },
   {
-    page: '20',
+    page: '22',
+    perspective: 'employee',
+    perspectiveLabel: '个人员工与家庭视角',
+    section: '员工与家庭 · 09（AI 解读）',
+    title: 'DeepSeek AI 专家 1 对 1 体检报告解读（2次/年 · 医师复核签章）',
+    subtitle: '服务端安全代理 DeepSeek-Chat 大模型（无密钥内置临床规则引擎无缝兜底），严格管控每人每年 2 次解读配额与医师复核闭环',
+    highlights: [
+      '自动汇入员工最新异常体检指标、历年趋势与问卷风险画像，支持快捷提问芯片或自由描述症状，一键发起 1 对 1 专属报告深度解读',
+      '输出结构化 3 栏临床解读卡：核心结论摘要、逐项指标通俗释义（含建议科室与紧急度）、饮食/运动/作息个性化改善路径与复查路线图',
+      '支持医院医师复核签章留痕，解读记录永久回写员工个人电子健康档案，并自动扣减年度 2 次免费服务配额，完美履约甲方核心条款',
+    ],
+    shots: [
+      { src: '/brochure-shots/42-emp-ai-deepseek.png', caption: 'DeepSeek AI 1 对 1 解读工作台与 2次/年配额卡' },
+      { src: '/brochure-shots/42b-emp-ai-deepseek-card.png', caption: '3 栏结构化临床解读卡、复查路径与医师签章' },
+    ],
+    jumpTab: 'ai_interpretation',
+    jumpLabel: '体验 DeepSeek AI 1对1解读',
+    allowedRoles: ['employee', 'institution_admin'],
+    sampleMemberName: '陈惠尔',
+  },
+  {
+    page: '23',
     perspective: 'employee',
     isMiniProgramShowcase: true,
     perspectiveLabel: '个人员工与家庭视角',
@@ -448,7 +510,7 @@ const BROCHURE_SLIDES: BrochureSlideMeta[] = [
     highlights: [
       'Tab 01 首页危急拦截 + Tab 02 多代亲友监护：置顶提示父亲 SBP 184 危急警报，一键切换全家 4 人档案且严格隔离心理隐私',
       'Tab 03 移动健康问卷 + Tab 04 打卡与安全闸：微信内完成 CDRS/生活习惯评估，每日打卡同步运动安全红灯拦截',
-      '附全套三端演示账号速查：org_admin（医院）、hr_huazhi / ehs_shenjiang（企业）、emp_chen / emp_wang（员工家庭）',
+      '附全套三端演示账号速查：org_admin（医院）、hr_huazhi / ehs_shenjiang / admin_mingyuan（脱敏企业）、emp_chen / emp_wang（员工家庭）',
     ],
     shots: [
       { src: '/brochure-shots/12-mp-home-critical.jpg', caption: 'Tab 01 · 首页危急拦截', mobile: true },
@@ -481,10 +543,10 @@ const ROLE_SCENARIOS: RoleScenarioCard[] = [
   {
     key: 'hospital',
     title: '医院 / 体检机构视角（P04–P07）',
-    subtitle: '全局总控 · 负责人治理 · 3 屏小程序',
+    subtitle: '全局总控 · 脱敏治理 · 3 屏小程序',
     accounts: 'org_admin / wanjia123（林正华 · 万佳总院）',
-    scope: '跨企业团检运营对比、指派/停用企业健康负责人、回传体检阳性发现，并拥有独立 3 Tab 机构移动小程序',
-    highlights: '推荐验收：跨企业对比 → 指派新企业负责人 → 阳性回传 → 机构端小程序',
+    scope: '跨企业团检运营对比、按企业配置实名/脱敏合规模式、指派/停用负责人、回传阳性发现，并拥有独立 3 Tab 机构小程序',
+    highlights: '推荐验收：切换企业脱敏合规模式 → 指派负责人 → 阳性回传 → 机构端小程序',
     accentBorder: 'border-l-[#0F6B4B]',
     badgeBg: 'bg-[#EAF6F0]',
     badgeText: 'text-[#0F6B4B]',
@@ -493,11 +555,11 @@ const ROLE_SCENARIOS: RoleScenarioCard[] = [
   },
   {
     key: 'enterprise',
-    title: '企业健康管理端视角（P08–P11）',
-    subtitle: '本企业隔离 · 阳性穿透 · 4 屏小程序',
-    accounts: 'hr_huazhi / huazhi123 · ehs_shenjiang / shenjiang123',
-    scope: '强锁定本企业员工数据：阳性排行穿透员工、部门阳性率与热力矩阵下钻、多维导出及 4 Tab 企业移动驾驶舱',
-    highlights: '推荐验收：点击阳性穿透名单 → 热力矩阵下钻 → 催办复查 → 企业端小程序',
+    title: '企业健康管理端视角（P08–P13）',
+    subtitle: '脱敏合规 · 团体报告 · 8项SLA',
+    accounts: 'hr_huazhi / huazhi123 · ehs_shenjiang / shenjiang123 · admin_mingyuan（默认脱敏）',
+    scope: '强锁定本企业员工数据：阳性穿透与部门热力图、脱敏模式与年度团体报告（1份/年）、8 项 SLA 履约与慢病 4/8 次随访及 4 Tab 小程序',
+    highlights: '推荐验收：年度团体报告 A4 打印 → 8 项 SLA 与慢病随访 → 部门热力下钻 → 企业小程序',
     accentBorder: 'border-l-[#244F7A]',
     badgeBg: 'bg-[#EDF4FA]',
     badgeText: 'text-[#244F7A]',
@@ -506,11 +568,11 @@ const ROLE_SCENARIOS: RoleScenarioCard[] = [
   },
   {
     key: 'employee',
-    title: '个人员工与家庭视角（P12–P20）',
-    subtitle: '本人体检 · 多代家属 · H5 适老 + 4 屏小程序',
+    title: '个人员工与家庭视角（P14–P23）',
+    subtitle: 'GBZ188 问卷 · DeepSeek AI · 4 屏小程序',
     accounts: 'emp_chen / emp123（4口之家） · emp_wang / emp123（2人家庭）',
-    scope: '仅见本人与所属家庭：健康一页通、亲友 5 维隐私墙、5 层质控监控、H5 65+ 大字适老、运动安全闸与 A4 报告',
-    highlights: '推荐验收：本人一页通 → 父亲危急拦截与安全闸 → 65+ H5 → 员工 4 Tab 小程序',
+    scope: '仅见本人与所属家庭：健康一页通、亲友 5 维隐私墙、GBZ188 职业暴露问卷与 H5 适老、DeepSeek AI 1 对 1 报告解读（2次/年）与运动安全闸',
+    highlights: '推荐验收：DeepSeek AI 1 对 1 解读 → GBZ188 问卷 → 父亲危急拦截 → 员工 4 Tab 小程序',
     accentBorder: 'border-l-[#9E4A16]',
     badgeBg: 'bg-[#FEF5ED]',
     badgeText: 'text-[#9E4A16]',
@@ -610,7 +672,7 @@ export const ProductBrochureView: React.FC<ProductBrochureViewProps> = ({
     setPerspectiveFilter(next);
     if (next === 'hospital') setActiveSlidePage('04');
     else if (next === 'enterprise') setActiveSlidePage('08');
-    else if (next === 'employee') setActiveSlidePage('12');
+    else if (next === 'employee') setActiveSlidePage('14');
     else if (next === 'miniprogram') setActiveSlidePage('07');
     else setActiveSlidePage('01');
   }
@@ -647,7 +709,7 @@ export const ProductBrochureView: React.FC<ProductBrochureViewProps> = ({
       if (!validBuffer) {
         setDownloadStatus({
           type: 'err',
-          text: '未能校验到完整 PDF 文件，请切换「原版 20 页全册预览」并点击「浏览器打印 / 另存 PDF」导出。',
+          text: '未能校验到完整 PDF 文件，请切换「原版 23 页全册预览」并点击「浏览器打印 / 另存 PDF」导出。',
         });
         return;
       }
@@ -665,7 +727,7 @@ export const ProductBrochureView: React.FC<ProductBrochureViewProps> = ({
       const mb = (validBuffer.byteLength / (1024 * 1024)).toFixed(2);
       setDownloadStatus({
         type: 'ok',
-        text: `已校验 20 页旗舰版说明书 PDF 完整性并触发本地下载（${mb} MB，共 20 页）。`,
+        text: `已校验 23 页旗舰版说明书 PDF 完整性并触发本地下载（${mb} MB，共 23 页）。`,
       });
     } finally {
       setDownloading(false);
@@ -711,23 +773,23 @@ export const ProductBrochureView: React.FC<ProductBrochureViewProps> = ({
               <span>厂商级产品说明白皮书 · 2026 三端旗舰完整版</span>
             </div>
             <h1 className="font-editorial text-2xl sm:text-[26px] font-semibold text-[#14211B] tracking-tight leading-snug">
-              万佳健康管理平台 · 三视角产品说明书（20 页完整实机版）
+              万佳健康管理平台 · 三视角产品说明书（23 页完整实机版）
             </h1>
             <p className="text-sm text-[#4A5850] leading-relaxed">
-              完整整合六大核心优势与竞品对比、四层技术架构与六步闭环、医院 / 体检机构全局总控、企业阳性穿透与部门热力矩阵、员工个人与多代家庭全链路临床模块，以及<strong>三端微信小程序 11 张手机真机界面 + 2 张 H5 适老问卷界面</strong>，全部无裁切完整展示。
+              完整整合六大核心优势与竞品对比、医院 / 体检机构全局总控与企业脱敏合规治理、企业阳性穿透、年度团体健康分析报告（1份/年）、8 项合同 SLA 履约与慢病 4/8 次随访、GBZ188 职业暴露问卷、<strong>DeepSeek AI 专家 1 对 1 体检报告解读（2次/年）</strong>以及<strong>三端微信小程序 11 张真机 + H5 适老双屏</strong>，全部无裁切铺满页面。
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-xs text-[#5B6A62]">
               <span className="inline-flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-[#0F6B4B]" aria-hidden="true" />
-                20 页宽屏白皮书（16:9 无裁切）
+                23 页满版白皮书（16:9 零白边）
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Smartphone className="w-3.5 h-3.5 text-[#0F6B4B]" aria-hidden="true" />
-                三端小程序 11 屏真机 + H5 适老双屏
+                30 张无裁切实机 + 三端小程序 11 屏
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Stethoscope className="w-3.5 h-3.5 text-[#0F6B4B]" aria-hidden="true" />
-                医院端 4 页 · 企业端 4 页 · 员工家庭端 9 页
+                医院端 4 页 · 企业端 6 页 · 员工家庭端 10 页
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#0F6B4B]" aria-hidden="true" />
@@ -748,7 +810,7 @@ export const ProductBrochureView: React.FC<ProductBrochureViewProps> = ({
               ) : (
                 <Download className="w-4 h-4" aria-hidden="true" />
               )}
-              <span>{downloading ? '正在校验并下载 PDF...' : '下载 20 页旗舰说明书 PDF'}</span>
+              <span>{downloading ? '正在校验并下载 PDF...' : '下载 23 页旗舰说明书 PDF'}</span>
             </button>
 
             <div className="inline-flex border border-[#C5D0CA] rounded-md overflow-hidden bg-[#F6F9F7]">
@@ -772,7 +834,7 @@ export const ProductBrochureView: React.FC<ProductBrochureViewProps> = ({
                     : 'text-[#4A5850] hover:text-[#14211B]'
                 }`}
               >
-                原版 20 页全册预览
+                原版 23 页全册预览
               </button>
             </div>
           </div>
@@ -792,7 +854,7 @@ export const ProductBrochureView: React.FC<ProductBrochureViewProps> = ({
                     : 'bg-white text-[#33433A] border-[#DDE5E0] hover:bg-[#F6F9F7]'
                 }`}
               >
-                全部完整版（20 页）
+                全部完整版（23 页）
               </button>
               <button
                 type="button"
@@ -884,7 +946,7 @@ export const ProductBrochureView: React.FC<ProductBrochureViewProps> = ({
                 说明书目录（当前 {filteredSlides.length} 页）
               </span>
               <span className="text-[11px] text-[#5B6A62] num-tabular">
-                第 {currentSlide.page} / 20 页
+                第 {currentSlide.page} / 23 页
               </span>
             </div>
             <div className="divide-y divide-[#EDF2EF] max-h-[660px] overflow-y-auto">
@@ -1071,13 +1133,13 @@ export const ProductBrochureView: React.FC<ProductBrochureViewProps> = ({
         </section>
       )}
 
-      {/* Mode 2: Full 20-Page Printable Layout Preview */}
+      {/* Mode 2: Full 23-Page Printable Layout Preview */}
       {viewMode === 'full_brochure' && (
         <section className="bg-white border border-[#DDE5E0] rounded-lg overflow-hidden">
           <div className="px-5 py-3.5 border-b border-[#DDE5E0] bg-[#F6F9F7] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs text-[#14211B] font-semibold">
               <Eye className="w-4 h-4 text-[#0F6B4B]" aria-hidden="true" />
-              <span>原版 20 页 16:9 三视角旗舰产品说明书全册预览（与下载 PDF 排版 1:1 一致，无裁切）</span>
+              <span>原版 23 页 16:9 三视角旗舰产品说明书全册预览（与下载 PDF 排版 1:1 满版一致，零白边无裁切）</span>
             </div>
             <div className="flex items-center gap-4">
               <button
@@ -1108,17 +1170,17 @@ export const ProductBrochureView: React.FC<ProductBrochureViewProps> = ({
               className="mx-auto origin-top"
               style={{
                 width: `${Math.round(1312 * embedScale)}px`,
-                height: `${Math.round(14940 * embedScale)}px`,
+                height: `${Math.round(17160 * embedScale)}px`,
               }}
             >
               <iframe
                 ref={iframeRef}
                 src="/brochure/product-brochure.html"
-                title="万佳健康管理平台20页旗舰产品说明书全册预览"
+                title="万佳健康管理平台23页旗舰产品说明书全册预览"
                 className="border-0 bg-transparent block origin-top-left"
                 style={{
                   width: '1312px',
-                  height: '14940px',
+                  height: '17160px',
                   transform: `scale(${embedScale})`,
                 }}
               />
@@ -1136,7 +1198,7 @@ export const ProductBrochureView: React.FC<ProductBrochureViewProps> = ({
               <span>说明书配套三视角实机演示账号 · 一键切入体验</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#5B6A62] mt-0.5">
-              本说明书全部 20 页截图均取自运行中的系统，使用以下三类账号即可在同一套 Web 与微信小程序中体验对应视角。
+              本说明书全部 23 页截图均取自运行中的系统，使用以下三类账号即可在同一套 Web 与微信小程序中体验对应视角。
             </p>
           </div>
         </div>

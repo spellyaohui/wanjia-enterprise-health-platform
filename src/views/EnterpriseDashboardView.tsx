@@ -23,15 +23,19 @@ import type {
   UserAccountPublic,
 } from '../types/enterprise';
 import {
+  applyEnterprisePrivacyMask,
   computeEnterpriseAnalytics,
-  escapeCsvCell,
+  computeEnterpriseSlaSummary,
   filterEnterpriseEmployees,
   getEmployeesByPositiveFinding,
   getSeverityLabel,
 } from '../core/enterpriseEngine';
+import { enterpriseApi } from '../services/api';
 import { EditorialSectionHeader } from '../components/ui/ClinicalPrimitives';
+import { EnterpriseGroupReportPanel } from '../components/enterprise/EnterpriseGroupReportPanel';
+import { EnterpriseSlaPanel } from '../components/enterprise/EnterpriseSlaPanel';
 
-type SubTab = 'findings' | 'departments' | 'demographics' | 'roster';
+type SubTab = 'findings' | 'departments' | 'demographics' | 'roster' | 'sla' | 'group_report';
 
 interface EnterpriseDashboardViewProps {
   portal: EnterprisePortalPayload;
@@ -54,6 +58,11 @@ interface EnterpriseDashboardViewProps {
     channel: EnterpriseCampaign['channel'];
     note?: string;
   }) => Promise<void>;
+  onRecordSlaFollowUp?: (employeeId: string, note?: string) => Promise<void>;
+  onRecordSlaReeval?: (
+    employeeId: string,
+    reevalRiskLevel: 'critical' | 'high' | 'moderate' | 'low'
+  ) => Promise<void>;
 }
 
 const SEVERITY_TEXT_STYLES: Record<FindingSeverity, string> = {
@@ -86,6 +95,8 @@ export const EnterpriseDashboardView: React.FC<EnterpriseDashboardViewProps> = (
   onSelectEnterprise,
   onUpdateFindingFollowUp,
   onCreateCampaign,
+  onRecordSlaFollowUp,
+  onRecordSlaReeval,
 }) => {
   const [subTab, setSubTab] = useState<SubTab>('findings');
   const [filters, setFilters] = useState<EnterpriseAnalyticsFilters>({
@@ -104,12 +115,36 @@ export const EnterpriseDashboardView: React.FC<EnterpriseDashboardViewProps> = (
   const [batchSubmitting, setBatchSubmitting] = useState(false);
   const [batchError, setBatchError] = useState('');
 
-  const { enterprise, employees, campaigns } = portal;
+  const [exportingCsv, setExportingCsv] = useState(false);
+  const [exportError, setExportError] = useState('');
 
-  const analytics = useMemo(
-    () => computeEnterpriseAnalytics(enterprise, employees, filters),
-    [enterprise, employees, filters]
+  const { enterprise, employees, campaigns } = portal;
+  const desensitizedActive = Boolean(portal.desensitizedActive);
+  const slaSummary = useMemo(
+    () => portal.slaSummary || computeEnterpriseSlaSummary(enterprise, employees),
+    [portal.slaSummary, enterprise, employees]
   );
+
+  const hasActiveFilter =
+    (filters.departmentId && filters.departmentId !== 'all') ||
+    (filters.sex && filters.sex !== 'all') ||
+    (filters.ageGroup && filters.ageGroup !== 'all') ||
+    (filters.severity && filters.severity !== 'all') ||
+    Boolean(filters.search?.trim());
+
+  const analytics = useMemo(() => {
+    if (!hasActiveFilter || employees.length === 0) {
+      return portal.analytics;
+    }
+    const raw = computeEnterpriseAnalytics(enterprise, employees, filters);
+    if (currentAccount.role === 'enterprise_admin') {
+      return applyEnterprisePrivacyMask(raw, {
+        stripEmployeeIds: desensitizedActive,
+        minDepartmentSampleSize: 5,
+      });
+    }
+    return raw;
+  }, [hasActiveFilter, employees, portal.analytics, enterprise, filters, currentAccount.role, desensitizedActive]);
 
   const filteredEmployees = useMemo(
     () => filterEnterpriseEmployees(employees, filters),
@@ -142,21 +177,16 @@ export const EnterpriseDashboardView: React.FC<EnterpriseDashboardViewProps> = (
   );
 
   const canViewDetails =
-    currentAccount.role === 'institution_admin' ||
-    currentAccount.permissions?.viewEmployeeFindingDetails !== false;
+    !desensitizedActive &&
+    (currentAccount.role === 'institution_admin' ||
+      currentAccount.permissions?.viewEmployeeFindingDetails !== false);
   const canDispatch =
-    currentAccount.role === 'institution_admin' ||
-    currentAccount.permissions?.dispatchFollowUp !== false;
+    !desensitizedActive &&
+    (currentAccount.role === 'institution_admin' ||
+      currentAccount.permissions?.dispatchFollowUp !== false);
   const canExport =
     currentAccount.role === 'institution_admin' ||
     currentAccount.permissions?.exportSummaryReport !== false;
-
-  const hasActiveFilter =
-    (filters.departmentId && filters.departmentId !== 'all') ||
-    (filters.sex && filters.sex !== 'all') ||
-    (filters.ageGroup && filters.ageGroup !== 'all') ||
-    (filters.severity && filters.severity !== 'all') ||
-    Boolean(filters.search?.trim());
 
   function resetFilters() {
     setFilters({
@@ -168,46 +198,21 @@ export const EnterpriseDashboardView: React.FC<EnterpriseDashboardViewProps> = (
     });
   }
 
-  function handleExportCsv() {
-    if (!canExport) return;
-    const headers = [
-      '企业名称',
-      '部门',
-      '员工姓名',
-      '工号',
-      '性别',
-      '年龄',
-      '体检状态',
-      '风险等级',
-      '阳性发现数',
-      '阳性项目摘要',
-      '关联家属数',
-    ];
-    const rows = filteredEmployees.map((emp) => [
-      enterprise.name,
-      emp.departmentName,
-      emp.name,
-      emp.employeeNo,
-      emp.sex === 'M' ? '男' : '女',
-      emp.age,
-      emp.examStatus === 'completed' ? '已完成' : emp.examStatus === 'scheduled' ? '已预约' : '未预约',
-      emp.riskLevel,
-      emp.findings.length,
-      emp.findings.map((f) => `${f.name}(${f.metricText || f.detail})`).join('；') || '无阳性发现',
-      emp.familyMemberCount,
-    ]);
-    const csv = [headers, ...rows]
-      .map((line) => line.map((cell) => escapeCsvCell(cell)).join(','))
-      .join('\n');
-    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${enterprise.shortName}_员工健康阳性统计_2026.csv`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+  async function handleExportCsv() {
+    if (!canExport || exportingCsv) return;
+    setExportError('');
+    try {
+      setExportingCsv(true);
+      await enterpriseApi.exportCsv({
+        enterpriseId: enterprise.id,
+        ...filters,
+        filename: `${enterprise.shortName}_员工健康阳性统计_2026.csv`,
+      });
+    } catch (err) {
+      setExportError(err instanceof Error ? err.message : '导出统计报表失败。');
+    } finally {
+      setExportingCsv(false);
+    }
   }
 
   async function handleQuickFollowUp(
@@ -325,15 +330,21 @@ export const EnterpriseDashboardView: React.FC<EnterpriseDashboardViewProps> = (
             {canExport && (
               <button
                 type="button"
+                disabled={exportingCsv}
                 onClick={handleExportCsv}
-                className="h-9 px-3.5 text-xs font-medium border border-[#C5D0CA] bg-white hover:bg-[#F6F9F7] text-[#14211B] rounded-md inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="h-9 px-3.5 text-xs font-medium border border-[#C5D0CA] bg-white hover:bg-[#F6F9F7] text-[#14211B] rounded-md inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
               >
                 <Download className="w-3.5 h-3.5 text-[#0F6B4B]" />
-                导出统计 CSV
+                {exportingCsv ? '正在导出...' : '导出统计 CSV'}
               </button>
             )}
           </div>
         </div>
+        {exportError && (
+          <div className="text-xs text-[#A11D2B] bg-[#FBE3E6]/60 border border-[#F1B8BF] rounded px-3 py-2">
+            {exportError}
+          </div>
+        )}
 
         {/* Multi-Dimensional Filter Bar */}
         <div className="pt-4 border-t border-[#E4EAE7] flex flex-wrap items-center gap-3">
@@ -499,17 +510,37 @@ export const EnterpriseDashboardView: React.FC<EnterpriseDashboardViewProps> = (
         </div>
       </div>
 
+      {/* Server-enforced Desensitization Compliance Banner */}
+      {desensitizedActive && (
+        <div className="bg-[#EDF4FA] border border-[#C4D8EC] rounded-lg px-4 py-3 flex items-start gap-2.5 text-xs text-[#244F7A]">
+          <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
+          <div className="space-y-0.5">
+            <div className="font-semibold">
+              已启用企业数据脱敏合规模式（遵循《个人信息保护法》《数据安全法》）
+            </div>
+            <p className="text-[#335B84] leading-relaxed">
+              当前仅向企业管理端开放全员健康看板、部门风险分布、年度团体分析报告及 8 项合同履约统计；员工姓名、手机号与具体个人疾病明细已在服务端脱敏屏蔽，不涉及个人隐私明细。
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Sub-navigation Tabs */}
       <div
         role="tablist"
         aria-label="企业健康管理统计维度"
-        className="flex flex-wrap items-center gap-1 p-1 bg-[#E4EAE7]/70 rounded-lg w-fit"
+        className="no-print flex flex-wrap items-center gap-1 p-1 bg-[#E4EAE7]/70 rounded-lg w-fit"
       >
         {(
           [
-            { id: 'findings', label: '阳性发现统计与员工穿透' },
+            {
+              id: 'findings',
+              label: desensitizedActive ? '阳性发现排行（脱敏聚合）' : '阳性发现统计与员工穿透',
+            },
             { id: 'departments', label: '部门阳性率与热力矩阵' },
             { id: 'demographics', label: '年龄 / 性别 / 年度趋势' },
+            { id: 'group_report', label: '年度团体报告（1份/年）' },
+            { id: 'sla', label: `年度履约与随访 (${slaSummary.overallSlaRate}%)` },
             { id: 'roster', label: `员工花名册与随访 (${filteredEmployees.length})` },
           ] as { id: SubTab; label: string }[]
         ).map((tab) => {
@@ -920,7 +951,11 @@ export const EnterpriseDashboardView: React.FC<EnterpriseDashboardViewProps> = (
             <EditorialSectionHeader
               index="交叉分布热力图"
               title="部门 × 高发阳性项目检出率矩阵"
-              subtitle="颜色深浅对应部门内该阳性检出比例，点击任意非零单元格直接穿透该部门对应阳性员工名单"
+              subtitle={
+                currentAccount.role === 'enterprise_admin'
+                  ? '颜色深浅对应部门内该阳性检出比例；为符合《个人信息保护法》防反推要求，已检人数少于 5 人的部门自动隐藏单项明细数值'
+                  : '颜色深浅对应部门内该阳性检出比例，点击任意非零单元格直接穿透该部门对应阳性员工名单'
+              }
             />
 
             <div className="overflow-x-auto">
@@ -944,30 +979,50 @@ export const EnterpriseDashboardView: React.FC<EnterpriseDashboardViewProps> = (
                           (n={dept.examinedCount})
                         </span>
                       </td>
-                      {topMatrixFindings.map((f) => {
-                        const cell = dept.findingRates[f.code];
-                        const count = cell?.count || 0;
-                        const rate = cell?.rate || 0;
-                        return (
-                          <td key={f.code} className="p-1.5 text-center">
-                            {count > 0 ? (
-                              <button
-                                type="button"
-                                onClick={() => drillFromHeatmap(dept.departmentId, f.code)}
-                                className={`w-full py-2 px-2 rounded transition-opacity hover:opacity-85 cursor-pointer num-tabular ${heatCellTone(rate)}`}
-                                title={`查看 ${dept.departmentName} 检出 ${f.name} 的 ${count} 位员工`}
-                              >
-                                <div className="text-xs font-semibold">{rate}%</div>
-                                <div className="text-[11px] opacity-85">{count} 人</div>
-                              </button>
-                            ) : (
-                              <div className="py-2 px-2 rounded bg-[#F6F9F7] text-[#5B6A62]/60 num-tabular">
-                                0%
-                              </div>
-                            )}
-                          </td>
-                        );
-                      })}
+                      {dept.smallSampleSuppressed ? (
+                        <td
+                          colSpan={Math.max(1, topMatrixFindings.length)}
+                          className="p-2 text-center"
+                        >
+                          <div className="py-2 px-3 rounded bg-[#F6F9F7] border border-dashed border-[#C5D0CA] text-[#5B6A62] text-[11px]">
+                            样本量不足 5 人（k-匿名隐私保护：为防止反推个人健康信息，已隐藏部门单项阳性检出率）
+                          </div>
+                        </td>
+                      ) : (
+                        topMatrixFindings.map((f) => {
+                          const cell = dept.findingRates[f.code];
+                          const count = cell?.count || 0;
+                          const rate = cell?.rate || 0;
+                          return (
+                            <td key={f.code} className="p-1.5 text-center">
+                              {count > 0 ? (
+                                canViewDetails ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => drillFromHeatmap(dept.departmentId, f.code)}
+                                    className={`w-full py-2 px-2 rounded transition-opacity hover:opacity-85 cursor-pointer num-tabular ${heatCellTone(rate)}`}
+                                    title={`查看 ${dept.departmentName} 检出 ${f.name} 的 ${count} 位员工`}
+                                  >
+                                    <div className="text-xs font-semibold">{rate}%</div>
+                                    <div className="text-[11px] opacity-85">{count} 人</div>
+                                  </button>
+                                ) : (
+                                  <div
+                                    className={`w-full py-2 px-2 rounded num-tabular ${heatCellTone(rate)}`}
+                                  >
+                                    <div className="text-xs font-semibold">{rate}%</div>
+                                    <div className="text-[11px] opacity-85">{count} 人</div>
+                                  </div>
+                                )
+                              ) : (
+                                <div className="py-2 px-2 rounded bg-[#F6F9F7] text-[#5B6A62]/60 num-tabular">
+                                  0%
+                                </div>
+                              )}
+                            </td>
+                          );
+                        })
+                      )}
                     </tr>
                   ))}
                 </tbody>
@@ -1223,6 +1278,29 @@ export const EnterpriseDashboardView: React.FC<EnterpriseDashboardViewProps> = (
             )}
           </section>
         </div>
+      )}
+
+      {/* ================= TAB 5: ANNUAL GROUP HEALTH REPORT (1 / YEAR) ================= */}
+      {subTab === 'group_report' && (
+        <EnterpriseGroupReportPanel
+          enterprise={enterprise}
+          analytics={analytics}
+          slaSummary={slaSummary}
+          canExport={canExport}
+        />
+      )}
+
+      {/* ================= TAB 6: ANNUAL SLA FULFILLMENT & STRATIFIED FOLLOW-UP ================= */}
+      {subTab === 'sla' && (
+        <EnterpriseSlaPanel
+          enterprise={enterprise}
+          employees={employees}
+          slaSummary={slaSummary}
+          desensitizedActive={desensitizedActive}
+          currentAccount={currentAccount}
+          onRecordFollowUp={onRecordSlaFollowUp}
+          onRecordReeval={onRecordSlaReeval}
+        />
       )}
     </div>
   );

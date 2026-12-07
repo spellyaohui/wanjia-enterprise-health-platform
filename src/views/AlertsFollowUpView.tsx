@@ -14,6 +14,7 @@ import type {
   HealthMember,
   RecheckItem,
 } from '../types/health';
+import type { AccountRole } from '../types/enterprise';
 import {
   ClinicalStatusTag,
   EditorialSectionHeader,
@@ -25,6 +26,7 @@ interface AlertsFollowUpViewProps {
   rechecks: RecheckItem[];
   members: HealthMember[];
   activeMember: HealthMember;
+  currentRole?: AccountRole;
   onAlertAction: (alertId: string, action: 'notify_family' | 'doctor_followup' | 'resolve') => Promise<void>;
   onToggleRule: (ruleId: string, enabled: boolean) => Promise<void>;
   onCreateRule: (payload: {
@@ -64,12 +66,14 @@ export function AlertsFollowUpView({
   rechecks,
   members,
   activeMember,
+  currentRole = 'employee',
   onAlertAction,
   onToggleRule,
   onCreateRule,
   onToggleRecheck,
   onCreateRecheck,
 }: AlertsFollowUpViewProps) {
+  const isInstitutionDoctor = currentRole === 'institution_admin';
   const [alertFilter, setAlertFilter] = useState<'active' | 'all'>('active');
   const [showNewRule, setShowNewRule] = useState(false);
   const [ruleName, setRuleName] = useState('');
@@ -221,22 +225,26 @@ export function AlertsFollowUpView({
                           <BellRing className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>通知亲友</span>
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => onAlertAction(alert.id, 'doctor_followup')}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white text-[#14211B] border border-[#C5D0CA] rounded-md hover:bg-[#F6F9F7] transition-colors whitespace-nowrap cursor-pointer"
-                        >
-                          <Stethoscope className="w-3.5 h-3.5 text-[#0F6B4B]" aria-hidden="true" />
-                          <span>医生跟进</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onAlertAction(alert.id, 'resolve')}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white text-[#4A5850] border border-[#C5D0CA] rounded-md hover:bg-[#F6F9F7] transition-colors whitespace-nowrap cursor-pointer"
-                        >
-                          <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>完成闭环</span>
-                        </button>
+                        {isInstitutionDoctor && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => onAlertAction(alert.id, 'doctor_followup')}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white text-[#14211B] border border-[#C5D0CA] rounded-md hover:bg-[#F6F9F7] transition-colors whitespace-nowrap cursor-pointer"
+                            >
+                              <Stethoscope className="w-3.5 h-3.5 text-[#0F6B4B]" aria-hidden="true" />
+                              <span>医生跟进</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onAlertAction(alert.id, 'resolve')}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white text-[#4A5850] border border-[#C5D0CA] rounded-md hover:bg-[#F6F9F7] transition-colors whitespace-nowrap cursor-pointer"
+                            >
+                              <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>完成闭环</span>
+                            </button>
+                          </>
+                        )}
                       </div>
                     )}
                   </div>
@@ -280,17 +288,19 @@ export function AlertsFollowUpView({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowNewRule((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-[#0F6B4B] text-white rounded-md hover:bg-[#0C5139] cursor-pointer"
-          >
-            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{showNewRule ? '收起规则表单' : '新增预警规则'}</span>
-          </button>
+          {isInstitutionDoctor && (
+            <button
+              type="button"
+              onClick={() => setShowNewRule((v) => !v)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-[#0F6B4B] text-white rounded-md hover:bg-[#0C5139] cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{showNewRule ? '收起规则表单' : '新增预警规则'}</span>
+            </button>
+          )}
         </div>
 
-        {showNewRule && (
+        {isInstitutionDoctor && showNewRule && (
           <form onSubmit={handleRuleSubmit} className="p-5 bg-[#F6F9F7] border-b border-[#DDE5E0] space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
               <div className="md:col-span-2">
@@ -448,20 +458,32 @@ export function AlertsFollowUpView({
                     {rule.notifyChannels.join(' · ')}
                   </td>
                   <td className="py-3.5 px-5 text-right">
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={rule.enabled}
-                      aria-label={`切换规则 ${rule.name}`}
-                      onClick={() => onToggleRule(rule.id, !rule.enabled)}
-                      className={`px-3 py-1 text-xs font-medium rounded border cursor-pointer ${
-                        rule.enabled
-                          ? 'bg-[#E8F5EE] border-[#2E9D6F] text-[#1E7A54]'
-                          : 'bg-white border-[#C5D0CA] text-[#5B6A62]'
-                      }`}
-                    >
-                      {rule.enabled ? '运行中' : '已停用'}
-                    </button>
+                    {isInstitutionDoctor ? (
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={rule.enabled}
+                        aria-label={`切换规则 ${rule.name}`}
+                        onClick={() => onToggleRule(rule.id, !rule.enabled)}
+                        className={`px-3 py-1 text-xs font-medium rounded border cursor-pointer ${
+                          rule.enabled
+                            ? 'bg-[#E8F5EE] border-[#2E9D6F] text-[#1E7A54]'
+                            : 'bg-white border-[#C5D0CA] text-[#5B6A62]'
+                        }`}
+                      >
+                        {rule.enabled ? '运行中' : '已停用'}
+                      </button>
+                    ) : (
+                      <span
+                        className={`inline-block px-3 py-1 text-xs font-medium rounded border ${
+                          rule.enabled
+                            ? 'bg-[#E8F5EE] border-[#2E9D6F] text-[#1E7A54]'
+                            : 'bg-white border-[#C5D0CA] text-[#5B6A62]'
+                        }`}
+                      >
+                        {rule.enabled ? '医院运行中' : '已停用'}
+                      </span>
+                    )}
                   </td>
                 </tr>
               ))}

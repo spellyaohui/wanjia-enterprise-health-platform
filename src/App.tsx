@@ -13,6 +13,7 @@ import {
   Plus,
   ShieldCheck,
   Smartphone,
+  Sparkles,
   Users,
   X,
 } from 'lucide-react';
@@ -55,6 +56,7 @@ import { ReportStudioView } from './views/ReportStudioView';
 import { QuestionnaireView } from './views/QuestionnaireView';
 import { MiniProgramStudioView } from './views/MiniProgramStudioView';
 import { ProductBrochureView } from './views/ProductBrochureView';
+import { AiInterpretationView } from './views/AiInterpretationView';
 import { H5MobileSurveyFlow } from './components/questionnaire/H5MobileSurveyFlow';
 import { RoleMiniProgramApp } from './components/miniprogram/RoleMiniProgramApp';
 import type { MiniDataSourceMode } from './components/miniprogram/WeChatMiniProgramApp';
@@ -70,6 +72,7 @@ type NavTab =
   | 'alerts'
   | 'prescriptions'
   | 'report'
+  | 'ai_interpretation'
   | 'miniprogram'
   | 'brochure';
 
@@ -146,6 +149,13 @@ const ALL_NAV_ITEMS: NavItemDef[] = [
     roles: ['employee', 'institution_admin'],
   },
   {
+    id: 'ai_interpretation',
+    label: 'AI 专家解读',
+    icon: Sparkles,
+    group: 'clinical',
+    roles: ['employee', 'institution_admin'],
+  },
+  {
     id: 'miniprogram',
     label: '微信小程序端',
     icon: Smartphone,
@@ -169,6 +179,7 @@ const CLINICAL_MEMBER_TABS: NavTab[] = [
   'alerts',
   'prescriptions',
   'report',
+  'ai_interpretation',
 ];
 
 function getDefaultTabForRole(role: AccountRole): NavTab {
@@ -429,7 +440,15 @@ export default function App() {
     viewPsychSensitive: boolean;
     medicalNote?: string;
   }) {
-    const res = await healthApi.createMember(payload);
+    const res = await healthApi.createMember({
+      ...payload,
+      ...(currentAccount?.role === 'institution_admin' && activeMember
+        ? {
+            targetHouseholdId: activeMember.householdId,
+            primaryMemberId: activeMember.id,
+          }
+        : {}),
+    });
     setDb(res.state);
     flashNotice(`已为 ${payload.name}（${payload.relationLabel}）建立家庭健康档案并完成亲友授权关联。`);
   }
@@ -641,11 +660,40 @@ export default function App() {
       checkupPackage?: string;
       examQuota?: number;
       addDepartmentName?: string;
+      desensitizedMode?: boolean;
+      groupReportIssuedAt?: string;
     }
   ) {
     const res = await institutionApi.updateEnterprise(enterpriseId, payload);
     await refreshCurrentWorkspace();
-    flashNotice(`已更新合作企业「${res.enterprise.shortName}」配置。`);
+    if (typeof payload.desensitizedMode === 'boolean') {
+      flashNotice(
+        `已将「${res.enterprise.shortName}」切换为${
+          payload.desensitizedMode ? '脱敏合规模式（企业端自动隐藏个人隐私明细）' : '实名协同模式'
+        }。`
+      );
+    } else {
+      flashNotice(`已更新合作企业「${res.enterprise.shortName}」配置。`);
+    }
+  }
+
+  async function handleRecordSlaFollowUp(employeeId: string, note?: string) {
+    const res = await institutionApi.recordSlaFollowUp(employeeId, note);
+    await refreshCurrentWorkspace();
+    flashNotice(
+      `已登记 ${res.employee.name} 本年度慢病随访（累计 ${res.employee.slaTrack?.chronicFollowUpDone ?? 0}/${
+        res.employee.slaTrack?.chronicFollowUpTarget ?? 4
+      } 次）。`
+    );
+  }
+
+  async function handleRecordSlaReeval(
+    employeeId: string,
+    reevalRiskLevel: 'critical' | 'high' | 'moderate' | 'low'
+  ) {
+    const res = await institutionApi.recordSlaReeval(employeeId, reevalRiskLevel);
+    await refreshCurrentWorkspace();
+    flashNotice(`已完成 ${res.employee.name} 的年度复评并更新风险分层统计。`);
   }
 
   async function handleAssignEnterpriseAdmin(payload: {
@@ -1115,6 +1163,12 @@ export default function App() {
               onSelectEnterprise={handleSelectEnterprise}
               onUpdateFindingFollowUp={handleUpdateFindingFollowUp}
               onCreateCampaign={handleCreateCampaign}
+              onRecordSlaFollowUp={
+                currentAccount.role === 'institution_admin' ? handleRecordSlaFollowUp : undefined
+              }
+              onRecordSlaReeval={
+                currentAccount.role === 'institution_admin' ? handleRecordSlaReeval : undefined
+              }
             />
           )}
 
@@ -1167,6 +1221,7 @@ export default function App() {
               rechecks={db.rechecks}
               members={db.members}
               activeMember={activeMember}
+              currentRole={currentAccount.role}
               onAlertAction={handleAlertAction}
               onToggleRule={handleToggleRule}
               onCreateRule={handleCreateRule}
@@ -1187,7 +1242,18 @@ export default function App() {
               member={activeMember}
               org={db.org}
               memberAlerts={activeMemberAlerts}
+              currentRole={currentAccount.role}
               onSignReport={handleSignReport}
+            />
+          )}
+
+          {activeTab === 'ai_interpretation' && activeMember && (
+            <AiInterpretationView
+              member={activeMember}
+              currentAccount={currentAccount}
+              onInterpretationCreated={() => {
+                void refreshCurrentWorkspace();
+              }}
             />
           )}
 

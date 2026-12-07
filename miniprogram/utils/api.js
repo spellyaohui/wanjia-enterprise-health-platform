@@ -1,15 +1,26 @@
 // 万佳健康平台 · 微信小程序统一后端 API 封装（与 Web 端共享同一套账号、RBAC 权限与数据）
 const mockData = require('./mockData');
+const config = require('../config');
 
 let authToken = '';
 let currentAccount = null;
 
 function getConfig() {
-  const app = getApp();
+  const app = typeof getApp === 'function' ? getApp() : null;
   return {
-    apiBaseUrl: (app && app.globalData && app.globalData.apiBaseUrl) || 'http://localhost:3000',
+    apiBaseUrl:
+      (app && app.globalData && app.globalData.apiBaseUrl) || config.getApiBaseUrl(),
     dataMode: (app && app.globalData && app.globalData.dataMode) || 'live',
   };
+}
+
+function setApiBaseUrl(url) {
+  const next = config.setApiBaseUrl(url);
+  const app = typeof getApp === 'function' ? getApp() : null;
+  if (app && app.globalData) {
+    app.globalData.apiBaseUrl = next;
+  }
+  return next;
 }
 
 function setSession(token, account) {
@@ -116,6 +127,8 @@ module.exports = {
   logout,
   setSession,
   getCurrentAccount,
+  getApiBaseUrl: config.getApiBaseUrl,
+  setApiBaseUrl,
   getHealthState,
   getEnterprisePortal,
   updateFindingFollowUp,

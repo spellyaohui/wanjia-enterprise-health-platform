@@ -101,3 +101,23 @@ test('combined assessment detects exam x questionnaire synergy findings and keep
   assert.equal(spouseEval.lifestyleScores.activityMeetsGuideline, true);
   assert.equal(spouseEval.mentalHealth.psychFlag, 'none');
 });
+
+test('combined assessment evaluates occupational exposure dimension and emits protection intervention', () => {
+  const db = createSeedDatabase();
+  const primary = db.members.find((m) => m.id === 'mem-chen-huier');
+  assert.ok(primary);
+
+  const highOccAnswers = {
+    ...createDefaultAnswers(),
+    occupationalExposure: {
+      exposures: ['night_shift', 'noise', 'sedentary_screen'] as const,
+      workHoursPerDay: 'over_10' as const,
+      protectiveGearUse: 'rarely' as const,
+    },
+  };
+  const evalResult = evaluateCombinedAssessment(primary, highOccAnswers as unknown as ReturnType<typeof createDefaultAnswers>);
+  assert.ok(evalResult.occupationalHealth);
+  assert.equal(evalResult.occupationalHealth.level, '高风险职业暴露');
+  assert.ok(evalResult.occupationalHealth.exposureLabels.includes('夜班/倒班作息紊乱'));
+  assert.ok(evalResult.interventions.some((i) => i.id === 'int-occupational-protect' && i.priority === 'high'));
+});

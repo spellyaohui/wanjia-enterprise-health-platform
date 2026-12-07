@@ -638,6 +638,84 @@ export function evaluateCombinedAssessment(
     });
   }
 
+  // 7e. Occupational Exposure Evaluation (职业暴露与岗位负荷评估)
+  const occ = answers.occupationalExposure;
+  const OCC_LABEL_MAP: Record<string, string> = {
+    sedentary_screen: '长期久坐与高频视屏',
+    night_shift: '夜班/倒班作息紊乱',
+    noise: '生产噪声/机械振动',
+    dust_chemical: '粉尘/化学试剂接触',
+    heavy_manual: '重体力/颈腰椎负荷',
+    high_stress: '高压脑力与频繁出差',
+  };
+  const activeExposures = (occ?.exposures ?? []).filter((e) => e !== 'none');
+  const exposureLabels = activeExposures.map((e) => OCC_LABEL_MAP[e] || e);
+  const workHoursLabel =
+    occ?.workHoursPerDay === 'over_10'
+      ? '日均 >10 小时（长期高负荷）'
+      : occ?.workHoursPerDay === '8_to_10'
+        ? '日均 8–10 小时（轻度超时）'
+        : '日均 ≤8 小时（节律规律）';
+
+  const hasHazardExposure =
+    activeExposures.includes('dust_chemical') ||
+    activeExposures.includes('noise') ||
+    activeExposures.includes('night_shift');
+  const occScore =
+    activeExposures.length * 2 +
+    (hasHazardExposure ? 2 : 0) +
+    (occ?.workHoursPerDay === 'over_10' ? 2 : occ?.workHoursPerDay === '8_to_10' ? 1 : 0) +
+    (occ?.protectiveGearUse === 'rarely' ? 2 : occ?.protectiveGearUse === 'sometimes' ? 1 : 0);
+
+  const occLevel: '低负荷' | '中度职业暴露' | '高风险职业暴露' =
+    occScore >= 6 ? '高风险职业暴露' : occScore >= 3 ? '中度职业暴露' : '低负荷';
+
+  const protectionNote =
+    occ?.protectiveGearUse === 'rarely'
+      ? '当前防护与工间放松明显不足，需立即建立岗位防护习惯。'
+      : occ?.protectiveGearUse === 'sometimes'
+        ? '防护执行尚不规律，建议结合小程序定时提醒固化防护动作。'
+        : '岗位基础防护意识良好，请持续保持。';
+
+  const synergyAdvice =
+    occLevel === '高风险职业暴露'
+      ? '多项职业暴露与代谢/心血管或呼吸骨骼负担高度叠加，建议列入企业重点岗位护航并定期执行专项职业健康复查。'
+      : occLevel === '中度职业暴露'
+        ? '存在久坐、超时或轻度环境负荷，建议工间每 50 分钟起身拉伸 3 分钟并优化下班后恢复节律。'
+        : '当前职业暴露负荷较低，维持规律作息与常规年度体检即可。';
+
+  const occupationalHealth = {
+    level: occLevel,
+    exposureLabels: exposureLabels.length > 0 ? exposureLabels : ['无明显特殊职业暴露'],
+    workHoursLabel,
+    protectionNote,
+    synergyAdvice,
+  };
+
+  if (occLevel !== '低负荷') {
+    questionnaireFactors.push(`职业暴露：${occLevel}（${exposureLabels.join('、') || workHoursLabel}）`);
+    interventions.push({
+      id: 'int-occupational-protect',
+      category: 'exercise_behavior',
+      priority: occLevel === '高风险职业暴露' ? 'high' : 'routine',
+      title: `职业暴露防护与岗位负荷减压（${occLevel}）`,
+      rationale: `问卷检出「${exposureLabels.join('、') || workHoursLabel}」，${protectionNote}`,
+      actionSteps: [
+        activeExposures.includes('dust_chemical') || activeExposures.includes('noise')
+          ? '作业期间全程规范佩戴防尘口罩/防噪耳塞，并按年度完成专项职业健康体检（肺功能/纯音测听）'
+          : '优化显示器高度与腰靠支撑，严格执行“连续伏案 50 分钟起身拉伸 3 分钟”防颈腰椎劳损',
+        activeExposures.includes('night_shift')
+          ? '倒班后采用遮光眼罩保证连续补觉，夜班期间避免高糖油炸夜宵以保护血压与血糖'
+          : '下班后保留 30 分钟无工作消息的过渡减压时段，降低交感神经持续亢奋',
+      ],
+      targetDept:
+        activeExposures.includes('dust_chemical') || activeExposures.includes('noise')
+          ? '职业病与呼吸/耳鼻喉专科'
+          : '康复医学科 / 健康管理科',
+      targetTimeframe: occLevel === '高风险职业暴露' ? '3月' : '6月',
+    });
+  }
+
   if (interventions.length === 0) {
     interventions.push({
       id: 'int-keep-healthy',
@@ -676,6 +754,7 @@ export function evaluateCombinedAssessment(
     },
     mentalHealth,
     exerciseGate,
+    occupationalHealth,
     updatedLifestyle,
     interventions,
   };

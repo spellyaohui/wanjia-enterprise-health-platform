@@ -11,6 +11,7 @@ import type {
 } from '../types/health';
 import type {
   DemoAccountOption,
+  EmployeeSlaTrack,
   Enterprise,
   EnterpriseAdminPermissions,
   EnterpriseAnalyticsFilters,
@@ -19,6 +20,7 @@ import type {
   EnterprisePortalPayload,
   FindingSeverity,
   InstitutionPortalPayload,
+  InterpretationRecord,
   PositiveFindingRecord,
   UserAccountPublic,
 } from '../types/enterprise';
@@ -110,6 +112,38 @@ export const enterpriseApi = {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
+
+  exportCsv: async (
+    params?: EnterpriseAnalyticsFilters & { enterpriseId?: string; filename?: string }
+  ): Promise<void> => {
+    const qs = new URLSearchParams();
+    if (params?.enterpriseId) qs.set('enterpriseId', params.enterpriseId);
+    if (params?.departmentId && params.departmentId !== 'all')
+      qs.set('departmentId', params.departmentId);
+    if (params?.sex && params.sex !== 'all') qs.set('sex', params.sex);
+    if (params?.ageGroup && params.ageGroup !== 'all') qs.set('ageGroup', params.ageGroup);
+    if (params?.severity && params.severity !== 'all') qs.set('severity', params.severity);
+    if (params?.search) qs.set('search', params.search);
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    const headers: Record<string, string> = {};
+    if (sessionToken) {
+      headers.Authorization = `Bearer ${sessionToken}`;
+    }
+    const res = await fetch(`/api/enterprise/export${suffix}`, { headers });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData?.error || `导出失败 (${res.status})`);
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = params?.filename || '企业员工健康统计_2026.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  },
 };
 
 export const institutionApi = {
@@ -133,6 +167,8 @@ export const institutionApi = {
     enterpriseId: string,
     payload: {
       status?: 'active' | 'paused';
+      desensitizedMode?: boolean;
+      groupReportIssuedAt?: string;
       checkupPackage?: string;
       examQuota?: number;
       addDepartmentName?: string;
@@ -207,6 +243,83 @@ export const institutionApi = {
         body: JSON.stringify(payload),
       }
     ),
+
+  recordSlaFollowUp: (employeeId: string, note?: string) =>
+    requestJson<{ employee: EnterpriseEmployee; slaTrack: EmployeeSlaTrack }>(
+      `/api/institution/employees/${encodeURIComponent(employeeId)}/sla-followup`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ note }),
+      }
+    ),
+
+  recordSlaReeval: (employeeId: string, reevalRiskLevel: EnterpriseEmployee['riskLevel']) =>
+    requestJson<{ employee: EnterpriseEmployee; slaTrack: EmployeeSlaTrack }>(
+      `/api/institution/employees/${encodeURIComponent(employeeId)}/sla-reeval`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ reevalRiskLevel }),
+      }
+    ),
+
+  getAuditLogs: (params?: { limit?: number; actorRole?: string; outcome?: 'allow' | 'deny' }) => {
+    const qs = new URLSearchParams();
+    if (params?.limit) qs.set('limit', String(params.limit));
+    if (params?.actorRole) qs.set('actorRole', params.actorRole);
+    if (params?.outcome) qs.set('outcome', params.outcome);
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return requestJson<{
+      logs: Array<{
+        id: string;
+        timestamp: string;
+        actorId: string;
+        actorUsername: string;
+        actorRole: string;
+        action: string;
+        targetType: string;
+        targetId: string;
+        outcome: 'allow' | 'deny';
+        ip: string;
+        detail?: string;
+      }>;
+    }>(`/api/institution/audit-logs${suffix}`);
+  },
+};
+
+export const interpretationApi = {
+  list: (memberId?: string) => {
+    const qs = memberId ? `?memberId=${encodeURIComponent(memberId)}` : '';
+    return requestJson<{
+      memberId: string;
+      records: InterpretationRecord[];
+      quota: { year: number; used: number; limit: number; remaining: number };
+      deepseekLiveConfigured: boolean;
+      deepseekModel: string;
+    }>(`/api/interpretations${qs}`);
+  },
+
+  generate: (payload: {
+    memberId: string;
+    mode?: InterpretationRecord['mode'];
+    focusQuestion?: string;
+    manualSummary?: string;
+  }) =>
+    requestJson<{
+      record: InterpretationRecord;
+      quota: { year: number; used: number; limit: number; remaining: number };
+    }>('/api/interpretations/generate', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  doctorReview: (recordId: string, note?: string) =>
+    requestJson<{ record: InterpretationRecord }>(
+      `/api/interpretations/${encodeURIComponent(recordId)}/doctor-review`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ note }),
+      }
+    ),
 };
 
 export const healthApi = {
@@ -222,6 +335,9 @@ export const healthApi = {
     viewFullReport: boolean;
     viewPsychSensitive: boolean;
     medicalNote?: string;
+    targetHouseholdId?: string;
+    primaryMemberId?: string;
+    createNewHousehold?: boolean;
   }) =>
     requestJson<{ state: HealthDatabase }>('/api/members', {
       method: 'POST',
